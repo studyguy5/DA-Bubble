@@ -22,8 +22,8 @@ type maskType = {
 export class LoginRegisterPageComponent {
   showAvatar = false
   readonly activeMask = signal('loginMask');
+  // impressum = false
   constructor(@Inject(DOCUMENT) private document: Document, private router: Router, private route: ActivatedRoute) {
-
     this.document = document;
     if (window.location.pathname === '/') {
     this.router.navigate(['login']);
@@ -39,14 +39,21 @@ export class LoginRegisterPageComponent {
     )
   }
 
-
+  // hideElements(){
+  //   let site = this.router.url.split('/')[0]
+  //   if(site === 'impressum'){
+  //     this.impressum = true
+  //   }
+  // }
 
 
   checkUrl() {
     let url = this.router.url
     let pfad = url.split('/')[1]
     console.log(pfad)
-    if (pfad?.includes('selectAvatar') || pfad?.includes('register')) {
+    if (pfad?.includes('selectAvatar') || pfad?.includes('register') ||
+    pfad?.includes('impressum') || pfad?.includes('legalnotice')
+  ) {
       this.showAvatar = true
     }else {
       this.showAvatar = false

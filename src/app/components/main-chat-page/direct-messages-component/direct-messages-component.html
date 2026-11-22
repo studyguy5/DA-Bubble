@@ -75,8 +75,8 @@
 
                 <div class="ProfileNameMessageReactionBox">
                     <div class="nameAndTimeBox">
-                        <div [class.foreignMessage]="directChat.selectedThreadMessage()?.author_id !== this.ownMessage"
-                            class="actionBox">
+                        <div 
+                            class="actionBox" [class.threads]="mode() === 'thread'">
                             <img (click)="postEmojiToSupabase( './icons/check_green.svg', directChat.selectedThreadMessage()?.uuid ?? '')"
                                 src="./icons/check_green.svg">
                             <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', directChat.selectedThreadMessage()?.uuid ?? '')"
@@ -163,8 +163,8 @@
                 class="messageReactionsAndProfileWrapper">
 
                 <div class="ProfileNameMessageReactionBox">
-                    <div class="nameAndTimeBox">
-                        <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" class="actionBox">
+                    <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" class="nameAndTimeBox">
+                        <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" [class.threads]="mode() === 'thread'" class="actionBox">
                             <img (click)="postEmojiToSupabase( './icons/check_green.svg', directChat.selectedThreadMessage()?.uuid ?? '')"
                                 src="./icons/check_green.svg">
                             <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', directChat.selectedThreadMessage()?.uuid ?? '')"

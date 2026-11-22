@@ -399,11 +399,16 @@
                             transition: all 0.3s ease;
                             opacity: 1;
                             right: 30px;
+                            &.threads{
+                                width:150px !important;
+                            }
+                            
                         }
-
+                        
                     }
                 }
             }
+            
 
             >.ProfileNameMessageReactionBox {
                 >.nameAndTimeBox {
@@ -411,6 +416,9 @@
                         transition: all 0.3s ease;
                         opacity: 1;
                         left: 30px;
+                        &.threads{
+                                width:150px !important;
+                            }
                     }
 
                 }
@@ -418,6 +426,8 @@
         }
     }
 }
+
+
 
 .messageWrapper {
     display: flex;
@@ -439,7 +449,7 @@
         }
 
         >p {
-            min-width: 160px;
+            min-width: 170px;
             padding: 5px 10px;
             text-align: center;
             margin: 0px;
@@ -671,8 +681,12 @@
                         border-top-right-radius: 20px;
                         border-bottom-left-radius: 0px;
                         border-bottom-right-radius: 20px;
-
+                        
                     }
+                    &.threads{
+                        width:150px;
+                    }
+
 
                     >p {
                         margin: 0px;
@@ -812,6 +826,7 @@
         }
     }
 }
+
 
 .welcomeMessageWrapper {
     display: flex;

@@ -28,7 +28,7 @@
     </div> -->
     <router-outlet></router-outlet>
 </main>
-<div class="ImpressumDataLinks">
-    <a href="">Impressum</a>
+<div [class.hideRegisterLink]="this.showAvatar" class="ImpressumDataLinks">
+    <a routerLink="/impressum">Impressum</a>
     <a href="">Datenschutz</a>
 </div>

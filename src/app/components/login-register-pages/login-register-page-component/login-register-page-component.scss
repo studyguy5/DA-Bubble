@@ -8,7 +8,7 @@
     width: 100%;
     height: 100%;
     z-index: 999;
-    animation: zA 4s ease forwards 3.5s;
+    animation: zA 1.5s ease forwards 3.5s;
 
     &::before {
         content: '';
@@ -80,13 +80,13 @@ body.loginRegisterPage {
         gap: 10px;
         opacity: 1;
         z-index: 9999;
-        transform: translate(calc(50vw - 50%), calc(50vh - 50%));
+        transform: translate(calc(45vw - 50%), calc(50vh - 50%));
         animation: flyToCorner 1.5s ease forwards 3.5s, opacity 4s ease forwards 5s;
 
         @keyframes flyToCorner {
 
             from {
-                transform: translate(calc(50vw - 50%), calc(50vh - 50%)) scale(1);
+                transform: translate(calc(45vw - 50%), calc(50vh - 50%)) scale(1);
             }
 
             to {
@@ -188,7 +188,7 @@ main {
 }
 
 .hideRegisterLink {
-    display: none;
+    display: none !important;
 }
 
 .ImpressumDataLinks {

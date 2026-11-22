@@ -6,6 +6,8 @@ import { RegisterMaskComponent } from './components/login-register-pages/registe
 import { SelectAvatarComponent } from './components/login-register-pages/select-avatar-component/select-avatar-component';
 import { ResetPasswordWithEmailComponent } from './components/login-register-pages/reset-password-with-email-component/reset-password-with-email-component';
 import { CreateNewPasswordComponent } from './components/login-register-pages/create-new-password-component/create-new-password-component';
+import { ImpressumComponent } from './components/impressumAndLegalNotice/impressum-component/impressum-component';
+import { LegalNoticeComponent } from './components/impressumAndLegalNotice/legal-notice-component/legal-notice-component';
 
 export const routes: Routes = [
 
@@ -34,7 +36,17 @@ export const routes: Routes = [
                 path: 'create-new-password',
                 component: CreateNewPasswordComponent 
 
-            }
+            },
+            {
+                path: 'impressum',
+                component: ImpressumComponent    
+            },
+            {
+                path: 'legalnotice',
+                component: LegalNoticeComponent    
+            } 
+
+            
         ]
     },
     {
