@@ -1,16 +1,27 @@
 {
-  "name": "dabubble",
+  "name": "c",
   "version": "0.0.0",
+  "private": true,
+  "description": "This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.",
+  "homepage": "https://github.com/studyguy5/DA-Bubble#readme",
+  "bugs": {
+    "url": "https://github.com/studyguy5/DA-Bubble/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/studyguy5/DA-Bubble.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
-    
   },
-  "private": true,
-  "packageManager": "npm@12.0.2",
   "dependencies": {
     "@angular/cdk": "^21.2.14",
     "@angular/common": "^21.2.0",
@@ -36,6 +47,7 @@
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   },
+  "packageManager": "npm@12.0.2",
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
     "esbuild@0.28.1": true,

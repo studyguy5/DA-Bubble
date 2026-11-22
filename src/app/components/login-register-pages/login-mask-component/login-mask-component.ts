@@ -2,7 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environment/environment_prod';
 import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({

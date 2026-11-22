@@ -8,7 +8,7 @@ import { AddMemberToChannelComponent } from '../dialogs/add-member-to-channel-co
 import { TagMembersComponent } from '../dialogs/tag-members-component/tag-members-component';
 import { ProfileOverviewComponent } from '../dialogs/profile-overview-component/profile-overview-component';
 import { createClient, RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environment/environment_prod';
 import { MemberOverviewComponent } from '../dialogs/member-overview-component/member-overview-component';
 // import { ProfileOverviewComponent } from '../profile-overview-component/profile-overview-component';
 // import { V } from '@angular/cdk/keycodes';

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environment/environment_prod';
 import { ReactiveFormsModule } from '@angular/forms';
 import { signal } from '@angular/core';
 

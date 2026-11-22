@@ -2,7 +2,7 @@
 import { Injectable, signal, OnInit } from '@angular/core';
 import { User, Channel } from '../../interfaces/interfaces';
 import { createClient, RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
-import { environment } from '../../../environment/environment'
+import { environment } from '../../../../src/environment/environment_prod';
 import { EmojiPickerComponent } from '../../components/main-chat-page/dialogs/emoji-picker-component/emoji-picker-component';
 
 @Injectable({

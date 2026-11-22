@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../../environment/environment';
+import { environment } from '../../../../../environment/environment_prod';
 import { Dialog } from '@angular/cdk/dialog';
 import { UserService } from '../../../../services/user-service/user-service';
 import { ProfileInfos } from '../../../../interfaces/interfaces';

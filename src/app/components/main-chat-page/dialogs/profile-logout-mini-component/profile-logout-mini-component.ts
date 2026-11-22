@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Dialog, DIALOG_DATA } from '@angular/cdk/dialog';
 import { OwnProfileOverviewComponent } from '../own-profile-overview-component/own-profile-overview-component';
 import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../../environment/environment';
+import { environment } from '../../../../../environment/environment_prod';
 import { signal } from '@angular/core';
 import { ProfileInfos } from '../../../../interfaces/interfaces';
 

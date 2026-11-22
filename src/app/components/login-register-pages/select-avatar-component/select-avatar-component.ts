@@ -2,7 +2,7 @@ import { Component, inject, Inject } from '@angular/core';
 import { ActivatedRoute, UrlSegment } from '@angular/router';
 import { Router } from '@angular/router';
 import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../environment/environment';
+import { environment } from '../../../../environment/environment_prod';
 import { signal } from '@angular/core';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 
