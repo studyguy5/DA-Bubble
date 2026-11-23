@@ -6,6 +6,15 @@
     <div class="nameAndInputFieldBox">
         <p>#&nbsp;{{data.channel.name}}</p>
         <div class="inputWrapper">
+            <div [class.spezial]="this.memberfit" class="selectedMembers">
+                @for(member of members; track member.uuid){
+                <div class="selectedMember">
+                    <img class="memberAvatar" [src]="member.avatar_url">
+                    <p>{{member.username}}</p>
+                    <img class="closeIcon" src="./icons/blackCloseIcon.svg">
+                </div>
+                }
+            </div>
             <input class="memberInputField" (input)="searchingForMembers($event)" type="text" placeholder="Suche" formControl="memberList">
         </div>
     </div>

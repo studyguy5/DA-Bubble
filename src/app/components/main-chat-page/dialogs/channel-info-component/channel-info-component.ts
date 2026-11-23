@@ -97,6 +97,17 @@ export class ChannelInfoComponent {
   
   }
 
+  // testen, ob ich den Channel verlassen kann
+  leaveChannel(){
+    const update = this.channelInfoGroup.get('channelInfoName')?.value
+    const leaveChannel = this.supabase
+    .from('chat_room_members')
+    .delete()
+    .select('uuid')
+    .eq('chat_room_id', this.channel()?.uuid)
+    this.closeDialog()
+  }
+
   editChannelDescription() {
     let descriptionEditHeaderButton: any = document.querySelector('.descriptionEditHeader button');
     let descriptionEditHeader: any = document.querySelector('.descriptionEditHeader');

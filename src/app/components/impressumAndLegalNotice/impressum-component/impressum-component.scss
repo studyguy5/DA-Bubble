@@ -11,7 +11,7 @@ main {
         justify-content: start;
         width:40px;
         height:40px;
-        margin-bottom: 50px;
+        margin-bottom: 32px;
         >h2 {
             display: flex;
             justify-content: start;
@@ -23,10 +23,29 @@ main {
         display: flex;
         justify-content: start;
         flex-direction: column;
-        margin-bottom: 50px;
+        margin-bottom: 32px;
+        >h2{
+            font-size:46px;
+            color: #444DF2;
+            margin:0px 0px 16px 0px;
+        }
         >p{
             margin:0px;
+            font-size:20px;
+        }
+        >p:nth-last-child(1){
+            margin-bottom: 16px;
         }
 
+    }
+    >.impressumFooter{
+        >h2{
+            font-size:32px;
+            color: #444DF2;
+            margin: 0px 0px 16px 0px;
+        }
+        >p{
+            font-size:20px;
+        }
     }
 }

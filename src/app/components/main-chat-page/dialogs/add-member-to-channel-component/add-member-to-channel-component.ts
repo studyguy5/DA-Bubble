@@ -43,7 +43,7 @@ export class AddMemberToChannelComponent {
 
   async searchingForMembers(event?: Event) {
     const input = (event?.target ?? document.querySelector('.memberInputField')) as HTMLInputElement | null;
-
+    // debugger;
     if (!input) {
       this.open = false;
       this.cd.detectChanges();
@@ -61,41 +61,31 @@ export class AddMemberToChannelComponent {
       this.open = true;
       this.cd.detectChanges()
     } else {
-      this.open = false;
+      this.open = false
       this.cd.detectChanges()
     }
-    this.cd.detectChanges()
+    // this.cd.detectChanges()
     console.log('memberList', this.filterResult);
     return this.filterResult && this.open
   }
 
+  members: any = []
+  memberfit: boolean = false
   selectMemberToAdd(member: any) {
     console.log(member);
     let input = document.querySelector('.memberInputField') as HTMLInputElement
-    input.style.display = 'none'
+    // input.style.display = 'none'
     let memberList = document.querySelector('.MemberDropdownList') as HTMLInputElement
-    if(memberList){
-      memberList.style.display = 'none'
+    this.open = false
+    this.members.push(member)
+
+    let choosenMemberName = document.querySelectorAll('.selectedMembers') as NodeListOf<HTMLDivElement>;
+    if(choosenMemberName.length > 0){
+      this.memberfit = true
     }
-    let wrapper = document.querySelector('.inputWrapper') as HTMLInputElement
-    wrapper.innerHTML = /*html*/`<div class="selectedMember">
-    <img class="memberAvatar" src="${member.avatar_url}">${member.username}<img class="closeIcon" src="./icons/blackCloseIcon.svg"></div>`
-    
-    
-    let choosenMember = document.querySelector('.memberAvatar') as HTMLInputElement
-    let choosenMemberName = document.querySelector('.selectedMember') as HTMLInputElement
     let close = document.querySelector('.closeIcon') as HTMLInputElement
-    if (!choosenMember) return
-    choosenMember.style.height = '40px'
-    choosenMember.style.width = '40px'
-    choosenMemberName.style.display = 'flex'
-    choosenMemberName.style.alignItems = 'center'
-    choosenMemberName.style.justifyContent = 'start'
-    choosenMemberName.style.gap = '15px'
-    choosenMemberName.style.width = '150px'
-    choosenMemberName.style.backgroundColor = 'rgba(68, 77, 242, 0.1)'
-    choosenMemberName.style.borderRadius = '25px'
-    choosenMemberName.style.padding = '5px 20px'
+    // if (!choosenMember) return
+    
     if(close){
       close.style.cursor = 'pointer'
       close.addEventListener('click', () => {

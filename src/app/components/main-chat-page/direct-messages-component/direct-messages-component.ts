@@ -565,7 +565,8 @@ export class DirectMessagesComponent {
           // .withViewportMargin(0)
           .withPush(true),
         width: '514px',
-        height: '294px',
+        height: 'fit-content',
+        maxHeight: 'fit-content',
         panelClass: 'addMemberToChannelDialog',
         data: {
           title: 'add member to channel',
