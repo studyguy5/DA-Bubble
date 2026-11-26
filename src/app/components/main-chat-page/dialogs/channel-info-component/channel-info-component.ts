@@ -7,10 +7,11 @@ import { Data } from '@angular/router';
 import { Channel } from '../../../../interfaces/interfaces';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
-
+import { effect } from '@angular/core';
 export interface ChannelInfoDialogData {
   title: string;
   channel: Channel;
+  onLeft: Function
 }
 @Component({
   selector: 'app-channel-info-component',
@@ -25,6 +26,9 @@ export class ChannelInfoComponent {
     this.channel.set(data.channel);
     console.log('data:', data);
     // console.log('channel:', this.channel);
+    effect(() => {
+      this.channel()
+    });
   }
   editModeOn = false
   editModeDescriptionOn = false
@@ -45,7 +49,7 @@ export class ChannelInfoComponent {
       if (channelNameInfop) {
         channelNameInfop.style.display = 'none';
       }
-      if(editHeaderButton){
+      if (editHeaderButton) {
         editHeaderButton.innerHTML = 'Speichern'
       }
       if (channelNameInfo) {
@@ -60,12 +64,12 @@ export class ChannelInfoComponent {
       }
       return
     }
-    if(editHeaderButton && editHeaderButton.innerHTML == 'Speichern'){
+    if (editHeaderButton && editHeaderButton.innerHTML == 'Speichern') {
       this.patchChannelName()
       if (channelNameInfop) {
         channelNameInfop.style.display = 'flex';
       }
-      if(editHeaderButton){
+      if (editHeaderButton) {
         editHeaderButton.innerHTML = 'Bearbeiten'
       }
       if (channelNameInfo) {
@@ -76,36 +80,52 @@ export class ChannelInfoComponent {
       if (NameInput) {
         NameInput.style.transition = 'opacity 0.3s ease-in-out';
         NameInput.style.display = 'none';
-      } 
+      }
       return
     }
   }
 
-  async patchChannelName(){
+  async patchChannelName() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
     console.log('Name', update)
     const updateChannelName = await this.supabase
-    .from('chat_rooms')
-    .update({
-      name: update
-      
-    }
-  )
-  .eq('uuid', this.channel()?.uuid)
-  console.log('updateChannelName', updateChannelName)
-  // this.dialogRef.close()
-  
+      .from('chat_rooms')
+      .update({
+        name: update
+
+      }
+      )
+      .eq('uuid', this.channel()?.uuid)
+    console.log('updateChannelName', updateChannelName)
+    // this.dialogRef.close()
+
   }
 
   // testen, ob ich den Channel verlassen kann
-  leaveChannel(){
+  async leaveChannel() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
-    const leaveChannel = this.supabase
-    .from('chat_room_members')
-    .delete()
-    .select('uuid')
-    .eq('chat_room_id', this.channel()?.uuid)
-    this.closeDialog()
+    const userObject = await this.supabase.auth.getUser()
+    console.log('user id', userObject.data.user?.id)
+    const leaveChannel = await this.supabase
+      .from('chat_room_members')
+      .delete()
+      .select('user_id')
+      .eq('user_id', userObject.data.user?.id)
+      .eq('chat_room_id', this.channel()?.uuid)
+
+    // debugger;
+    
+
+    let feedback = document.querySelector('.userFeedback')
+    if (feedback) {
+      feedback.classList.add('visible')
+    }
+    setTimeout(() => {
+      this.data.onLeft()
+      this.closeDialog()
+    }, 3000);
+    
+    
   }
 
   editChannelDescription() {
@@ -116,7 +136,7 @@ export class ChannelInfoComponent {
     let normal: any = document.querySelector('.channelDescriptionInfoNormalMode');
     let hr: any = document.querySelector('.channelDescriptionInfoNormalMode hr');
     if (descriptionEditHeaderButton && descriptionEditHeaderButton.innerHTML == 'Bearbeiten') {
-      
+
       this.setValuesIntoInput()
       this.editModeDescriptionOn = !this.editModeDescriptionOn
       if (hr) {
@@ -170,21 +190,21 @@ export class ChannelInfoComponent {
     }
   }
 
-  async patchChannelDescription(){
+  async patchChannelDescription() {
     debugger;
     const update = this.channelInfoGroup.get('channelInfoDescription')?.value
     console.log('Description', update)
     const updateChannelDescription = await this.supabase
-    .from('chat_rooms')
-    .update({
-      description: update
-      
-    }
-  )
-  .eq('uuid', this.channel()?.uuid)
-  console.log('updateChannelDescription', updateChannelDescription)
-  // this.dialogRef.close()
-  
+      .from('chat_rooms')
+      .update({
+        description: update
+
+      }
+      )
+      .eq('uuid', this.channel()?.uuid)
+    console.log('updateChannelDescription', updateChannelDescription)
+    // this.dialogRef.close()
+
   }
 
   closeDialog() {

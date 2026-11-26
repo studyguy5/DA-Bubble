@@ -15,10 +15,10 @@
                 </div>
                 }
             </div>
-            <input class="memberInputField" (input)="searchingForMembers($event)" type="text" placeholder="Suche" formControl="memberList">
+            <input style="anchor-name: --chat-input" class="memberInputField" (input)="searchingForMembers($event)" type="text" placeholder="Suche" formControl="memberList">
         </div>
     </div>
-    <div [class.open]="this.open" class="MemberDropdownList">
+    <div [class.open]="this.open"  class="MemberDropdownList">
         @if(searchInput != '' && open && filterResult?.length > 0){
         @for(item of filterResult; track item.uuid){
 

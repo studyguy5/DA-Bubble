@@ -118,6 +118,13 @@ export class DirectMessagesComponent {
     }
   }
 
+  selectNextChannel() {
+    const next: any = this.userService.channelTable().find(channel => channel.name === 'Welcome-Channel')
+    if (next)
+      console.log('channel wird gewählt ==============') // Liste ist nach dem Leave bereits aktualisiert
+    this.selectedChannelChange.emit(next)
+  }
+
   // openThreadsComponent: any = false
   addExtraClassForThreadsComponent() {
     // debugger;
@@ -134,32 +141,42 @@ export class DirectMessagesComponent {
     this.emoji.set(reactions as any)
   }
 
-
+  
+  maxReactions = computed(() =>
+    this.mode() === 'thread' || innerWidth < 768 ? 7 : 20
+  );
   countEach = computed(() => {
     const counts = new Map<string, { emoji: string; anzahl: number }[]>();
 
     for (const reaction of this.emoji()) {
-      if(this.emoji().length <= 20){
 
-        if (!reaction.message_id || !reaction.emoji) continue;
-  
-        const messageReactions = counts.get(reaction.message_id) ?? []; // message id als key
-        const existingReaction = messageReactions.find(item => item.emoji === reaction.emoji); //emoji suchen
-  
-        if (existingReaction) {
-          existingReaction.anzahl += 1;
-        } else {
-          messageReactions.push({ emoji: reaction.emoji, anzahl: 1 });
-        }
-  
-        counts.set(reaction.message_id, messageReactions);
+      if (!reaction.message_id || !reaction.emoji) continue;
+
+      const messageReactions = counts.get(reaction.message_id) ?? []; // message id als key
+      const existingReaction = messageReactions.find(item => item.emoji === reaction.emoji); //emoji suchen
+    
+      if (existingReaction) {
+        existingReaction.anzahl += 1
       }else{
-        this.count = (this.emoji().length - 20)
-      }
+        messageReactions.push({ emoji: reaction.emoji, anzahl: 1 });
+        counts.set(reaction.message_id, messageReactions);
+
+      } 
     }
 
     return counts;
   })
+
+  hiddenCount(messageId: string) {
+  const list = this.countEach().get(messageId) ?? [];
+  return list
+    .slice(this.maxReactions())
+    .reduce((sum, r) => sum + r.anzahl, 0);
+}
+  extend: any
+  extendEmojiView(){
+    this.extend = true
+  }
 
   postEmojiToSupabase(emoji: string, message_uuid: string) {
     // debugger;
@@ -265,7 +282,8 @@ export class DirectMessagesComponent {
         panelClass: 'createChannelDialog',
         data: {
           title: 'Create Channel',
-          channel: channel
+          channel: channel,
+          onLeft: () => this.selectNextChannel(),
         },
 
       }

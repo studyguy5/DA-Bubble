@@ -69,6 +69,18 @@ export class AddMemberToChannelComponent {
     return this.filterResult && this.open
   }
 
+  top: any;
+  left: any;
+
+  // getPosition() {
+  //   let inputEl = document.querySelector('.memberInputField')
+  //   const rect = inputEl?.getBoundingClientRect();
+  //   if(rect){
+  //     this.top = rect.bottom + 4;   // unter dem Input
+  //     this.left = rect.left;
+  //   }
+  // }
+
   members: any = []
   memberfit: boolean = false
   selectMemberToAdd(member: any) {
@@ -80,25 +92,26 @@ export class AddMemberToChannelComponent {
     this.members.push(member)
 
     let choosenMemberName = document.querySelectorAll('.selectedMembers') as NodeListOf<HTMLDivElement>;
-    if(choosenMemberName.length > 0){
+    if (choosenMemberName.length > 0) {
       this.memberfit = true
     }
     let close = document.querySelector('.closeIcon') as HTMLInputElement
     // if (!choosenMember) return
-    
-    if(close){
+
+    if (close) {
       close.style.cursor = 'pointer'
       close.addEventListener('click', () => {
-      this.unselectMemberToAdd(); // 'this' funktioniert hier!
-    });
+        this.unselectMemberToAdd(); // 'this' funktioniert hier!
+      });
     }
+    input.value = ''
   }
-  pushMemberToChannel(){
+  pushMemberToChannel() {
     debugger;
     this.addMemberToChannelInSupabase()
     this.unselectMemberToAdd()
   }
-  unselectMemberToAdd(){
+  unselectMemberToAdd() {
     // debugger;
     let wrapper = document.querySelector('.inputWrapper') as HTMLInputElement
     wrapper.innerHTML = ``
@@ -107,16 +120,16 @@ export class AddMemberToChannelComponent {
       this.searchingForMembers(event);
     })
     let input = document.querySelector('.memberInputField') as HTMLInputElement
-    if(input){
+    if (input) {
       input.style.display = 'flex'
       input.style.maxHeight = '40px'
       input.style.border = 'none'
       input.style.outline = 'none'
       this.cd.detectChanges()
     }
-  
+
     let memberList = document.querySelector('.MemberDropdownList') as HTMLInputElement
-    if(memberList){
+    if (memberList) {
       memberList.style.display = 'flex'
       memberList.style.maxHeight = 'auto'
       this.open = false
@@ -129,27 +142,27 @@ export class AddMemberToChannelComponent {
     choosenMember.style.height = '0px'
     choosenMember.style.width = '0px'
     choosenMemberName.style.display = 'none'
-    if(close){
+    if (close) {
       close.style.cursor = 'pointer'
     }
   }
 
-  async addMemberToChannelInSupabase(){
+  async addMemberToChannelInSupabase() {
     const choosenMember = document.querySelector('.selectedMember') as HTMLInputElement
     const memberList = await this.memberListHelperFunction()
     const memberUsername = choosenMember.innerText.trim()
     let name = memberList?.find((item: any) => item.username == memberUsername)
-    if(!name) return
+    if (!name) return
     let uuid = name.uuid
-    if(!choosenMember) return
+    if (!choosenMember) return
     console.log(memberUsername)
     // debugger;
     const { data, error } = await this.supabase
-    .from('chat_room_members')
-    .insert({
-      chat_room_id: this.data.channel.uuid,
-      user_id: uuid,
-      role: 'member' 
+      .from('chat_room_members')
+      .insert({
+        chat_room_id: this.data.channel.uuid,
+        user_id: uuid,
+        role: 'member'
       });
     if (!data || error) return
     console.log('inserted Data', data)
