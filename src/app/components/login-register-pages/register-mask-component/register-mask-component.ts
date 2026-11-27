@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../src/environment/environment_prod';
@@ -16,9 +16,9 @@ export class RegisterMaskComponent {
 
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   registerGroup = new FormGroup({
-    fullName: new FormControl(''),
-    email: new FormControl(''),
-    password: new FormControl(''),
+    fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    email: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    password: new FormControl('', [Validators.required, Validators.minLength(8)]),
   });
   // private router = Inject(Router)
 

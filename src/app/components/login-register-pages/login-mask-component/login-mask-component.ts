@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
@@ -14,8 +14,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 export class LoginMaskComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   loginGroup = new FormGroup({
-    email: new FormControl(''),
-    password: new FormControl(''),
+    email: new FormControl('', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
+    password: new FormControl('', [Validators.required, Validators.minLength(8)]),
   });
   // private router = Inject(Router)
 
@@ -25,6 +25,10 @@ export class LoginMaskComponent {
   }
 
   async submitRegisterData() {
+    if (this.loginGroup.controls.email.invalid || this.loginGroup.controls.password.invalid) {
+    this.loginGroup.markAllAsTouched();
+    return;
+  }
     const email = this.loginGroup.getRawValue().email || '';
     const password = this.loginGroup.getRawValue().password || '';
     console.log('ausgeloggte UserDaten', email, password);

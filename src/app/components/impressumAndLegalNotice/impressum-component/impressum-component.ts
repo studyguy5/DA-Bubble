@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-impressum-component',
@@ -7,9 +9,15 @@ import { Component } from '@angular/core';
   styleUrl: './impressum-component.scss',
 })
 export class ImpressumComponent {
+
 impressum = true
 
-  constructor(){
 
+  constructor(private readonly router: Router){
+
+  }
+
+  goBackToLogin(): void {
+    this.router.navigate(['/login'])
   }
 }

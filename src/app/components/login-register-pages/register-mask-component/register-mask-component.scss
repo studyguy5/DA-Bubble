@@ -47,7 +47,7 @@ form {
     text-align: center;
     align-items: center;
     padding: 15px;
-    gap: 40px;
+    // gap: 40px;
     width: 100%;
     max-width: 500px;
 
@@ -63,6 +63,36 @@ form {
         &:hover {
             outline: 1px solid black;
             cursor: pointer;
+        }
+    }
+
+    >.FullNameErrorArea {
+        min-height: 30px;
+
+        >p {
+            min-height: 20px;
+            margin: 5px 0px 5px 0px;
+            color: red;
+        }
+    }
+
+    >.EmailErrorArea {
+        min-height: 30px;
+
+        >p {
+            min-height: 20px;
+            margin: 5px 0px 5px 0px;
+            color: red;
+        }
+    }
+
+    >.PasswordErrorArea {
+        min-height: 30px;
+
+        >p {
+            min-height: 20px;
+            margin: 5px 0px 5px 0px;
+            color: red;
         }
     }
 }
@@ -118,6 +148,13 @@ form {
             }
         }
 
+        &:disabled {
+            background-color: #b4b4b4;
+            color: #eeeeee;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
         padding: 12px 25px;
         border-radius: 25px;
     }
@@ -163,6 +200,7 @@ form {
 
     &:hover {
         cursor: pointer;
+
         >img:first-child {
             display: none;
         }
@@ -172,4 +210,3 @@ form {
         }
     }
 }
-

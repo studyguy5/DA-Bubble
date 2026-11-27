@@ -1,10 +1,57 @@
-main{
-    max-width:1312px;
-    width:100%;
-    padding:0px 15px;
+.mainSection {
+    max-width: 1312px;
+    width: 100%;
+    padding: 0px 15px;
     // margin:0px 15px;
     box-sizing: border-box;
     height: 100%;
-    max-height:804px;
-    background-color: grey;
+    max-height: 804px;
+    font-family: 'Nunito_regular';
+
+    >.legalnoticeHeader {
+        h2 {
+            color: mediumblue;
+            font-size: 48px;
+            font-style: bold;
+        }
+    }
+
+    >.firstParagraph {
+        h2 {
+            font-style: bold;
+            font-weight: 700px;
+            color: mediumblue;
+        }
+        p{
+            font-weight: 400px;
+            font-size:20px;
+            
+        }
+    }
+
+    >.secondParagraph {
+        h2 {
+            font-style: bold;
+            font-weight: 700px;
+            color: mediumblue;
+        }
+        p{
+            font-weight: 400px;
+            font-size:20px;
+            
+        }
+    }
+    >.thirdParagraph{
+        h2{
+            font-style: bold;
+            font-weight: 700px;
+            color:mediumblue;
+        }
+        p{
+            font-weight: 400px;
+            font-size:20px;
+            
+        }
+    }
+
 }

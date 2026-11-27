@@ -87,10 +87,10 @@ form {
     text-align: center;
     align-items: center;
     padding: 15px;
-    gap: 40px;
+    // gap: 40px;
     width: 100%;
     max-width: 500px;
-
+    height:180px;
     >input {
         width: 100%;
         height: 60px;
@@ -99,10 +99,26 @@ form {
         border: none;
         box-sizing: border-box;
         background-color: rgba(236, 238, 254, 1);
-
+        
         &:hover {
             outline: 1px solid black;
             cursor: pointer;
+        }
+    }
+    >.EmailErrorArea{
+        min-height:30px;
+        >p{
+            min-height:20px;
+            margin: 5px 0px 5px 0px;
+            color: red;
+        }
+    }
+    >.passwordErrorAria{
+        min-height:30px;
+        >p{
+            min-height:20px;
+            margin: 5px 0px 5px 0px;
+            color: red;
         }
     }
 }
@@ -148,6 +164,17 @@ form {
             background-color: rgba(68, 77, 242, 1);
             color: white;
             transition: 0.3s;
+
+            &:disabled {
+                background-color: #b4b4b4;
+                color: #eeeeee;
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+
+            // &:not(:disabled):hover {
+            //     cursor: pointer;
+            // }
 
             &:hover {
                 transition: 0.3s;

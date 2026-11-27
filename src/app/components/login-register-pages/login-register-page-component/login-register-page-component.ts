@@ -39,6 +39,10 @@ export class LoginRegisterPageComponent {
     )
   }
 
+  goBackToLogin(): void {
+    this.router.navigate(['/login'])
+  }
+
   // hideElements(){
   //   let site = this.router.url.split('/')[0]
   //   if(site === 'impressum'){

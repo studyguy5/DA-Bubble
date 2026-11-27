@@ -12,8 +12,35 @@
         </div>
         <form [formGroup]="registerGroup">
             <input type="text" placeholder="Name" formControlName="fullName">
+             <div class="FullNameErrorArea">
+                @if(registerGroup.controls.fullName.touched && registerGroup.controls.fullName.invalid){
+                    @if(registerGroup.controls.fullName.hasError('required')){
+                    <p>Please fill in your Full Name</p>
+                }@else if (registerGroup.controls.fullName.hasError('minlength')) {
+                    <p>Full Name is too short</p>
+                }
+                }
+            </div>
             <input type="email" placeholder="E-Mail" formControlName="email">
+            <div class="EmailErrorArea">
+                @if(registerGroup.controls.email.touched && registerGroup.controls.email.invalid){
+                    @if(registerGroup.controls.email.hasError('required')){
+                    <p>Please fill in your Email</p>
+                }@else if (registerGroup.controls.email.hasError('minlength')) {
+                    <p>Email is too short</p>
+                }
+                }
+            </div>
             <input type="password" placeholder="Password" formControlName="password">
+            <div class="PasswordErrorArea">
+                @if(registerGroup.controls.password.touched && registerGroup.controls.password.invalid){
+                    @if(registerGroup.controls.password.hasError('required')){
+                    <p>Please fill in your password</p>
+                }@else if (registerGroup.controls.password.hasError('minlength')) {
+                    <p>password is too short</p>
+                }
+                }
+            </div>
         </form>
         <div class="dataSecurityCheckBox">
             <input type="checkbox">
@@ -23,7 +50,7 @@
 
         <div class="registerAndChooseAvatarButton">
 
-            <button (click)="submitRegisterData()" type="text">Weiter</button>
+            <button [disabled]="registerGroup.invalid" (click)="submitRegisterData()" type="text">Weiter</button>
         </div>
     </div>
 </div>

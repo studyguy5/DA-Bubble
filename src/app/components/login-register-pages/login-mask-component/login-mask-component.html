@@ -4,7 +4,25 @@
         <p>Wir empfehlen dir, die E-Mail-Adresse zu nutzen, die<br> du bei der Arbeit verwendest.</p>
         <form [formGroup]="loginGroup">
             <input type="email" placeholder="E-Mail" formControlName="email">
+            <div class="EmailErrorArea">
+                @if(loginGroup.controls.email.touched && loginGroup.controls.email.invalid){
+                    @if(loginGroup.controls.email.hasError('required')){
+                    <p>Please fill in your Email</p>
+                }@else if (loginGroup.controls.email.hasError('email')) {
+                    <p>Email is wrong</p>
+                }
+                }
+            </div>
             <input type="password" placeholder="Password" formControlName="password">
+            <div class="passwordErrorAria">
+                @if(loginGroup.controls.password.touched && loginGroup.controls.password.invalid){
+                    @if(loginGroup.controls.password.hasError('required')){
+                    <p>Please fill in your password</p>
+                }@else if (loginGroup.controls.password.hasError('minlength')) {
+                    <p>password is wrong</p>
+                }
+                }
+            </div>
         </form>
         <button (click)="redirectToResetWindowViaEmail()" class="forgotPassword" type="text">Passwort
             vergessen?</button>
@@ -16,9 +34,9 @@
         <button class="googleLogin" type="text"><img src="./images/google_logo.svg" alt="google">Anmelden mit
             Google</button>
         <div class="signInGuestLoginButtonArea">
-            <button (click)="submitRegisterData()" type="text">Anmelden</button>
+            <button [disabled]="loginGroup.invalid" (click)="submitRegisterData()" type="text">Anmelden</button>
             <button (click)="continueAsGuest()" type="text">Guest Login</button>
         </div>
     </div>
-    
+
 </div>

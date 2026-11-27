@@ -167,7 +167,7 @@ export class DirectMessagesComponent {
     return counts;
   })
 
-  hiddenCount(messageId: string) {
+  hiddenCount(messageId: any) {
   const list = this.countEach().get(messageId) ?? [];
   return list
     .slice(this.maxReactions())
