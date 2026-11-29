@@ -3,7 +3,10 @@
         <p>Anmeldung</p>
         <p>Wir empfehlen dir, die E-Mail-Adresse zu nutzen, die<br> du bei der Arbeit verwendest.</p>
         <form [formGroup]="loginGroup">
-            <input type="email" placeholder="E-Mail" formControlName="email">
+            <div class="emailWrapper">
+                <img src="./icons/email_Icon.svg">
+                <input type="email" placeholder="E-Mail" formControlName="email">
+            </div>
             <div class="EmailErrorArea">
                 @if(loginGroup.controls.email.touched && loginGroup.controls.email.invalid){
                     @if(loginGroup.controls.email.hasError('required')){
@@ -13,7 +16,10 @@
                 }
                 }
             </div>
-            <input type="password" placeholder="Password" formControlName="password">
+            <div class="passwordWrapper">
+                <img src="./icons/password_Icon.svg">
+                <input type="password" placeholder="Password" formControlName="password">
+            </div>
             <div class="passwordErrorAria">
                 @if(loginGroup.controls.password.touched && loginGroup.controls.password.invalid){
                     @if(loginGroup.controls.password.hasError('required')){

@@ -22,18 +22,21 @@
 
     >.registerHeadlineButtonArea {
         >.headline {
+            font-family: 'Nunito_regular';
 
             >p:first-child {
                 margin-top: 35px;
                 margin-bottom: 30px;
                 color: rgba(68, 77, 242, 1);
                 font-size: 46px;
+                font-weight: 700;
             }
 
             >p:nth-child(2) {
                 margin-top: 0px;
                 color: rgba(0, 0, 0, 1);
                 font-size: 20px;
+                font-weight: 400;
             }
         }
     }
@@ -51,20 +54,115 @@ form {
     width: 100%;
     max-width: 500px;
 
-    >input {
-        width: 100%;
-        height: 60px;
-        padding: 18px 32px;
-        border-radius: 100px;
-        border: none;
-        box-sizing: border-box;
+    >.nameWrapper {
+        display:flex;
         background-color: rgba(236, 238, 254, 1);
+        border-radius: 100px;
+        min-width:500px;
+        min-height:60px;
+        box-sizing:border-box;
+        padding: 18px 32px;
+        gap:10px;
+        >input {
+            width: 100%;
+            // height: 60px;
+            // padding: 18px 32px;
+            border: none;
+            box-sizing: border-box;
+            font-family: 'Nunito_regular';
+            background-color: rgba(236, 238, 254, 1);
+            &:focus{
+                outline: none;
+            }
+            &::placeholder {
+                font-family: 'Nunito_regular';
+            }
 
+        }
         &:hover {
             outline: 1px solid black;
             cursor: pointer;
         }
     }
+
+    >.emailWrapper {
+        display:flex;
+        background-color: rgba(236, 238, 254, 1);
+        border-radius: 100px;
+        min-width:500px;
+        min-height:60px;
+        box-sizing:border-box;
+        padding: 18px 32px;
+        gap:10px;
+        >input {
+            width: 100%;
+            // height: 60px;
+            border: none;
+            box-sizing: border-box;
+            font-family: 'Nunito_regular';
+            background-color: rgba(236, 238, 254, 1);
+            &::placeholder {
+                font-family: 'Nunito_regular';
+            }
+            &:focus{
+                outline: none;
+            }
+
+        }
+        &:hover {
+            outline: 1px solid black;
+            cursor: pointer;
+        }
+    }
+
+    >.passwordWrapper {
+        display:flex;
+        background-color: rgba(236, 238, 254, 1);
+        border-radius: 100px;
+        min-width:500px;
+        min-height:60px;
+        box-sizing:border-box;
+        padding: 18px 32px;
+        gap:10px;
+        >input {
+            width: 100%;
+            // height: 60px;
+            border: none;
+            box-sizing: border-box;
+            font-family: 'Nunito_regular';
+            background-color: rgba(236, 238, 254, 1);
+            &::placeholder {
+                font-family: 'Nunito_regular';
+            }
+            &:focus{
+                outline: none;
+            }
+        }
+        &:hover {
+            outline: 1px solid black;
+            cursor: pointer;
+        }
+    }
+
+    // >input {
+    //     width: 100%;
+    //     height: 60px;
+    //     padding: 18px 32px;
+    //     border-radius: 100px;
+    //     border: none;
+    //     box-sizing: border-box;
+    //     background-color: rgba(236, 238, 254, 1);
+    //     font-family: 'Nunito_regular';
+
+    //     &::placeholder {
+    //         font-family: 'Nunito_regular';
+    //     }
+
+    //     &:hover {
+    //         outline: 1px solid black;
+    //         cursor: pointer;
+    //     }
+    // }
 
     >.FullNameErrorArea {
         min-height: 30px;
@@ -136,6 +234,8 @@ form {
     height: 49px;
 
     >button {
+        font-family: 'Nunito_regular';
+        font-size:18px;
         &:first-child {
             background-color: rgba(68, 77, 242, 1);
             color: white;
@@ -167,11 +267,20 @@ form {
     gap: 20px;
     width: 100%;
     max-width: 500px;
-    margin-bottom: 43px;
+    margin-bottom: 13px;
 
-    >p {
+    >.forgotPassword {
         color: rgba(0, 0, 0, 1);
         font-size: 20px;
+        font-family: 'Open Sans';
+        
+        margin: 0px;
+        
+        >a {
+            font-family: 'Figtree';
+            color: blue;
+            cursor: pointer;
+        }
     }
 }
 
@@ -185,7 +294,7 @@ form {
         width: 40px;
         height: 40px;
         position: absolute;
-        left: -60px;
+        left: -45px;
         top: 45px;
     }
 
@@ -193,7 +302,7 @@ form {
         width: 40px;
         height: 40px;
         position: absolute;
-        left: -60px;
+        left: -45px;
         top: 45px;
         display: none;
     }

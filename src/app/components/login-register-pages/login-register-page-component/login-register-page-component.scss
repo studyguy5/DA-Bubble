@@ -105,7 +105,7 @@ body.loginRegisterPage {
 
         >.wordDiv {
             overflow: hidden;
-            min-width: 460px;
+            min-width: 475px;
             width: 100%;
             display:flex;
             align-items: center;
@@ -115,13 +115,14 @@ body.loginRegisterPage {
                 width: 100%;
                 font-size: 100px;
                 color: white;
-                margin: 0px;
+                margin: 0px 0px 20px 0px;
                 align-self:center;
                 min-height:75px;
                 font-weight: bold;
                 animation: wordslide 1s ease forwards 1.8s, WordflyToCorner 1.5s ease forwards 3.5s;
                 z-index: 1;
                 transform: translate(-550%);
+                font-family: 'Nunito_regular';
 
                 @keyframes WordflyToCorner {
                     to {
@@ -179,12 +180,16 @@ main {
     margin-top: 100px;
     position: relative;
 }
-
-.createAccount {
-    color: blue;
-    font-weight: bold;
-    cursor: pointer;
-    margin-left: 5px;
+.questonCreateAccount{
+font-family: 'Nunito_regular';
+font-size:18px;
+    >.createAccount {
+        color: blue;
+        font-weight: bold;
+        cursor: pointer;
+        margin-left: 5px;
+        font-family: 'Nunito_regular';
+    }
 }
 
 .hideRegisterLink {
@@ -198,7 +203,8 @@ main {
     bottom: 60px;
     width: 100%;
     gap: 16px;
-
+    font-family: 'Figtree';
+    font-size:18px;
     >a {
         color: rgba(68, 77, 242, 0.7);
         outline: 1px solid transparent;

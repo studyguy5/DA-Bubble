@@ -6,6 +6,8 @@ import { RegisterMaskComponent } from '../register-mask-component/register-mask-
 import { ActivatedRoute, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { inject } from '@angular/core';
+
 type maskType = {
   loginMask: string;
   registerMask: string;
@@ -39,9 +41,14 @@ export class LoginRegisterPageComponent {
     )
   }
 
-  goBackToLogin(): void {
-    this.router.navigate(['/login'])
-  }
+  // preroute = signal(null)
+
+  // private route = inject(ActivatedRoute);
+  //   private router = inject(Router);
+    goBack() {
+      const returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/login';
+      this.router.navigateByUrl(returnUrl);
+    }
 
   // hideElements(){
   //   let site = this.router.url.split('/')[0]
@@ -56,7 +63,8 @@ export class LoginRegisterPageComponent {
     let pfad = url.split('/')[1]
     console.log(pfad)
     if (pfad?.includes('selectAvatar') || pfad?.includes('register') ||
-    pfad?.includes('impressum') || pfad?.includes('legalnotice')
+    pfad?.includes('impressum') || pfad?.includes('legalnotice') || pfad?.includes('reset-password-with-email')
+    || pfad?.includes('create-new-password')
   ) {
       this.showAvatar = true
     }else {

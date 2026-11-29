@@ -32,10 +32,7 @@ export class RegisterMaskComponent {
     const email = this.registerGroup.getRawValue().email || '';
     const password = this.registerGroup.getRawValue().password || '';
     console.log('ausgeloggte UserDaten', fullName, email, password);
-    // const payload = {
-    //   email: email,
-    //   password: password
-    // }
+    
     const { data, error } = await this.supabase.auth.signUp(
       {
         email: email,
@@ -75,7 +72,16 @@ export class RegisterMaskComponent {
     }
 
   }
+
+
+  goToLegalNotice() {
+    this.router.navigate(['/legalnotice'], {
+      queryParams: { returnUrl: this.router.url }
+    });
+  }
 }
+
+
 // Login Daten zum testen===========================================
 // Name: Peter
 // E-Mail: peter@example.com

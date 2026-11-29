@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
@@ -18,8 +18,8 @@ passwordfilled = false
   }
 
   resetPasswordGroup = new FormGroup({
-    password: new FormControl(''),
-    passwordConfirm: new FormControl(''),
+    password: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    passwordConfirm: new FormControl('', [Validators.required, Validators.minLength(8)]),
   })
   startPasswordRecovery() {
     

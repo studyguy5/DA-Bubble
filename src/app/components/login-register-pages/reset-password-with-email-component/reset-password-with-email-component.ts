@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -33,7 +33,7 @@ userFeedback = signal(false)
 
 
   resetPasswordGroup = new FormGroup({
-    email: new FormControl(''),
+    email: new FormControl('', [Validators.required, Validators.minLength(8)]),
   })
 
   async catchEmailAndSendResetLink(email: { value: string }) {

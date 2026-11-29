@@ -4,9 +4,7 @@
             [class.devSpaceActive]="devSpaceSwitch()">
             @if(threadsComponent() === 'threadsComponent'){
             <div class="threadsName">
-
                 <p>{{selectedChannel()?.name ? '#' + selectedChannel()?.name : '@' + selectedUser()?.username}}</p>
-                <!-- <p>#EntwicklerTeam</p> -->
             </div>
             }
             @if(mode() === 'main'){
@@ -36,13 +34,13 @@
 
         }
         @if(members(); as membersArray){
-        @if(membersArray.length > 0 && selectedChannel(); as channel){
+        @if(membersArray.length > 0 && selectedChannel() && mode() === 'main' && selectedChannel(); as channel){
 
         <div class="ChannelMemberViewAndInfo">
             @if(members(); as member){
             <div (click)="openMemberOverviewDialog()" class="memberListAndCountWrapper">
                 <div class="memberList">
-                    @for(member of members(); track member.user_id){
+                    @for(member of members(); track $index){
                     <img [src]="member.avatar_url ? member.avatar_url : this.DEFAULT_MALE_AVATAR">
                     }
                 </div>
@@ -63,7 +61,7 @@
 
     @if(mode() === 'thread'){
     <div class="threadsMessageWrapper" [class.visible]="threadsComponent()">
-        @if(this.directChat.selectedThreadMessage(); as threadMessage){
+        @if(this.directChat.selectedThreadMessage() && !selectedChannel(); as threadMessage){
 
         <div class="messageWrapper">
             <div class="topLineAndTimestamp">

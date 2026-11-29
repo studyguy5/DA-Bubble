@@ -20,6 +20,7 @@
     box-sizing: border-box;
     min-width: 600px;
     min-height: 660px;
+    font-family: 'Nunito_regular';
     >p:first-child {
         margin-top: 35px;
         margin-bottom: 30px;
@@ -191,6 +192,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: 'Nunito_regular';
     // margin-top: 40px;
 }
 
@@ -225,6 +227,8 @@
     width: 85%;
 
     >button {
+        font-family: 'Nunito_regular';
+        font-size: 18px;
         &:first-child {
             background-color: rgba(68, 77, 242, 1);
             color: white;

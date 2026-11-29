@@ -11,7 +11,10 @@
             </div>
         </div>
         <form [formGroup]="registerGroup">
-            <input type="text" placeholder="Name" formControlName="fullName">
+            <div class="nameWrapper">
+                <img src="./icons/people_Icon.svg">
+                <input type="text" placeholder="Name" formControlName="fullName">
+            </div>
              <div class="FullNameErrorArea">
                 @if(registerGroup.controls.fullName.touched && registerGroup.controls.fullName.invalid){
                     @if(registerGroup.controls.fullName.hasError('required')){
@@ -21,7 +24,10 @@
                 }
                 }
             </div>
-            <input type="email" placeholder="E-Mail" formControlName="email">
+            <div class="emailWrapper">
+                <img src="./icons/email_Icon.svg">
+                <input type="email" placeholder="E-Mail" formControlName="email">
+            </div>
             <div class="EmailErrorArea">
                 @if(registerGroup.controls.email.touched && registerGroup.controls.email.invalid){
                     @if(registerGroup.controls.email.hasError('required')){
@@ -31,7 +37,10 @@
                 }
                 }
             </div>
-            <input type="password" placeholder="Password" formControlName="password">
+            <div class="passwordWrapper">
+                <img src="./icons/password_Icon.svg">
+                <input type="password" placeholder="Password" formControlName="password">
+            </div>
             <div class="PasswordErrorArea">
                 @if(registerGroup.controls.password.touched && registerGroup.controls.password.invalid){
                     @if(registerGroup.controls.password.hasError('required')){
@@ -44,7 +53,7 @@
         </form>
         <div class="dataSecurityCheckBox">
             <input type="checkbox">
-            <p class="forgotPassword" type="text">Ich stimme der <a href="#">Datenschutzerklärung </a>&nbsp;zu</p>
+            <p class="forgotPassword" type="text">Ich stimme der <a (click)="goToLegalNotice()">Datenschutzerklärung </a>&nbsp;zu</p>
 
         </div>
 

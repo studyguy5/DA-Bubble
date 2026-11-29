@@ -9,13 +9,14 @@
     opacity: 1;
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
 }
-.collapseSelectBox{
-    max-width:0px;
-    padding:0px;
-    
-    overflow:hidden;
-    padding:32px 0px;
-    
+
+.collapseSelectBox {
+    max-width: 0px;
+    padding: 0px;
+
+    overflow: hidden;
+    padding: 32px 0px;
+
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
 }
 
@@ -30,13 +31,14 @@
     }
 
     >h2 {
+        font-family: 'Nunito_regular';
         margin-right: 44px;
     }
 
     >.editsquare {
         >img:first-child {
             display: block;
-            margin-left:40px;
+            margin-left: 40px;
         }
 
         >img:last-child {
@@ -81,6 +83,8 @@
         cursor: pointer;
 
         >h2 {
+            font-family: 'Nunito_regular';
+            font-weight: 700;
             margin: 0px;
             margin-left: -5px;
         }
@@ -163,85 +167,103 @@
             >img:nth-child(1) {
                 transform: rotate(90deg);
             }
-}
+        }
     }
 }
 
 .channelKollapsingList {
     display: flex;
     max-height: 0px;
-    margin-left:45px;
+    margin-left: 45px;
     flex-direction: column;
     gap: 15px;
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
+
     // background-color:beige;
-    >.newChannelButton{
-        display:flex;
+    >.newChannelButton {
+        display: flex;
         align-items: center;
-        gap:10px;
-        >p{
-            margin:0px;
+        gap: 10px;
+
+        >p {
+            font-family: 'Nunito_regular';
+            font-weight: 400;
+            font-size: 18px;
+            margin: 0px;
         }
-        >img:first-child{
+
+        >img:first-child {
             width: 24px;
             height: 24px;
         }
-        >img:nth-child(2){
+
+        >img:nth-child(2) {
             width: 24px;
             height: 24px;
-            display:none;
+            display: none;
         }
-        &:hover{
-            cursor:pointer;
+
+        &:hover {
+            cursor: pointer;
             color: rgba(68, 77, 242, 1);
-            >img:first-child{
-                display:none;
+
+            >img:first-child {
+                display: none;
             }
-            >img:nth-child(2){
-                display:block;
+
+            >img:nth-child(2) {
+                display: block;
             }
         }
     }
+
     >p {
-        width:fit-content;
-        border-radius:25px;
-        padding:5px 25px;
-        background-color:rgba(236, 238, 254, 1);
+        width: fit-content;
+        border-radius: 25px;
+        padding: 5px 25px;
+        background-color: rgba(236, 238, 254, 1);
         cursor: pointer;
         color: rgba(68, 77, 242, 1);
         font-size: 20px;
         margin: 0px;
-        &:hover{
-            background-color:rgb(209, 204, 204, 0.5);
+
+        &:hover {
+            background-color: rgb(209, 204, 204, 0.5);
         }
     }
-    &:hover{
-        cursor:pointer;
+
+    &:hover {
+        cursor: pointer;
     }
-    >.actualChannelsToChoose{
-        display:flex;
+
+    >.actualChannelsToChoose {
+        display: flex;
         flex-direction: column;
-        gap:10px;
+        gap: 10px;
         overflow-y: scroll;
-        >.channel{
+
+        >.channel {
             display: flex;
             align-items: center;
             justify-content: center;
-            width:fit-content;
-            border-radius:25px;
-            padding:5px 25px;
-            background-color:rgb(209, 204, 204);
+            width: fit-content;
+            border-radius: 25px;
+            padding: 5px 25px;
+            background-color: rgb(209, 204, 204);
             cursor: pointer;
             color: rgba(68, 77, 242, 1);
             font-size: 17px;
-            font-weight:bold;
+            font-family: 'Nunito_regular';
+            font-weight: 700;
             margin: 0px;
-            &:hover{
-                background-color:rgb(209, 204, 204, 0.5);
+
+            &:hover {
+                background-color: rgb(209, 204, 204, 0.5);
             }
-            &.active{
-                background-color:rgba(236, 238, 254, 1);
+
+            &.active {
+                background-color: rgba(236, 238, 254, 1);
                 color: rgba(68, 77, 242, 1);
             }
         }
@@ -250,99 +272,125 @@
 
 .channelListVisible {
     max-height: 220px;
-    width:261px;
+    width: 261px;
     transition: max-height 0.3s ease-in-out 0.3s;
 }
 
-.directMessagesHeader{
-    display:flex;
+.directMessagesHeader {
+    display: flex;
     cursor: pointer;
-    gap:10px;
-    >img:nth-child(1){
-        rotate:-90deg;
-        margin-right:5px;
+    gap: 10px;
+
+    >img:nth-child(1) {
+        rotate: -90deg;
+        margin-right: 5px;
     }
-    >img:nth-child(2){
-        display:none;
+
+    >img:nth-child(2) {
+        display: none;
     }
-    >img:nth-child(3){
-        display:block;
+
+    >img:nth-child(3) {
+        display: block;
     }
-    >img:nth-child(4){
-        display:none;
+
+    >img:nth-child(4) {
+        display: none;
     }
-    &:hover{
-        >img:nth-child(1){
-            display:none;
+
+    >h2 {
+        font-family: 'Nunito_regular';
+        font-size: 20px;
+        font-weight: 700;
+
+    }
+
+    &:hover {
+        >img:nth-child(1) {
+            display: none;
         }
-        >img:nth-child(2){
-            display:block;
-            rotate:-90deg;
-            margin-right:5px;
+
+        >img:nth-child(2) {
+            display: block;
+            rotate: -90deg;
+            margin-right: 5px;
         }
-        >img:nth-child(3){
-            display:none;
+
+        >img:nth-child(3) {
+            display: none;
         }
-        >img:nth-child(4){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(4) {
+            scale: 0.96;
+            display: block;
         }
-        >img:nth-child(5){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(5) {
+            scale: 0.96;
+            display: block;
         }
-        >img:nth-child(6){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(6) {
+            scale: 0.96;
+            display: block;
         }
-        >img:nth-child(7){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(7) {
+            scale: 0.96;
+            display: block;
         }
-        >img:nth-child(8){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(8) {
+            scale: 0.96;
+            display: block;
         }
-        >img:nth-child(9){
-            scale:0.96;
-            display:block;
+
+        >img:nth-child(9) {
+            scale: 0.96;
+            display: block;
         }
-        >h2{
-            color:rgba(68, 77, 242, 1);
+
+        >h2 {
+            font-family: 'Nunito_regular';
+            font-size: 20px;
+            font-weight: 700;
+            color: rgba(68, 77, 242, 1);
         }
     }
 }
 
-.memberListForDirectMessages{
-    display:flex;
-    flex-direction:column;
+.memberListForDirectMessages {
+    display: flex;
+    flex-direction: column;
     align-items: start;
-    margin-left:45px;
-    gap:10px;
+    margin-left: 45px;
+    gap: 10px;
     overflow-y: scroll;
     scrollbar-width: thin;
     // background-color:bisque;
     max-height: 0px;
     transition: max-height 0.3s ease-in-out;
-    >p{
-        width:fit-content;
+
+    >p {
+        width: fit-content;
         cursor: pointer;
         color: rgba(68, 77, 242, 1);
         font-size: 20px;
         margin: 0px;
-        &:hover{
-            background-color:rgb(209, 204, 204, 0.5);
+
+        &:hover {
+            background-color: rgb(209, 204, 204, 0.5);
         }
     }
 }
 
-.memberListVisible{
-    display:flex;
+.memberListVisible {
+    display: flex;
     align-items: start;
-    margin-left:45px;
+    margin-left: 45px;
     max-height: 420px;
-    gap:13px;
-    overflow-y:auto;
+    gap: 13px;
+    overflow-y: auto;
     scrollbar-width: thin;
     transition: max-height 0.3s ease-in-out 0.3s;
 }
@@ -354,90 +402,100 @@
 
 .mainUserChannelSelectionBox:has(.memberListForDirectMessages.memberListVisible) {
     >.directMessagesHeader {
-        
-            >img:nth-child(1) {
-                transform: rotate(90deg);
-            }
+
+        >img:nth-child(1) {
+            transform: rotate(90deg);
+        }
 
     }
 }
 
-.member{
-    display:flex;
+.member {
+    display: flex;
     justify-self: start;
-    width:95%;
-    gap:15px;
-    font-size:18px;
-    padding:0px 0px 0px 0px;
+    width: 95%;
+    gap: 15px;
+    font-size: 18px;
+    font-weight:400;
+    padding: 0px 0px 0px 0px;
     font-family: 'Nunito_regular';
-    position:relative;
+    position: relative;
     cursor: pointer;
-    &:hover{
-        border-radius:0px 25px 25px 0px;
-        background-color:rgba(236, 238, 254, 1);
-        color: rgba(68, 77, 242, 1);
-    }
-    &.active{
-        border-radius:0px 25px 25px 0px;
-        background-color:rgba(236, 238, 254, 1);
+
+    &:hover {
+        border-radius: 0px 25px 25px 0px;
+        background-color: rgba(236, 238, 254, 1);
         color: rgba(68, 77, 242, 1);
     }
 
-    
-    >.activity_status{
-        position:absolute;
-        left:35px;
-        top:40px;
-        width:15px;
-        height:15px;
+    &.active {
+        border-radius: 0px 25px 25px 0px;
+        background-color: rgba(236, 238, 254, 1);
+        color: rgba(68, 77, 242, 1);
+    }
+
+
+    >.activity_status {
+        position: absolute;
+        left: 35px;
+        top: 40px;
+        width: 15px;
+        height: 15px;
         // display:none;
     }
 }
-    .withoutDelay{
-        transition: max-height 0.3s ease-in-out 0s;
-    }
 
-.optionToMinimizeDiv{
-    position:absolute;
-    left:-10px;
-    bottom:127px;
-    width:50px;
-    height:240px;
+.withoutDelay {
+    transition: max-height 0.3s ease-in-out 0s;
+}
+
+.optionToMinimizeDiv {
+    position: absolute;
+    left: -10px;
+    bottom: 127px;
+    width: 50px;
+    height: 245px;
     writing-mode: vertical-lr;
-    text-orientation:mixed;
+    text-orientation: mixed;
     transform: rotate(180deg);
     border-top-left-radius: 25px;
     border-bottom-left-radius: 25px;
-    display:flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    background-color:rgb(190, 185, 185);
+    background-color: rgb(190, 185, 185);
     cursor: pointer;
-    
-        >img:nth-child(2){
+    font-family: 'Nunito_regular';
+    font-weight: 400;
+    >img:nth-child(2) {
+        transform: rotate(-180deg);
+        width: 30px;
+        height: 30px;
+    }
+
+    >img:nth-child(3) {
+        width: 30px;
+        height: 30px;
+        display: none;
+    }
+
+    &:hover {
+        >img:nth-child(2) {
+            display: none;
+        }
+
+        >img:nth-child(3) {
+            display: block;
             transform: rotate(-180deg);
-            width: 30px;
-            height: 30px;
+            transition: 0.3s ease-in-out;
         }
-        >img:nth-child(3){
-            width: 30px;
-            height: 30px;
-            display:none;
-        }
-    &:hover{
-            >img:nth-child(2){
-                display:none;
-            }
-            >img:nth-child(3){
-                display:block;
-                transform: rotate(-180deg);
-                transition: 0.3s ease-in-out;
-            }
+
         color: rgba(68, 77, 242, 1);
     }
-}  
-.minimized{
-    rotate:(180deg);
+}
+
+.minimized {
+    rotate: (180deg);
     transition: 0.3s ease-in-out;
 }
 
@@ -447,6 +505,3 @@
     z-index: 1000;
     display: flex;
 }
-
-
-

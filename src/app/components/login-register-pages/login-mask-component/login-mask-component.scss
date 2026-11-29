@@ -20,28 +20,33 @@
     min-width: 600px;
     min-height: 769px;
     z-index: 1;
+    font-family: 'Nunito_regular';
 
     >p:first-child {
         margin-top: 35px;
         margin-bottom: 30px;
         color: rgba(68, 77, 242, 1);
         font-size: 46px;
+        font-weight: 700;
     }
 
     >p:nth-child(2) {
         margin-top: 0px;
         color: rgba(0, 0, 0, 1);
         font-size: 20px;
+        font-weight: 400;
     }
 
     >.forgotPassword {
-        margin-top: 40px;
+        margin-top: 15px;
         margin-bottom: 33px;
         text-decoration: none;
         background-color: transparent;
         border: none;
         padding: 5px 10px;
         box-sizing: border-box;
+        font-family: 'Figtree';
+        font-size: 18px;
 
         &:hover {
             background-color: rgba(236, 238, 254, 1);
@@ -49,6 +54,7 @@
             padding: 5px 10px;
             color: blue;
             scale: 1.02;
+            cursor: pointer;
         }
     }
 
@@ -62,7 +68,8 @@
         color: rgba(68, 77, 242, 0.8);
         border: none;
         border-radius: 100px;
-        font-size: 16px;
+        font-size: 18px;
+        font-family: 'Nunito_regular';
         padding: 11px 145px;
         transition: 0.3s;
         margin-bottom: 43px;
@@ -90,33 +97,94 @@ form {
     // gap: 40px;
     width: 100%;
     max-width: 500px;
-    height:180px;
-    >input {
-        width: 100%;
-        height: 60px;
-        padding: 18px 32px;
+    height: 180px;
+
+    >.emailWrapper {
+        display: flex;
+        align-items: center;
         border-radius: 100px;
-        border: none;
         box-sizing: border-box;
+        // border: 1px solid grey;
+        min-width: 500px;
+        min-height: 60px;
+        padding: 18px 32px;
         background-color: rgba(236, 238, 254, 1);
-        
+        gap:10px;
+        >input {
+            width: 100%;
+            // min-width: 88%;
+            // box-sizing: border-box;
+            // height: 60px;
+            border: none;
+            font-family: 'Nunito_regular';
+            background-color: rgba(236, 238, 254, 1);
+            &:focus{
+                outline:none;
+            }
+            &::placeholder {
+                font-family: 'Nunito_regular';
+            }
+
+        }
         &:hover {
             outline: 1px solid black;
             cursor: pointer;
         }
     }
-    >.EmailErrorArea{
-        min-height:30px;
-        >p{
-            min-height:20px;
+
+    >.passwordWrapper {
+        display: flex;
+        align-items: center;
+        border-radius: 100px;
+        box-sizing: border-box;
+        // border: 1px solid grey;
+        min-width: 500px;
+        min-height: 60px;
+        padding: 18px 32px;
+        background-color: rgba(236, 238, 254, 1);
+        gap:10px;
+        >input {
+            width: 100%;
+            // min-width: 88%;
+            // box-sizing: border-box;
+            // height: 60px;
+            // padding: 18px 32px;
+            border: none;
+            background-color: rgba(236, 238, 254, 1);
+            font-family: 'Nunito_regular';
+
+            &:focus {
+                outline: none;
+            }
+
+            &::placeholder {
+                font-family: 'Nunito_regular';
+            }
+
+        }
+
+        &:hover {
+            outline: 1px solid black;
+            cursor: pointer;
+        }
+    }
+
+
+    >.EmailErrorArea {
+        min-height: 30px;
+
+        >p {
+            min-height: 20px;
             margin: 5px 0px 5px 0px;
             color: red;
         }
     }
-    >.passwordErrorAria{
-        min-height:30px;
-        >p{
-            min-height:20px;
+
+    >.passwordErrorAria {
+        min-height: 30px;
+
+        >p {
+            min-height: 20px;
             margin: 5px 0px 5px 0px;
             color: red;
         }
@@ -158,8 +226,11 @@ form {
     margin-bottom: 40px;
     gap: 30px;
     height: 49px;
+    font-family: 'Nunito_regular';
 
     >button {
+        font-family: 'Nunito_regular';
+        font-size:18px;
         &:first-child {
             background-color: rgba(68, 77, 242, 1);
             color: white;

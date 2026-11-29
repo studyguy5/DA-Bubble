@@ -17,7 +17,7 @@
         </div>
         <div class="addChannel">
             <img src="./icons/channelPlusIcon.svg">
-            <img src="./icons/plusIconLila.svg">
+            <img (click)="openDialog()" src="./icons/plusIconLila.svg">
         </div>
     </div>
     <div [class.withoutDelay]="this.wasOpenBefore" [class.channelListVisible]="this.collapsingListIsOpen" class="channelKollapsingList">
@@ -25,7 +25,7 @@
             @for(channel of userService.channelTable(); track channel.uuid){
             <p class="channel" (click)="selectChannelAndEmitToParentComponent(channel, $event)"><img src="./icons/lilaRoute.svg"> {{channel.name}}</p>    
             }
-            <!-- <p ><img src="./icons/lilaRoute.svg"> Entwicklerteam</p> -->
+            
             
         </div>
         <div class="newChannelButton">
