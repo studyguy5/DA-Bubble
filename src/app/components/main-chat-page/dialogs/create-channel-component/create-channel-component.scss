@@ -20,13 +20,14 @@
             }
         }
         >h2{
+            font-family: 'Nunito_600';
             margin-top:15px;
         }
     }
     >.descriptionText{
         display:inline-block;
-        margin-left:15px;
-        
+        font-family: 'Nunito_600';
+        margin-bottom:10px;
     }
 }
 
@@ -42,17 +43,20 @@
         >input{
             margin-bottom:20px;
             width:100%;
-            padding:12px 25px;
+            padding:14px 25px;
             border-radius: 25px;
             border: 1px solid rgba(173, 176, 217, 1);
             box-sizing: border-box;
         }
         >label{
+            font-family: 'Nunito_600';
             margin-bottom:20px;
         }
     }
     text-align: end;
     button{
+                font-family: 'Nunito_600';
+                font-size: 18px;
                 margin-right:15px;
                 padding:12px 25px;
                 border-radius: 25px;

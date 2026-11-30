@@ -11,14 +11,15 @@
         z-index: 1;
 
         >button {
-            width: 100px;
+            width: 125px;
             padding: 17px 15px;
             background-color: rgba(68, 77, 242, 1);
             color: white;
             border-radius: 25px;
             border: none;
             cursor: pointer;
-
+            font-family: 'Nunito_600';
+            font-size:18px;
             &:hover {
                 background-color: rgba(68, 77, 242, 0.8);
             }
@@ -58,6 +59,12 @@
 }
 
 .nameAndInputFieldBox {
+    >p{
+        font-family: 'Nunito_600';
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+    }
     >.inputWrapper {
         display: flex;
         justify-content: start;
@@ -78,7 +85,6 @@
             max-width: 390px;
             overflow-y: auto;
             gap: 2px;
-
             &.spezial {
                 min-height: 80px;
             }

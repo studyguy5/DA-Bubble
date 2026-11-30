@@ -14,6 +14,7 @@ section {
     margin-bottom: 20px;
 
     >p {
+        font-family: 'Nunito_600';
         margin: 0px;
         font-size: 24px;
     }
@@ -34,16 +35,24 @@ section {
     align-items: left;
     justify-self: left;
     width: 500px;
-    height: 100px;
+    height: 120px;
 
     >.firstOption {
         display: flex;
         gap: 10px;
+        >p{
+            font-family: 'Nunito_600';
+            font-size:18px;
+        }
     }
 
     >.secondOption {
         display: flex;
         gap: 10px;
+        >p{
+            font-family: 'Nunito_600';
+            font-size:18px;
+        }
     }
 }
 
@@ -67,7 +76,8 @@ section {
         color: white;
         background-color: rgba(68, 77, 242, 1);
         transition: 0.3s;
-
+        font-family: 'Nunito_600';
+        font-size: 18px;
         &:hover {
             transition: 0.3s;
             background-color: rgba(68, 77, 242, 0.7);
@@ -97,6 +107,7 @@ section {
         height: 34px;
         border-radius: 100px;
         border: 1px solid rgba(173, 176, 217, 1);
+        font-family: 'Nunito_600';
         >img:not(:nth-child(2)){
             width:32px;
             height:32px;
@@ -130,9 +141,13 @@ section {
         position: absolute;
         width: 400px;
         display: none;
+        border-radius: 0px 25px 25px 25px;
+        box-sizing: border-box;
+        z-index: 2;
         &.open {
             display: block;
             background-color: white;
+            // border: 2px solid rgb(112, 118, 201);
             border-radius: 25px;
         }
         >.searchResult {
@@ -140,13 +155,26 @@ section {
             justify-content: start;
             align-items: center;
             gap: 15px;
-            width: 400px;
+            width: 390px;
             padding: 10px 15px;
-            // border-radius: 25px;
+            border: 1px solid rgba(173, 176, 217, 0.6);
+            border-radius: 25px;
+            box-sizing: border-box;
+            margin: 5px;
+            cursor: pointer;
+            >p{
+                font-family: 'Nunito_600';
+            }
             z-index: 15;
             box-sizing: border-box;
             margin-top: 5px;
             cursor: pointer;
+            >p{
+                font-family: 'Nunito_600';
+            }
+            &:hover{
+                background-color: rgba(173, 176, 217, 0.5);
+            }
         }
     }
 }

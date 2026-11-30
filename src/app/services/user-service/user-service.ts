@@ -23,6 +23,64 @@ export class UserService {
     this.getCurrentSignedInUser()
 
     this.subscribeToChanges()
+    // this.currenTUser()
+  }
+
+  ownMessage: string = ''
+  async currenTUser(): Promise<any> {
+    let myself = await this.supabase.auth.getUser();
+    if (myself.data?.user?.id) {
+      this.ownMessage = myself.data?.user?.id
+      console.log('currentUser', this.ownMessage)
+
+    }
+    return this.ownMessage
+  }
+
+  async memberListHelperFunction(channel: any) {
+    // let uuid = this.channel.uuid
+    console.log('channel in Service=============', channel)
+    const { data, error } = await this.supabase
+      .from('chat_room_members')
+      .select('user_id, chat_room_id')
+      .eq('chat_room_id', channel.uuid)
+    if (!data || error) return
+    return data ?? []
+  }
+
+  async searchingForMembers(channel: any) {
+    const data = await this.memberListHelperFunction(channel)
+    let memberIds = data?.map((item: any) => item.user_id)
+    const { data: avatarUrl, error: avatarError } = await this.supabase
+      .from('profiles')
+      .select('avatar_url, username, uuid, activity_status, email')
+      .in('uuid', memberIds as any)
+      .order('username', { ascending: true })
+    
+    if (!avatarUrl || avatarError) return
+    return avatarUrl
+  }
+
+  async listingMembersToTag(channel: any) {
+    if (channel !== null) {
+      const data = await this.memberListHelperFunction(channel)
+      let memberIds = data?.map((item: any) => item.user_id)
+      const { data: avatarUrl, error: avatarError } = await this.supabase
+        .from('profiles')
+        .select('avatar_url, username, uuid, email')
+        .in('uuid', memberIds as any)
+        .order('username', { ascending: true });
+      if (!avatarUrl || avatarError) return
+      return avatarUrl
+    } else {
+      const { data: avatarUrl, error: avatarError } = await this.supabase
+        .from('profiles')
+        .select('avatar_url, username, uuid, email')
+        .order('username', { ascending: true });
+      if (!avatarUrl || avatarError) return
+      return avatarUrl
+    }
+
   }
 
   subscribeToChanges() {
