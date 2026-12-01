@@ -5,29 +5,24 @@
 </div>
 <div class="loginHeaderLogoLink">
         <div class="logAndWordWrapper">
-                <!-- <img src="./images/dabubble_logo.svg" alt="logo"> -->
                 <img (click)="goBack()" src="./images/dabubble_LogoBig.svg" alt="logo">
                 <div class="wordDiv">
                     <p class="trademark">DABubble</p>
                 </div>
             </div>
-    <div [class.hideRegisterLink]="this.showAvatar" class="questonCreateAccount">
+    <div [class.hideRegisterLink]="this.showAvatar" class="questionCreateAccount">
         <p>Neu bei DABubble?</p>
         <p class="createAccount" [routerLink]="['register']">Konto erstellen</p>
     </div>
 </div>
 <main>
-    <!-- animation neu gestalten, damit es schön ausschaut und responsiv ist, am besten oberes logo unten einblenden mit div struktur und nach oben animieren -->
-    <!-- @if(activeMask() === 'loginMask'){
-        <app-login-mask-component></app-login-mask-component>
-    }@else if(activeMask() === 'registerMask'){
-        <app-register-mask-component></app-register-mask-component>
-    } -->
-    <!-- <div class="activeMask">
-        
-    </div> -->
+    
     <router-outlet></router-outlet>
 </main>
+<div [class.hideRegisterLink]="this.showAvatar" class="questionCreateAccountMobile">
+    <p>Neu bei DABubble?</p>
+    <p class="createAccountMobile" [routerLink]="['register']">Konto erstellen</p>
+</div>
 <div [class.hideRegisterLink]="this.showAvatar" class="ImpressumDataLinks">
     <a routerLink="/impressum">Impressum</a>
     <a routerLink="legalnotice">Datenschutz</a>

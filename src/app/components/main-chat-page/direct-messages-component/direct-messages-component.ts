@@ -565,7 +565,7 @@ export class DirectMessagesComponent {
   }
 
 
-
+// eventuell auslagern in einen service===================================================
   async sendMessageToSelectedUser() {
     let input = document.getElementById('messageInput') as HTMLTextAreaElement;
     if (!input) return
@@ -597,7 +597,7 @@ export class DirectMessagesComponent {
     const user = this.selectedUser()
     this.userService.createPrivateRoomAndSendMessage(messageText, user)
   }
-
+// eventuell auslagern in einen service==========================================================
   subscribeToChanges() {
 
     const channels = this.supabase.channel('custom-all-channel')

@@ -8,6 +8,19 @@
     background-color: rgba(255, 255, 255, 1);
     filter: blur(0px 10px);
     box-sizing: border-box;
+    @media (max-width: 640px) {
+        max-width: 540px;
+        width: 100%;
+        // max-height: unset;
+        height: 100%;
+    }
+
+    @media (max-width: 580px) {
+        max-width: 400px;
+        width: 100%;
+        // max-height: unset;
+        height: 100%;
+    }
 }
 
 .loginInnerMask {
@@ -82,7 +95,26 @@
 
             outline: 1px solid black;
             cursor: pointer;
+
+            @media (max-width: 640px) {
+                padding: 11px 100px;
+            }
+            @media (max-width: 580px) {
+                padding: 11px 50px;
+            }
         }
+        @media (max-width: 640px) {
+            padding: 11px 100px;
+        }
+        @media (max-width: 580px) {
+            padding: 11px 50px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        min-width: unset;
+        width: 100%;
+    
     }
 }
 
@@ -130,6 +162,10 @@ form {
             outline: 1px solid black;
             cursor: pointer;
         }
+        @media (max-width: 640px) {
+            min-width: unset;
+            width: 100%;
+        }
     }
 
     >.passwordWrapper {
@@ -166,6 +202,10 @@ form {
         &:hover {
             outline: 1px solid black;
             cursor: pointer;
+        }
+        @media (max-width: 640px) {
+            min-width: unset;
+            width: 100%;
         }
     }
 
