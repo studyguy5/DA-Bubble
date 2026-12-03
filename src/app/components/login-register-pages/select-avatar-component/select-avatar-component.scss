@@ -8,6 +8,28 @@
     background-color: rgba(255, 255, 255, 1);
     filter: blur(0px 10px);
     box-sizing: border-box;
+    @media (max-width: 640px) {
+        min-height: 560px;
+        max-height: 560px;
+    }
+    @media (max-width: 480px) {
+        min-width: 410px;
+        max-width: 410px;
+        min-height: 460px;
+        max-height: 460px;
+    }
+    @media (max-width: 440px) {
+        min-width: 350px;
+        max-width: 350px;
+        min-height: 380px;
+        max-height: 380px;
+    }
+    @media (max-width: 370px) {
+        min-width: 280px;
+        max-width: 280px;
+        min-height: 320px;
+        max-height: 320px;
+    }
 }
 
 .avatarInnerMask {
@@ -21,6 +43,24 @@
     min-width: 600px;
     min-height: 660px;
     font-family: 'Nunito_regular';
+    @media (max-width: 640px) {
+        min-width: 450px;
+        min-height: 560px;
+    }
+    @media (max-width: 480px) {
+        min-width: 420px;
+        min-height: 420px;
+    }
+    @media (max-width: 440px) {
+        min-width: 350px;
+        min-height: 380px;
+        max-height: 380px;
+    }
+    @media (max-width: 370px) {
+        min-width: 280px;
+        min-height: 320px;
+        max-height: 320px;
+    }
     >p:first-child {
         margin-top: 35px;
         margin-bottom: 30px;
@@ -61,6 +101,72 @@
                     display:block;
                 }
             }
+            @media(max-width: 640px) {
+                >img:first-child {
+                    width: 30px;
+                    height: 30px;
+                    left: 20px;
+                    top: 35px;
+                }
+                >img:nth-child(2) {
+                    width: 30px;
+                    height: 30px;
+                    left: 20px;
+                    top: 35px;
+                }
+                &:hover{
+                    >img:first-child{
+                        display:none;
+                    }
+                    >img:nth-child(2){
+                        display:block;
+                    }
+                }
+            }
+            @media(max-width: 480px) {
+                >img:first-child {
+                    width: 25px;
+                    height: 25px;
+                    left: 15px;
+                    top: 30px;
+                }
+                >img:nth-child(2) {
+                    width: 25px;
+                    height: 25px;
+                    left: 15px;
+                    top: 30px;
+                }
+                &:hover{
+                    >img:first-child{
+                        display:none;
+                    }
+                    >img:nth-child(2){
+                        display:block;
+                    }
+                }
+            }
+            @media(max-width:370px){
+                >img:first-child {
+                    width: 20px;
+                    height: 20px;
+                    left: 10px;
+                    top: 25px;
+                }
+                >img:nth-child(2) {
+                    width: 20px;
+                    height: 20px;
+                    left: 10px;
+                    top: 25px;
+                }
+                &:hover{
+                    >img:first-child{
+                        display:none;
+                    }
+                    >img:nth-child(2){
+                        display:block;
+                    }
+                }
+            }
         }
 
         >p {
@@ -69,7 +175,34 @@
             color: rgba(68, 77, 242, 1);
             font-size: 46px;
             font-weight: bold;
+            @media (max-width: 640px) {
+                font-size: 36px;
+                margin-top: 30px;
+                margin-bottom: 40px;
+            }
         }
+        @media (max-width: 480px) {
+            >p {
+                font-size: 30px;
+                margin-top: 25px;
+                margin-bottom: 35px;
+            }
+        }
+        @media (max-width: 440px) {
+            >p {
+                font-size: 26px;
+                margin-top: 20px;
+                margin-bottom: 30px;
+            }
+        }
+        @media (max-width: 370px) {
+            >p {
+                font-size: 22px;
+                margin-top: 15px;
+                margin-bottom: 25px;
+            }
+        }
+
     }
     >.avatarHeadlineAndBox{
         display:flex;
@@ -95,7 +228,46 @@
             font-size: 32px;
             margin: 32px 0px 8px 0px;
         }
-
+        @media (max-width: 640px) {
+            >img {
+                width: 128px;
+                height: 128px;
+            }
+            >p{
+                font-size: 24px;
+                margin: 24px 0px 8px 0px;
+            }
+        }
+        @media (max-width: 480px) {
+            >img {
+                width: 100px;
+                height: 100px;
+            }
+            >p{
+                font-size: 20px;
+                margin: 20px 0px 8px 0px;
+            }
+        }
+        @media (max-width: 440px) {
+            >img {
+                width: 70px;
+                height: 70px;
+            }
+            >p{
+                font-size: 16px;
+                margin: 16px 0px 8px 0px;
+            }
+        }
+        @media (max-width: 370px) {
+            >img {
+                width: 50px;
+                height: 50px;
+            }
+            >p{
+                font-size: 14px;
+                margin: 14px 0px 8px 0px;
+            }
+        }
 
     }
 
@@ -136,6 +308,37 @@
                 transform: scale(1.08);
                 // outline: 1px solid rgb(70, 35, 197);
             }
+            @media (max-width: 640px) {
+                width: 56px;
+                height: 56px;
+                >img {
+                    width: 48px;
+                    height: 48px;
+                }
+            }
+            @media (max-width: 480px) {
+                width: 48px;
+                height: 48px;
+                >img {
+                    width: 40px;
+                    height: 40px;
+                }
+            }
+             @media (max-width: 440px) {
+                width: 40px;
+                height: 40px;
+                >img {
+                    width: 32px;
+                    height: 32px;
+                }}
+                @media (max-width: 370px) {
+                width: 32px;
+                height: 32px;
+                >img {
+                    width: 24px;
+                    height: 24px;
+                }}
+            
         }
     }
 
@@ -243,8 +446,36 @@
         width:107px;
         padding: 12px 25px;
         border-radius: 25px;
+
+        @media (max-width: 640px) {
+            width: 90px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        @media (max-width: 480px) {
+            width: 80px;
+            padding: 8px 15px;
+            font-size: 14px;
+        
+        }
+        @media (max-width: 440px) {
+            width: 80px;
+            height: 35px;
+            padding: 6px 10px;
+            font-size: 12px;
+
         }
 
     }
+@media (max-width: 480px) {
+            margin-top: 40px;
+            margin-bottom: 20px;
+        
+        }
+        @media (max-width: 440px) {
+            margin-top: 30px;
+            margin-bottom: 15px;
+        
+        }
 
-
+}

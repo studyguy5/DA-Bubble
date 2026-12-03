@@ -253,7 +253,7 @@ main {
     }
 
     @media (max-height: 780px) {
-        height: calc(101vh - 160px);
+        height: calc(106vh - 180px);
     }
 
     @media (max-height: 740px) {
@@ -343,6 +343,10 @@ main {
             color: rgba(68, 77, 242, 1);
             cursor: pointer;
         }
+        @media (max-height:680px) {
+        padding: 5px 15px;
+        font-size: 16px;
+    }
     }
 
     @media (max-height: 1100px) {
@@ -355,5 +359,6 @@ main {
 
     @media (max-height:680px) {
         bottom: 5px;
+        font-size: 16px;
     }
 }
