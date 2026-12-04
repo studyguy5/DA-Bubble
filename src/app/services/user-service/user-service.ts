@@ -14,6 +14,7 @@ export class UserService {
   channelTable = signal<Channel[]>([])
   currentUser: any = signal<User | null>(null);
   constructor() {
+    this.switchActivityStatus();
     this.startOnline_Offline_Status_listener()
     effect(() => {
 
