@@ -8,9 +8,26 @@
     box-sizing: border-box;
     opacity: 1;
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
-    @media (max-width: 1130px) {
+
+    @media (min-width: 900px) and (max-width: 1130px) {
         width: 300px;
         max-width: 300px;
+        padding: 32px 15px;
+    }
+
+    @media (min-width:680px) and (max-width: 900px) {
+        width: 100%;
+        max-width: 100%;
+        padding: 32px 85px;
+    }
+    @media (min-width:500px) and (max-width: 680px) {
+        width: 100%;
+        max-width: 100%;
+        padding: 32px 35px;
+    }
+    @media (min-width:300px) and (max-width: 530px) {
+        width: 100%;
+        max-width: 100%;
         padding: 32px 15px;
     }
 }
@@ -30,13 +47,18 @@
     align-items: center;
     gap: 15px;
 
+    @media (max-width: 900px) {
+        justify-content: space-between;
+    }
+
     >img {
         width: 60px;
         height: 60px;
-        @media (max-width: 1130px) {
+
+        @media (min-width: 900px) and (max-width: 1130px) {
             width: 50px;
             height: 50px;
-            }
+        }
     }
 
     >h2 {
@@ -48,7 +70,8 @@
         >img:first-child {
             display: block;
             margin-left: 40px;
-            @media (max-width: 1130px) {
+
+            @media (min-width: 900px) and (max-width: 1130px) {
                 margin-left: 0px;
             }
         }
@@ -87,8 +110,13 @@
     gap: 100px;
     height: 46px;
     margin-top: 25px;
-    @media (max-width: 1130px) {
+
+    @media (min-width: 900px) and (max-width: 1130px) {
         gap: 50px;
+    }
+
+    @media (min-width:460px) and (max-width: 900px) {
+        justify-content: space-between;
     }
 
     >.ChannelListDiv {
@@ -96,6 +124,10 @@
         align-items: center;
         gap: 15px;
         cursor: pointer;
+
+        @media (min-width:460px) and (max-width: 900px) {
+            gap:45px;
+        }
 
         >h2 {
             font-family: 'Nunito_regular';
@@ -194,9 +226,11 @@
     gap: 15px;
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
-    @media (max-width: 1130px) {
+
+    @media (min-width: 900px) and (max-width: 1130px) {
         margin-left: 10px;
     }
+
     // background-color:beige;
     >.newChannelButton {
         display: flex;
@@ -259,10 +293,14 @@
         flex-direction: column;
         gap: 10px;
         overflow-y: scroll;
-        @media (max-width: 1130px) {
-            width:230px;
+
+        @media (min-width: 900px) and (max-width: 1130px) {
+            width: 230px;
         }
 
+        @media (max-width: 900px) {
+            width: 70vw;
+        }
         >.channel {
             display: flex;
             align-items: center;
@@ -277,9 +315,11 @@
             font-family: 'Nunito_regular';
             font-weight: 700;
             margin: 0px;
-            @media (max-width: 1130px) {
+
+            @media (min-width: 900px) and (max-width: 1130px) {
                 font-size: 15px;
             }
+
             &:hover {
                 background-color: rgb(209, 204, 204, 0.5);
             }
@@ -438,7 +478,7 @@
     width: 95%;
     gap: 15px;
     font-size: 18px;
-    font-weight:400;
+    font-weight: 400;
     padding: 0px 0px 0px 0px;
     font-family: 'Nunito_regular';
     position: relative;
@@ -489,6 +529,7 @@
     cursor: pointer;
     font-family: 'Nunito_regular';
     font-weight: 400;
+
     >img:nth-child(2) {
         transform: rotate(-180deg);
         width: 30px;

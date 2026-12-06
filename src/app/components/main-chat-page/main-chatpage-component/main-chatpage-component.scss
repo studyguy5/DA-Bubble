@@ -17,8 +17,24 @@ body.mainUserPage{
     // align-items: center;
 }
 
-
-    
+@media (max-width: 900px) {
+    app-direct-messages-component[mode="main"] {
+        flex: 0 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+        width: 0;
+        min-width: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    }
+    app-channel-user-selection-component {
+        flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
+        width: 100%;
+        min-width: 100%;
+        overflow: hidden;
+        opacity: 1;
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    }
+}
     
 .headerSearchBarAndProfileArea{
     display:flex;
@@ -64,6 +80,28 @@ body.mainUserPage{
             input{
                 width:300px;
             }
+        }
+        @media (max-width: 880px) {
+            padding: 17.5px 25px;
+            input{
+                width:200px;
+            }
+        }
+        @media (max-width: 670px) {
+            display:none;
+        }
+    }
+    @media (max-width: 880px) {
+        img:first-child{
+            width:140px;
+            height:49px;
+        }
+    }
+    @media (max-width: 670px) {
+        img:first-child{
+            width:140px;
+            height:49px;
+            margin-left: 10px;
         }
     }
     >.profileAndSettings{
@@ -114,6 +152,10 @@ body.mainUserPage{
     gap:20px;
     padding:0px 20px;
     position:relative;
+    @media (max-width: 430px) {
+        padding: 0px 15px;
+       
+    }
 }
 
 .cdk-overlay-popover:has(.profileLogoutMiniDialog) {
