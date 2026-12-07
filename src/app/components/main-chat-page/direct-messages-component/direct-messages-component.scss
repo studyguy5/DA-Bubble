@@ -62,6 +62,13 @@
             font-family: 'Nunito_regular';
         }
 
+        .mobileBackButton{
+            display:none;
+            @media (max-width:900px) {
+                display:block;
+        }
+    }
+
         >.threadsName {
             display: flex;
             font-weight: 700;

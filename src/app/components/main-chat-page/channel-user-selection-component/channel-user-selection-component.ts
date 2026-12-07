@@ -22,13 +22,13 @@ export class ChannelUserSelectionComponent {
   isMinimized = false
   // avatars: string[]
   initChannel: Channel | null = null
-
+  
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
   readonly DEFAULT_FEMALE_AVATAR = '/images/female_Avatar1.svg';
-
+  
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
-
+  
   selectedUser = output<User>()
   selectedChannel = output<Channel>()
   devSpaceChannel = output<boolean>()
@@ -39,7 +39,7 @@ export class ChannelUserSelectionComponent {
     })
     setTimeout(() => {
       this.changeOpenDelay()
-
+      
     }, 200)
 
   }
@@ -66,7 +66,8 @@ export class ChannelUserSelectionComponent {
 
 
   }
-
+  mobileChoosen = output<boolean>()
+  selectSlideToLeft = output<boolean>()
   selectUserAndEmitToParentComponent(user: User, event: any) {
     let allMembers = document.querySelectorAll('.member') as NodeListOf<HTMLDivElement>;
     let allChannels = document.querySelectorAll('.channel') as NodeListOf<HTMLDivElement>;
@@ -83,8 +84,12 @@ export class ChannelUserSelectionComponent {
     console.log('Selected User???????????============', user)
     this.selectedUser.emit(user)
     this.openDevSpace(false)
+    if(innerWidth < 900){
+      this.mobileChoosen.emit(true)
+      this.selectSlideToLeft.emit(true)
+    }
   }
-
+  
 
   selectChannelFirstTime(channel: Channel) {
     // debugger;

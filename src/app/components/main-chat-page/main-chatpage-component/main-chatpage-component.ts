@@ -33,6 +33,9 @@ export class MainChatpageComponent {
 
   selectedUser = signal<User | null>(null);
   selectedChannel = signal<Channel | null>(null);
+  mobileChoosen = signal(false)
+  selectSlideToLeft = signal(false)
+  
   
   threadsComponent = signal< string| null>(null);
   openthreadsComponent = signal<boolean>(false);
@@ -106,8 +109,32 @@ export class MainChatpageComponent {
   getChoiceFromSelectionComponent(selectedUser: User) {
     this.selectedUser.set(selectedUser);
     this.selectedChannel.set(null);
-    // console.log('input on mainChatpage', this.selectedUser());
+    // this.mobileChoosen.set(true)
+    this.onMobileChoosen(true)
+    this.onSelectSlideToLeft(true)
+    console.log('mobile choosen signal empfangen', this.mobileChoosen());
   }
+
+  onMobileChoosen(choosen: boolean){
+    this.mobileChoosen.set(choosen)
+  }
+
+  onSelectSlideToLeft(choosen: boolean){
+    this.selectSlideToLeft.set(choosen)
+  }
+
+
+
+  slideBackToSelectWindow(){
+    let choosen = false;
+    this.mobileChoosen.set(choosen)
+    this.selectSlideToLeft.set(choosen)
+  }
+
+  onOpenMobileThreadsComponent(open: boolean){
+    this.openthreadsComponent.set(open)
+  }
+
   getChoiceFromChannelSelectionComponent(selectedChannel: Channel) {
     // console.log('input on mainChatpage', selectedChannel);
     this.selectedChannel.set(selectedChannel);

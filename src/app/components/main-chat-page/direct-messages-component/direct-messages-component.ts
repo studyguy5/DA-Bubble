@@ -65,6 +65,11 @@ export class DirectMessagesComponent {
   allMessagesForSearching = input<any[]>([])
   devSpaceSwitch = input<boolean>(false)
 
+  
+    onSelectSlideToLeft = output<boolean>()
+    onMobileChoosen = output<boolean>()
+  
+
   ownMessage: any
   public directChat = inject(UserChatThreadService)
   isLoading = signal<boolean>(false)
@@ -101,6 +106,12 @@ export class DirectMessagesComponent {
     });
 
   }
+
+  selectSlideToLeft(choosen: boolean) {
+    this.onSelectSlideToLeft.emit(choosen)
+    this.onMobileChoosen.emit(choosen)
+  }
+  
 
   selectNextChannel() {
     const next: any = this.userService.channelTable().find(channel => channel.name === 'Welcome-Channel')
@@ -743,10 +754,12 @@ export class DirectMessagesComponent {
     input.focus();
   }
 
+  threadsMobileOpen:any = output()
   startThreadSessionWithSpecificMessagge(messageUUID: string) {
     this.directChat.selectedThreadId.set(messageUUID)
     this.directChat.pullThreadMessagesForReplies()
     this.openthreadsComponent.emit(true)
+    this.threadsMobileOpen.emit(true)
   }
 
   closeThreadsComponent() {
