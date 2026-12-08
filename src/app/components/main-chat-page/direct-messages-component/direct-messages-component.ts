@@ -753,13 +753,21 @@ export class DirectMessagesComponent {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.focus();
   }
-
+  threadsAsDialogOrNot = output<boolean>()
   threadsMobileOpen:any = output()
+  threadId:any = output<string>()
   startThreadSessionWithSpecificMessagge(messageUUID: string) {
     this.directChat.selectedThreadId.set(messageUUID)
     this.directChat.pullThreadMessagesForReplies()
-    this.openthreadsComponent.emit(true)
-    this.threadsMobileOpen.emit(true)
+    if(innerWidth < 1500 && innerWidth > 900){
+      this.threadId.emit(messageUUID)
+      
+    }else{
+      this.openthreadsComponent.emit(true)
+
+    }
+    // this.openthreadsComponent.emit(true)
+    // this.threadsMobileOpen.emit(true)
   }
 
   closeThreadsComponent() {

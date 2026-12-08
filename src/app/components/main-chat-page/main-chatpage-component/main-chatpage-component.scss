@@ -31,6 +31,7 @@ body.mainUserPage{
         flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
         width: 100%;
         min-width: 98%;
+        height: clamp(500px, 100%, 1000px);
         overflow: hidden;
         opacity: 1;
         transform: translateX(-103%);
@@ -40,6 +41,7 @@ body.mainUserPage{
         flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
         width: 100%;
         min-width: 98%;
+        height: clamp(500px, 88vh, 1000px);
         overflow: hidden;
         opacity: 1;
         transform: translateX(-206%);
@@ -180,6 +182,11 @@ body.mainUserPage{
     gap:20px;
     padding:0px 20px;
     position:relative;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     @media(max-width: 900px){
         padding:0px 0px;
     }
@@ -211,13 +218,34 @@ app-direct-messages-component[mode="thread"] {
   flex: 0 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
   width: 0;
   min-width: 0;
+  height: clamp(500px, 88vh, 1000px);
   overflow: hidden;
   opacity: 0;
   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
 }
+// app-direct-messages-component[mode="main"] {
+//   flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+//   width: 100%;
+//   min-width: 0%;
+//   height: clamp(500px, 80vh, 1000px);
+//   overflow: hidden;
+//   opacity: 1;
+//   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
+// }
 
 app-direct-messages-component.threadsComponentActive {
-  flex: 0 0 500px;      /* offen: feste Basis */
+  flex: 0 0 500px;      /* offen: feste Basis (der normale threads-component ist offen*/
   width: 500px;
   opacity: 1;
 }
+
+// app-channel-user-selection-component {
+//         flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
+//         width: 100%;
+//         max-width:366px;
+//         height: clamp(500px, 80vh, 1000px);
+//         min-width: 0%;
+//         overflow: hidden;
+//         opacity: 1;
+//         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+//     }

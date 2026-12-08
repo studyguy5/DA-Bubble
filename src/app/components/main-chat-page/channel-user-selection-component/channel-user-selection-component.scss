@@ -1,7 +1,8 @@
 .mainUserChannelSelectionBox {
     width: 366px;
     max-width: 366px;
-    height: 940px;
+    min-height:0px;
+    height:clamp(500px, 80vh, 940px);
     background-color: rgba(255, 255, 255, 1);
     border-radius: 30px;
     padding: 32px 30px;
