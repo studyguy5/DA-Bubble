@@ -1,6 +1,7 @@
 import { Component, Inject, effect } from '@angular/core';
 import { UserService } from '../../../services/user-service/user-service';
-import { output } from '@angular/core';
+import { UserChatThreadService } from '../../../services/chat-service/user-chat-thread-service';
+import { output, signal } from '@angular/core';
 import { User, Channel } from '../../../interfaces/interfaces';
 import { CreateChannelComponent } from '../dialogs/create-channel-component/create-channel-component';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
@@ -22,24 +23,27 @@ export class ChannelUserSelectionComponent {
   isMinimized = false
   // avatars: string[]
   initChannel: Channel | null = null
-  
+
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
   readonly DEFAULT_FEMALE_AVATAR = '/images/female_Avatar1.svg';
-  
+
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
-  
+
   selectedUser = output<User>()
   selectedChannel = output<Channel>()
   devSpaceChannel = output<boolean>()
-  constructor(public userService: UserService, @Inject(Dialog) private dialog: Dialog) {
+
+  allMessagesForSearchingMobile = signal<any[]>([])
+
+  constructor(public userService: UserService, public userChatThreadService: UserChatThreadService, @Inject(Dialog) private dialog: Dialog) {
     effect(() => {
 
       this.selectFirstChannelAtStart()
     })
     setTimeout(() => {
       this.changeOpenDelay()
-      
+
     }, 200)
 
   }
@@ -47,7 +51,7 @@ export class ChannelUserSelectionComponent {
   devSpaceOpen = false
   openDevSpace(choise: boolean) {
     console.log('openDevSpace')
-    
+
     this.devSpaceChannel.emit(choise);
   }
   async selectFirstChannelAtStart() {
@@ -84,12 +88,12 @@ export class ChannelUserSelectionComponent {
     console.log('Selected User???????????============', user)
     this.selectedUser.emit(user)
     this.openDevSpace(false)
-    if(innerWidth < 900){
+    if (innerWidth < 900) {
       this.mobileChoosen.emit(true)
       this.selectSlideToLeft.emit(true)
     }
   }
-  
+
 
   selectChannelFirstTime(channel: Channel) {
     // debugger;
@@ -147,6 +151,34 @@ export class ChannelUserSelectionComponent {
 
       }
     )
+  }
+
+  async searchForTextMessagesInChannelsAndPrivateMessagesMobile() {
+    let input: any = document.querySelector('.mobileSearchBar')
+    // if (input.value.trim() === '' || input.value === undefined || input.value === null || input.value === ' ') return
+    const searchText = input.value.trim().toLowerCase();
+    if (input.value.trim().length < 1) {
+    this.allMessagesForSearchingMobile.set([])
+    return;
+    }
+      console.log('input.value', input.value)
+      const allMessages = await this.userChatThreadService.getAllMessagesForSearchingPuropose();
+
+      if (searchText === '' || searchText !==
+      input.value.trim().toLowerCase()) {
+    return;
+  }
+      const matches = allMessages
+        ?.filter(message =>
+          message.content
+            ?.toLowerCase()
+            .includes(input.value.trim().toLowerCase())
+        )
+        .map(message => message.content) ?? [];
+        this.allMessagesForSearchingMobile.set([...new Set(matches)]);
+
+    
+
   }
 
 }

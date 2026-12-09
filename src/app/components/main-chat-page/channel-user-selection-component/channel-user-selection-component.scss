@@ -10,26 +10,63 @@
     opacity: 1;
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
 
+    .mobileCommonSearchBar{
+        display: none;
+        width: 100%;
+        height: 40px;
+        background-color: rgb(255, 255, 255);
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 25px;
+        padding: 10px 25px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        >input{
+            width: 80%;
+            height: 100%;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            font-family: 'Nunito_regular';
+            font-size: 16px;
+            color: rgba(128, 128, 128, 1);
+        }
+    }
     @media (min-width: 900px) and (max-width: 1130px) {
         width: 300px;
         max-width: 300px;
         padding: 32px 15px;
+        .mobileCommonSearchBar{
+            display: none;
+        }
     }
 
     @media (min-width:680px) and (max-width: 900px) {
         width: 100%;
         max-width: 100%;
         padding: 32px 85px;
+        .mobileCommonSearchBar{
+            display: none;
+        }
+        
     }
     @media (min-width:500px) and (max-width: 680px) {
         width: 100%;
         max-width: 100%;
         padding: 32px 35px;
+        .mobileCommonSearchBar{
+            display: flex;
+        }
     }
     @media (min-width:300px) and (max-width: 530px) {
         width: 100%;
         max-width: 100%;
         padding: 32px 15px;
+        // .mobileCommonSearchBar{
+        //     display: block;
+        // }
     }
 }
 
