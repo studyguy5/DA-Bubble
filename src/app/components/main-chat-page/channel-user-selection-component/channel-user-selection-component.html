@@ -1,11 +1,66 @@
 <section [class.collapseSelectBox]="!this.selectBoxIsOpen" class="mainUserChannelSelectionBox">
     <div class="mobileCommonSearchBar">
-        <input (input)="searchForTextMessagesInChannelsAndPrivateMessagesMobile()" class="mobileSearchBar" type="text" placeholder="Search">
+        <input (input)="searchForTextMessagesInChannelsAndPrivateMessagesMobile()" class="mobileSearchBar" type="text"
+            placeholder="Search">
         <img src="./icons/search-Icon.svg">
     </div>
     @if(allMessagesForSearchingMobile().length){
+    <div class="searchResultsMobileWrapper">
 
-        <div class="mobileCommonSearchBarResults">
+        @for(message of allMessagesForSearchingMobile(); track message){
+    
+        <div class="messageWrapper">
+            <div class="topLineAndTimestamp">
+                <hr>
+                <p>{{message.created_at | date: 'EEEE d. MMMM'}}</p>
+    
+                <hr>
+            </div>
+            <div [class.foreignMessage]="message.author_id !== this.ownMessage"
+                class="messageReactionsAndProfileWrapperSearchMode" (click)="redirectToChannelOrPrivateRoom(message)">
+    
+                <div class="ProfileNameMessageReactionBox">
+                    <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="nameAndTimeBox">
+    
+                        <p [class.visible]="message.author_id === this.ownMessage" class="time">{{message.created_at |
+                            date: 'HH:mm'}}</p>
+                        <p class="profileName">
+                            {{(this.userService.userTable().find(member => member.uuid ==
+                            message.author_id)?.username) !== 'null' ?
+                            (this.userService.userTable().find(member => member.uuid == message.author_id)?.username) :
+                            (this.userService.userTable().find(member => member.uuid == message.author_id)?.username) ===
+                            'null' ?
+                            'User' : 'User'}}</p>
+                        <p [class.visible]="message.author_id !== this.ownMessage" class="time">{{message.created_at |
+                            date: 'HH:mm'}}</p>
+    
+                    </div>
+                    <p [class.foreignMessage]="message.author_id !== this.ownMessage" class="content">
+                        {{message.content}}</p>
+                    <div class="threadMessageCount">
+                        @let count = $any(message).replies?.[0]?.count ?? 0;
+                        @if (count > 0) {
+                        <p>{{ count }} Antworten</p>
+                        <p>Letze Antwort am {{ this.userChatThreadService.allReplies().filter((reply) =>
+                            reply.parent_message_id ==
+                            message.uuid).at(-1)?.created_at | date: 'HH:mm'}}</p>
+    
+                        }
+    
+                    </div>
+    
+                </div>
+                <div class="AvatarBox">
+                    <img
+                        [src]="(this.userService.userTable().find(member => member.id == message.author_id)?.avatar_url) ? 
+                                    (this.userService.userTable().find(member => member.id == message.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
+                </div>
+    
+            </div>
+        </div>
+        }
+    </div>
+    <!-- <div class="mobileCommonSearchBarResults">
             <div class="mobileCommonSearchBarResultsHeader">
                 <p>Results</p>
             </div>
@@ -16,10 +71,39 @@
                 </div>
                 }
             </div>
-        </div>
+        </div> -->
+    }@else if(searchedMembers){
+        <div class="searchResultsMobileWrapper">
+        @for (member of searchedMembers; track member.uuid) {
+            <div class="member" (click)="selectUserAndEmitToParentComponent(member, $event)">
+                <img
+                    class="avatarImg"
+                    [src]="member.avatar_url === 'null'
+                        ? (member.gender === 'female' ? DEFAULT_FEMALE_AVATAR : DEFAULT_MALE_AVATAR)
+                        : member.avatar_url">
+                <img
+                    class="activity_status"
+                    [src]="member.activity_status ? status_online : status_offline">
+                <p>{{ member.username === 'null' ? 'User' : member.username }}</p>
+            </div>
+        } @empty {
+            <p>Keine Mitglieder gefunden</p>
+        }
+    </div>
+    }@else if(searchedChannels){
+        <div class="searchResultsMobileWrapper">
+        @for (channel of searchedChannels; track channel.uuid) {
+            <div class="channel" (click)="selectChannelAndEmitToParentComponent(channel, $event)">
+                <span>#</span>
+                <p>{{ channel.name }}</p>
+            </div>
+        } @empty {
+            <p>Keine Channels gefunden</p>
+        }
+    </div>
     }@else {
 
-        <div (click)="openDevSpace(true)" class="devSpaceTopDiv">
+    <div (click)="openDevSpace(true)" class="devSpaceTopDiv">
             <img src="./images/devSpaceLogo.svg">
             <h2>DevSpace</h2>
             <div class="editsquare">
@@ -27,63 +111,74 @@
                 <img src="./icons/edit_square_lila.svg">
             </div>
         </div>
-        <div class="channelsHeader">
-            <div (click)="showChannels()" class="ChannelListDiv">
-                <img src="./icons/channelArrowIcon.svg">
-                <img [class.rotate-90]="!this.channelIsOpen" src="./icons/channelsArrowDownLila.svg">
-                <img src="./icons/channelThreePointsIcon.svg">
-                <img src="./icons/channelsThreePointsLila.svg">
-                <h2>Channels</h2>
-            </div>
-            <div class="addChannel">
-                <img src="./icons/channelPlusIcon.svg">
-                <img (click)="openDialog()" src="./icons/plusIconLila.svg">
-            </div>
-        </div>
-        <div [class.withoutDelay]="this.wasOpenBefore" [class.channelListVisible]="this.collapsingListIsOpen" class="channelKollapsingList">
-            <div class="actualChannelsToChoose">
-                @for(channel of userService.channelTable(); track channel.uuid){
-                <p class="channel" (click)="selectChannelAndEmitToParentComponent(channel, $event)"><img src="./icons/lilaRoute.svg"> {{channel.name}}</p>    
-                }
-                
-                
-            </div>
-            <div class="newChannelButton">
-                <img src="./icons/addChannelPlusIcon.svg">
-                <img src="./icons/addChannelPlusIconLila.svg">
-                <p (click)="openDialog()"> Channel hinzufügen</p>
-            </div>
-    
-        </div>
-        <div (click)="showMemberList()" class="directMessagesHeader">
+    <div class="channelsHeader">
+        <div (click)="showChannels()" class="ChannelListDiv">
             <img src="./icons/channelArrowIcon.svg">
-            <img [class.member-rotate-90]="!this.memberListIsOpen" src="./icons/channelsArrowDownLila.svg">
-            <img src="./icons/peopleIcon_black.svg">
-            <img src="./icons/peopleIcon_lila.svg">
-            <h2>Direct Messages</h2>
+            <img [class.rotate-90]="!this.channelIsOpen" src="./icons/channelsArrowDownLila.svg">
+            <img src="./icons/channelThreePointsIcon.svg">
+            <img src="./icons/channelsThreePointsLila.svg">
+            <h2>Channels</h2>
         </div>
-        <div [class.withoutDelay]="this.wasOpenBefore" [class.memberListVisible]="this.memberListVisible" class="memberListForDirectMessages">
-            @if(userService.userTable().length > 0){
-            @for(user of userService.userTable(); track user){
-            @if(user.gender === 'male'){
-                <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member" >
-            <img [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url"> <p>{{user.username === 'null' ? 'User' : user.username}}</p>
-                 <p>{{user.activity_status}}</p>
-                </div>
-            }@else{
-                <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member" >
-                <img class="avatarImg" [src]="user.avatar_url === 'null' ? this.DEFAULT_FEMALE_AVATAR : user.avatar_url"> <img class="activity_status" [src]="user.activity_status === true ? this.status_online : this.status_offline"> 
-                <p>{{user.username === 'null' ? 'User' : user.username}}</p>
-                
-                </div>
+        <div class="addChannel">
+            <img src="./icons/channelPlusIcon.svg">
+            <img (click)="openDialog()" src="./icons/plusIconLila.svg">
+        </div>
+    </div>
+    <div [class.withoutDelay]="this.wasOpenBefore" [class.channelListVisible]="this.collapsingListIsOpen"
+        class="channelKollapsingList">
+        <div class="actualChannelsToChoose">
+            @for(channel of userService.channelTable(); track channel.uuid){
+            <p class="channel" (click)="selectChannelAndEmitToParentComponent(channel, $event)"><img
+                    src="./icons/lilaRoute.svg"> {{channel.name}}</p>
             }
-        }
-    }
-            
-        </div>
-    }
 
+
+        </div>
+        <div class="newChannelButton">
+            <img src="./icons/addChannelPlusIcon.svg">
+            <img src="./icons/addChannelPlusIconLila.svg">
+            <p (click)="openDialog()"> Channel hinzufügen</p>
+        </div>
+
+    </div>
+    <div (click)="showMemberList()" class="directMessagesHeader">
+        <img src="./icons/channelArrowIcon.svg">
+        <img [class.member-rotate-90]="!this.memberListIsOpen" src="./icons/channelsArrowDownLila.svg">
+        <img src="./icons/peopleIcon_black.svg">
+        <img src="./icons/peopleIcon_lila.svg">
+        <h2>Direct Messages</h2>
+    </div>
+    <div [class.withoutDelay]="this.wasOpenBefore" [class.memberListVisible]="this.memberListVisible"
+        class="memberListForDirectMessages">
+        @if(userService.userTable().length > 0){
+        @for(user of userService.userTable(); track user){
+        @if(user.gender === 'male'){
+        <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
+            <img [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url">
+            <p>{{user.username === 'null' ? 'User' : user.username}}</p>
+            <p>{{user.activity_status}}</p>
+        </div>
+        }@else{
+        <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
+            <img class="avatarImg" [src]="user.avatar_url === 'null' ? this.DEFAULT_FEMALE_AVATAR : user.avatar_url">
+            <img class="activity_status"
+                [src]="user.activity_status === true ? this.status_online : this.status_offline">
+            <p>{{user.username === 'null' ? 'User' : user.username}}</p>
+
+        </div>
+        }
+        }
+        }
+
+    </div>
+    }
+    <div (click)="openDevSpace(true)" class="editsquareMobile">
+        <img src="./icons/edit_square_white.svg">
+        <img src="./icons/edit_square_lila.svg">
+    </div>
     <div (click)="collapseSelectBox()" class="optionToMinimizeDiv">
-        <p>Workspace-Menü schließen</p> <img [class.minimized]="this.isMinimized" src="./icons/minimizeIcon_Black.svg"><img [class.minimized]="this.isMinimized" src="./icons/minimizeIcon_Lila.svg">
+        <p>Workspace-Menü schließen</p> <img [class.minimized]="this.isMinimized"
+            src="./icons/minimizeIcon_Black.svg"><img [class.minimized]="this.isMinimized"
+            src="./icons/minimizeIcon_Lila.svg">
     </div>
 </section>

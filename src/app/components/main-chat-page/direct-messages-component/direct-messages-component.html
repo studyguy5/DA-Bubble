@@ -9,12 +9,12 @@
             }
             @if(mode() === 'main'){
             @if(selectedUser(); as user){
-            <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg">
+            <!-- <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg"> -->
             <img class="avatar" [src]="user.avatar_url === 'null'? this.DEFAULT_MALE_AVATAR : user.avatar_url">
             <h2 (click)="openInfoDialog()">{{user.username === 'null' ? 'User' : user.username}}</h2>
 
             }@else if(selectedChannel(); as channel){
-            <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg">
+            
             <img class="routeblack" src="./icons/chatRouteIcon.svg">
             <img class="routeLila" src="./icons/routeLila.svg">
             <h2 (click)="openInfoDialog()">{{channel.name}}</h2>
@@ -22,10 +22,13 @@
             <img class="lilaArrowDown" src="./icons/lilaArrowDown.svg">
             }@else if(devSpaceSwitch() === true && selectedChannel() === null && selectedUser() === null){
             <div class="devSpaceWrapper">
-                <p>DevSpace is Active Neue Nachricht</p>
+                <div class="devspaceWrapperHeadline">
+                    <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg">
+                    <p>DevSpace is Active Neue Nachricht</p>
+                </div>
                 <div #topInputField class="searchBarForMembers">
                     <input (input)="searchForMembersInTextField()" type="text" id="neutralInput"
-                        placeholder="Nachricht schreiben an....">
+                        placeholder="Nachricht schreiben an @..... oder #....">
                 </div>
             </div>
             }

@@ -16,6 +16,11 @@ body.mainUserPage{
         width:98%;
         overflow:clip;
     }
+     @media (max-width:600px) {
+        // margin-top:10px;
+        width:100%;
+        
+    }
 }
 
 @media(min-width:901px){
@@ -73,6 +78,7 @@ body.mainUserPage{
         flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
         width: 100%;
         min-width: 100%;
+        height: clamp(500px, 80vh, 1000px);
         overflow: hidden;
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
@@ -87,12 +93,67 @@ body.mainUserPage{
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
     }
 }
+
+@media (max-width:600px){
+    app-channel-user-selection-component {
+        flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
+        width: 100%;
+        min-width: 100%;
+        border-radius: 0px;
+        height: clamp(500px, 100%, 100%);
+        overflow: hidden;
+        opacity: 1;
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    }
+    
+}
     
 .headerSearchBarAndProfileArea{
     display:flex;
     justify-content: space-between;
     align-items:center;
     padding: 0 10px;
+    min-height:69px;
+    >.backButtonDiv{
+        display:none;
+        &.show{
+            display:flex;
+        }
+        cursor:pointer;
+        >.mobileBackButton{
+            width:30px;
+        }
+        >img:nth-child(1){
+            display:none;
+            &.show{
+                display:block;
+                margin-left:10px;
+                height:49px;
+            }
+        }
+        >img:nth-child(2){
+            display:none;
+            // margin-left:10px;
+            &.show{
+                display:block;
+                height:49px;
+
+            }
+        }
+    }
+    >img:nth-child(2){
+        display:block;
+        margin-left:10px;
+        &.show{
+            display:none;
+        }
+        @media(max-width:600px){
+            height:49px;
+            width:auto;
+            margin-left:10px;
+    
+        }
+    }
     >.searchBar{
         padding: 17.5px 45px;
         background-color:rgba(255, 255, 255, 1);
@@ -133,11 +194,8 @@ body.mainUserPage{
                 width:300px;
             }
         }
-        @media (max-width: 880px) {
-            padding: 17.5px 25px;
-            input{
-                width:200px;
-            }
+        @media (max-width: 900px) {
+            display:none;
         }
         @media (max-width: 680px) {
             display:none;
@@ -169,10 +227,10 @@ body.mainUserPage{
             width: 50px;
             height: 50px;
         }
-        >img:nth-child(2){
+        >img:nth-child(3){
             position:absolute;
-            top:36px;
-            left:89px;
+            top:45px;
+            left:100px;
             width:15px;
             height:15px;
         }
@@ -182,6 +240,18 @@ body.mainUserPage{
         >p{
             font-weight:bold;
             font-size:20px;
+            @media(max-width:600px){
+                display:none;
+            }
+    }
+    @media(max-width:600px){
+        >img:nth-child(3){
+            position:absolute;
+            top:35px;
+            left:35px;
+            width:15px;
+            height:15px;
+        }
     }
     &:hover{
         cursor: pointer;
@@ -195,6 +265,7 @@ body.mainUserPage{
             display:none;
         }
     }
+    
 }
 }
 
@@ -204,13 +275,16 @@ body.mainUserPage{
     gap:20px;
     padding:0px 20px;
     position:relative;
-    height: calc(100vh - 120px);
+    height: calc(100vh - 115px);
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
     @media(max-width: 900px){
         // padding:0px 0px;
+    }
+    @media(max-width: 600px){
+        padding:0px 0px;
     }
     @media (max-width: 430px) {
         padding: 0px 15px;

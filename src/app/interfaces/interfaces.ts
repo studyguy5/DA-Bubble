@@ -1,4 +1,5 @@
 export interface User {
+    uuid: string;
     id: string;
     username: string;
     activity_status: boolean;

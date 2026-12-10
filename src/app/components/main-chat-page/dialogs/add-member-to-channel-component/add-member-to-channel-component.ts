@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { ChangeDetectorRef } from '@angular/core';
 
+
 export interface AddMemberToChannelDialogData {
   title: string,
   channel: any

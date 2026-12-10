@@ -1,14 +1,18 @@
 
 <div class="topLayerChatbox">
     <div class="headerSearchBarAndProfileArea">
-        <img src="./images/dabubble_logo.svg">
+        <div [class.show]="mobileChoosen()" (click)="slideBackToSelectWindow()" class="backButtonDiv">
+            <img [class.show]="mobileChoosen()"  class="mobileBackButton" src="./icons/backButton_black.svg">
+            <img [class.show]="mobileChoosen()" src="./images/devSpaceMobile.svg">
+        </div>
+        <img [class.show]="mobileChoosen()" src="./images/dabubble_logo.svg">
         <div class="searchBar">
             <input (input)="searchForTextMessagesInChannelsAndPrivateMessages()" type="text" placeholder="Dev-Space durchsuchen" id="devSearch">
             <img src="./icons/search-Icon.svg">
         </div>
         <div #profileLogoutMiniMenu (click)="openProfileLogoutMiniMenu()" class="profileAndSettings">
             @if(userService.currentUser() && userService.currentUser() != null) {
-                {{userService.currentUser()?.username}}
+               <p>{{userService.currentUser()?.username}}</p> 
             }@else {
                 {{'Guest'}}
             }

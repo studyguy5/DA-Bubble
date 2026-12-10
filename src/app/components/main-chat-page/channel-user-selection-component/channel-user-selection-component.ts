@@ -5,11 +5,13 @@ import { output, signal } from '@angular/core';
 import { User, Channel } from '../../../interfaces/interfaces';
 import { CreateChannelComponent } from '../dialogs/create-channel-component/create-channel-component';
 import { Dialog, DialogConfig } from '@angular/cdk/dialog';
+import { DatePipe } from '@angular/common';
+import { TagMembersComponent } from '../dialogs/tag-members-component/tag-members-component';
 
 
 @Component({
   selector: 'app-channel-user-selection-component',
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './channel-user-selection-component.html',
   styleUrl: './channel-user-selection-component.scss',
 })
@@ -23,6 +25,8 @@ export class ChannelUserSelectionComponent {
   isMinimized = false
   // avatars: string[]
   initChannel: Channel | null = null
+
+  ownMessage: any = null
 
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
   readonly DEFAULT_FEMALE_AVATAR = '/images/female_Avatar1.svg';
@@ -40,6 +44,9 @@ export class ChannelUserSelectionComponent {
     effect(() => {
 
       this.selectFirstChannelAtStart()
+      this.userService.currenTUser().then(userId => {
+        this.ownMessage = userId;
+      });
     })
     setTimeout(() => {
       this.changeOpenDelay()
@@ -53,6 +60,10 @@ export class ChannelUserSelectionComponent {
     console.log('openDevSpace')
 
     this.devSpaceChannel.emit(choise);
+    
+    if (innerWidth < 900) {
+    this.openSelectedOnMobile()
+  }
   }
   async selectFirstChannelAtStart() {
     let welcomeChannelId = await this.userService.getWelcomeChannelId()
@@ -89,9 +100,8 @@ export class ChannelUserSelectionComponent {
     this.selectedUser.emit(user)
     this.openDevSpace(false)
     if (innerWidth < 900) {
-      this.mobileChoosen.emit(true)
-      this.selectSlideToLeft.emit(true)
-    }
+    this.openSelectedOnMobile()
+  }
   }
 
 
@@ -115,8 +125,44 @@ export class ChannelUserSelectionComponent {
 
     this.selectedChannel.emit(selectedChannel)
     this.openDevSpace(false)
+    if (innerWidth < 900) {
+    this.openSelectedOnMobile()
   }
+  }
+  
+  
+  redirectToChannelOrPrivateRoom(message: any) {
+    const messageType = message.chat_rooms?.message_type;
 
+    if (messageType === 'channel') {
+      const channel = this.userService.channelTable()
+        .find(item => item.uuid === message.chat_room_id);
+
+      if (channel) {
+        this.selectedChannel.emit(channel);
+        this.openDevSpace(false);
+      }
+
+      
+    }
+    if (messageType === 'private') {
+      const user = this.userService.userTable()
+        .find(item => item.uuid === message.chat_room_id);
+      if (user) {
+        this.selectedUser.emit(user);
+        this.openDevSpace(false);
+      }
+
+    }
+    if (innerWidth < 900) {
+    this.openSelectedOnMobile()
+  }
+}
+
+openSelectedOnMobile(){
+  this.mobileChoosen.emit(true)
+  this.selectSlideToLeft.emit(true)
+}
   showChannels() {
     this.channelIsOpen = !this.channelIsOpen
     this.collapsingListIsOpen = !this.collapsingListIsOpen
@@ -153,31 +199,45 @@ export class ChannelUserSelectionComponent {
     )
   }
 
+  searchedMembers: any
+  searchedChannels: any
   async searchForTextMessagesInChannelsAndPrivateMessagesMobile() {
     let input: any = document.querySelector('.mobileSearchBar')
-    // if (input.value.trim() === '' || input.value === undefined || input.value === null || input.value === ' ') return
     const searchText = input.value.trim().toLowerCase();
+    const userOrChannelSearch = searchText.slice(1).trim();
     if (input.value.trim().length < 1) {
-    this.allMessagesForSearchingMobile.set([])
-    return;
+      this.allMessagesForSearchingMobile.set([])
+      this.searchedMembers = null
+      this.searchedChannels = null
+      return;
     }
-      console.log('input.value', input.value)
-      const allMessages = await this.userChatThreadService.getAllMessagesForSearchingPuropose();
+    if(input.value.startsWith('@')){
+      // debugger;
+      let members = this.userService.userTable()
+      this.searchedMembers = members.filter(member => member.username.toLowerCase().includes(userOrChannelSearch))
+      this.allMessagesForSearchingMobile.set([])
+      return;
+    }
+    if(input.value.startsWith('#')){
+      let channels = this.userService.channelTable()
+      this.searchedChannels = channels.filter(channel => channel.name.toLowerCase().includes(userOrChannelSearch))
+      this.allMessagesForSearchingMobile.set([])
+      return;
+    }
+    console.log('input.value', input.value)
+    const allMessages = await this.userChatThreadService.getAllMessagesForSearchingPuropose();
 
-      if (searchText === '' || searchText !==
+    if (searchText === '' || searchText !==
       input.value.trim().toLowerCase()) {
-    return;
-  }
-      const matches = allMessages
-        ?.filter(message =>
-          message.content
-            ?.toLowerCase()
-            .includes(input.value.trim().toLowerCase())
-        )
-        .map(message => message.content) ?? [];
-        this.allMessagesForSearchingMobile.set([...new Set(matches)]);
+      return;
+    }
+    const matches = allMessages
+      ?.filter(message => message.content?.toLowerCase().includes(input.value.trim().toLowerCase())
+      ) ?? [];
 
-    
+    this.allMessagesForSearchingMobile.set(matches);
+
+
 
   }
 

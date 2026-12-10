@@ -166,6 +166,11 @@ export class MainChatpageComponent {
     this.selectSlideToLeft.set(choosen)
   }
 
+  // selectSlideToLeft(choosen: boolean) {
+  //   this.onSelectSlideToLeft.emit(choosen)
+  //   this.onMobileChoosen.emit(choosen)
+  // }
+
 
 
   slideBackToSelectWindow() {
@@ -179,11 +184,9 @@ export class MainChatpageComponent {
   }
 
   getChoiceFromChannelSelectionComponent(selectedChannel: Channel) {
-    // console.log('input on mainChatpage', selectedChannel);
     this.selectedChannel.set(selectedChannel);
-    // console.log('PARENT SIGNAL', this.selectedChannel()?.uuid);
     this.selectedUser.set(null);
-    // console.log('PARENT SIGNAL DANACH', this.selectedChannel()?.uuid);
+    
   }
 
 
