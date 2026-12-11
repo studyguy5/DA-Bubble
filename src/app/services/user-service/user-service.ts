@@ -96,7 +96,7 @@ export class UserService {
           if (me && payload.new?.uuid === me.uuid) {
             this.currentUser.update((state: any) => ({
               ...state,
-              avatar: payload.new.avatar,
+              avatar_url: payload.new.avatar_url,
               activity_status: payload.new.activity_status,
             }));
           }

@@ -61,11 +61,27 @@
         gap: 10px;
         gap:20px;
         cursor: pointer;
+        @media(min-width:300px) and (max-width:600px),(max-height:900px){
+            gap:10px;
+        }
+        >.avatar{
+            width:50px;
+            height:50px;
+            @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                width:40px;
+                height:40px;
+            }
+            
+        }
         >h2{
-
+            
             font-size: 24px;
             font-weight: 700;
             font-family: 'Nunito_regular';
+            @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                font-size:18px;
+                
+            }
         }
 
         .mobileBackButton{
@@ -173,10 +189,10 @@
             display: none;
         }
 
-        >.avatar {
-            width: 50px;
-            height: 50px;
-        }
+        // >.avatar {
+        //     width: 50px;
+        //     height: 50px;
+        // }
     }
 
     .ChannelMemberViewAndInfo {
@@ -516,6 +532,9 @@
             margin: 0px;
             border-radius: 20px;
             border: 1px solid rgba(173, 176, 217, 1);
+            @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                font-size:16px;
+            }
         }
     }
 
@@ -540,16 +559,48 @@
         justify-content: flex-end;
         gap: 30px;
         padding: 0px 35px;
+        @media(min-width:300px) and (max-width:600px),(max-height:900px){
+            gap:10px;
+            padding:0px 20px;
+        }
 
         &.foreignMessage {
             justify-content: flex-end;
             flex-direction: row-reverse;
 
             >.ProfileNameMessageReactionBox {
+                @media (min-width:300px) and (max-width:600px),(max-height:900px){
+                        gap:4px;
+                        }
+                >.nameAndTimeBox{
+                    >.profileName{
+
+                        font-size:17px;
+                    }
+                }
                 >.content {
                     background-color: rgba(236, 238, 254, 1);
                     color: black;
+                    &.foreignMessage{
+                        @media (min-width:300px) and (max-width:600px),(max-height:900px){
+                        font-size:17px;
+                        }
+                    }
                     // font-family: 'Nunito_regular';
+                }
+                .reactionsAndSmileyBox{
+                    @media (min-width:300px) and (max-width:600px),(max-height:900px){
+                        height:35px;
+                        margin:0px;
+                        }
+                    >.smileyIcon{
+                        height:35px;
+                        @media (min-width:300px) and (max-width:600px),(max-height:900px){
+                           >svg{
+                          height:35px;     
+                        } 
+                            }
+                    }
                 }
             }
         }
@@ -675,6 +726,9 @@
             // align-items:flex-end;
             justify-content: start;
             gap: 8px;
+            @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                gap:4px;
+            }
 
             >.profileName {
                 margin: 0px;
@@ -857,7 +911,18 @@
                 display: flex;
                 gap: 13px;
                 margin-bottom: 8px;
-
+                @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                    height:30px;
+                    margin-bottom:10px;
+                }
+                >.smileyIcon{
+                    height:40px;
+                    @media(min-width:300px) and (max-width:600px),(max-height:900px){
+                        
+                            height:30px;
+                        
+                    }
+                }
                 >.emojiBoxWithCounter {
                     display: flex;
                     align-items: center;
