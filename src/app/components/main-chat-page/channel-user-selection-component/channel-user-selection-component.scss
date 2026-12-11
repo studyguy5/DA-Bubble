@@ -11,11 +11,12 @@
     opacity: 1;
     position: relative;
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
-    @media(max-width:600px){
-        border-radius:0px;
+
+    @media(max-width:600px) {
+        border-radius: 0px;
         height: 100%;
-    
-    }
+
+    } 
 
     .messageWrapper {
         display: flex;
@@ -189,19 +190,21 @@
             font-size: 16px;
             color: rgba(128, 128, 128, 1);
         }
+        @media(min-width:300px) and (max-width:530px){
+            margin-bottom: 10px;
+            padding:8px 25px;
+            height: 35px;
+            
+        }
     }
 
-    .searchResultsMobileWrapper{
+    .searchResultsMobileWrapper {
         overflow-y: auto;
-        height:calc(100% - 60px);
-        max-height:fit-content;
+        height: calc(100% - 60px);
+        max-height: fit-content;
     }
 
-    // @media(max-width:900px) {
-    //     .mobileCommonSearchBar {
-    //         display: flex;
-    //     }
-    // }
+
 
     @media (min-width: 900px) and (max-width: 1130px) {
         width: 300px;
@@ -228,7 +231,7 @@
         width: 100%;
         max-width: 100%;
         padding: 32px 35px;
-        
+
         .mobileCommonSearchBar {
             display: flex;
         }
@@ -237,10 +240,8 @@
     @media (min-width:300px) and (max-width: 530px) {
         width: 100%;
         max-width: 100%;
-        padding: 32px 15px;
-        // .mobileCommonSearchBar{
-        //     display: block;
-        // }
+        padding: 28px 15px;
+
     }
 }
 
@@ -260,7 +261,7 @@
     gap: 15px;
 
     @media (max-width: 900px) {
-        display:none;
+        display: none;
     }
 
     >img {
@@ -272,7 +273,7 @@
             height: 50px;
         }
     }
-    
+
 
     >h2 {
         font-family: 'Nunito_regular';
@@ -292,7 +293,7 @@
         >img:last-child {
             display: none;
 
-            
+
         }
     }
 
@@ -332,6 +333,16 @@
 
     @media (min-width:460px) and (max-width: 900px) {
         justify-content: space-between;
+    }
+
+    @media(min-width:300px) and (max-width:530px),(max-height:900px) {
+        margin-top: 10px;
+        .ChannelListDiv {
+
+            >h2 {
+                font-size: 20px;
+            }
+        }
     }
 
     >.ChannelListDiv {
@@ -457,6 +468,11 @@
             font-weight: 400;
             font-size: 18px;
             margin: 0px;
+
+            @media (min-width: 300px) and (max-width: 530px),(max-heigth:900px) {
+                font-size: 16px;
+            }
+            
         }
 
         >img:first-child {
@@ -473,6 +489,8 @@
         &:hover {
             cursor: pointer;
             color: rgba(68, 77, 242, 1);
+            
+            
 
             >img:first-child {
                 display: none;
@@ -533,7 +551,11 @@
             margin: 0px;
 
             @media (min-width: 900px) and (max-width: 1130px) {
-                font-size: 15px;
+                font-size: 17px;
+            }
+
+            @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+                font-size: 16px;
             }
 
             &:hover {
@@ -581,6 +603,9 @@
         font-size: 20px;
         font-weight: 700;
 
+        @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+            font-size: 18px;
+        }
     }
 
     &:hover {
@@ -633,6 +658,9 @@
             font-size: 20px;
             font-weight: 700;
             color: rgba(68, 77, 242, 1);
+            @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+                font-size: 18px;
+            }
         }
     }
 }
@@ -669,12 +697,13 @@
     flex-direction: column;
     min-height: 0px;
     // height: clamp(100px, 80%, 420px);
-    max-height: calc(90vh - 120px - 400px);
+    max-height: calc(90vh - 160px - 400px);
     gap: 13px;
     overflow-y: auto;
     scrollbar-width: thin;
     transition: max-height 0.3s ease-in-out 0.3s;
-    @media(max-width:600px){
+
+    @media(max-width:600px) {
         max-height: calc(100% - 100px - 180px);
     }
 }
@@ -706,6 +735,20 @@
     position: relative;
     cursor: pointer;
 
+    @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+        font-size: 17px;
+        height:48px;
+        >p{
+            margin: 13px 0px;
+        }
+        >.avatarImg {
+            width: 40px;
+            height: 50px;
+            // scale:0.8;
+        }
+
+    }
+
     &:hover {
         border-radius: 0px 25px 25px 0px;
         background-color: rgba(236, 238, 254, 1);
@@ -725,7 +768,14 @@
         top: 40px;
         width: 15px;
         height: 15px;
-        // display:none;
+
+        @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+            width: 13px;
+            height: 13px;
+            top: 30px;
+            left: 30px;
+
+        }
     }
 }
 
@@ -757,8 +807,9 @@
         right: 25px;
         bottom: 25px;
         position: absolute;
-        @media(min-width:900px){
-            display:none;
+
+        @media(min-width:900px) {
+            display: none;
         }
     }
 
@@ -772,8 +823,9 @@
         bottom: 25px;
         position: absolute;
         display: none;
-        @media(min-width:900px){
-            display:none;
+
+        @media(min-width:900px) {
+            display: none;
         }
     }
 
@@ -786,9 +838,10 @@
             display: block;
         }
     }
-    @media(min-width:900px){
-            display:none;
-        }
+
+    @media(min-width:900px) {
+        display: none;
+    }
 
 }
 
@@ -836,6 +889,9 @@
 
         color: rgba(68, 77, 242, 1);
     }
+    @media(max-width:900px) {
+        display: none;
+    }
 }
 
 .minimized {
@@ -862,7 +918,7 @@
     box-sizing: border-box;
     scrollbar-width: thin;
 
-    > .member {
+    >.member {
         position: relative;
         display: flex;
         align-items: center;
@@ -873,7 +929,7 @@
         box-sizing: border-box;
         border-radius: 28px;
 
-        > .avatarImg {
+        >.avatarImg {
             // flex: 0 0 42px;
             width: 50px;
             height: 50px;
@@ -881,21 +937,21 @@
             object-fit: cover;
         }
 
-        > .activity_status {
+        >.activity_status {
             left: 44px;
             top: 37px;
             width: 14px;
             height: 14px;
         }
 
-        > p {
+        >p {
             margin: 0;
             font-family: 'Nunito_regular';
             font-size: 16px;
         }
     }
 
-    > .channel {
+    >.channel {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -908,23 +964,23 @@
         font-family: 'Nunito_regular';
         font-size: 16px;
 
-        > span {
+        >span {
             font-size: 20px;
             font-weight: 700;
         }
 
-        > p {
+        >p {
             margin: 0;
         }
     }
 
-    > .member:hover,
-    > .channel:hover {
+    >.member:hover,
+    >.channel:hover {
         background-color: rgba(236, 238, 254, 1);
         color: rgba(68, 77, 242, 1);
     }
 
-    > p {
+    >p {
         margin: 0;
         padding: 8px 12px;
         color: rgba(128, 128, 128, 1);

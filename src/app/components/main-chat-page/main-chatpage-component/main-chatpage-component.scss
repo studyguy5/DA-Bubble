@@ -105,6 +105,36 @@ body.mainUserPage{
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
     }
+    app-direct-messages-component[mode="main"].mobileChoosen {
+        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+        width: 100%;
+        min-width: 100%;
+        height: clamp(500px, 100%, 1000px);
+        overflow: hidden;
+        opacity: 1;
+        transform: translateX(-103%);
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    }
+    app-direct-messages-component[mode="main"].mobileChoosen.threasactiveSlideToLeft {
+        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+        width: 100%;
+        min-width: 100%;
+        height: clamp(500px, 100%, 1000px);
+        overflow: hidden;
+        opacity: 1;
+        transform: translateX(-211%);
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    }
+    app-direct-messages-component[mode="thread"].mobileOpen.threadsComponentActive {
+        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+        width: 100%;
+        min-width: 100%;
+        height: clamp(500px, 100%, 1000px);
+        overflow: hidden;
+        opacity: 1;
+        transform: translateX(-207%);
+        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    }
     
 }
     
@@ -235,7 +265,14 @@ body.mainUserPage{
             height:15px;
         }
         >img:nth-child(4){
+            display:block;
+            width:28px;
+            height:26px;
+        }
+        >img:nth-child(5){
             display:none;
+            width:28px;
+            height:26px;
         }
         >p{
             font-weight:bold;
@@ -257,11 +294,11 @@ body.mainUserPage{
         cursor: pointer;
         color:blue;
         transition: 0.3s ease-in-out;
-        >img:nth-child(4){
+        >img:nth-child(5){
             display:block;
             margin-top:-2px;
         }
-        >img:nth-child(3){
+        >img:nth-child(4){
             display:none;
         }
     }
@@ -286,10 +323,10 @@ body.mainUserPage{
     @media(max-width: 600px){
         padding:0px 0px;
     }
-    @media (max-width: 430px) {
-        padding: 0px 15px;
+    // @media (max-width: 430px) {
+    //     padding: 0px 15px;
        
-    }
+    // }
 }
 
 .cdk-overlay-popover:has(.profileLogoutMiniDialog) {
@@ -306,9 +343,7 @@ body.mainUserPage{
 
 
 
-// app-direct-messages-component[mode="thread"] {
-//   display: none;
-// }
+
 
 app-direct-messages-component[mode="thread"] {
   flex: 0 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
@@ -319,15 +354,7 @@ app-direct-messages-component[mode="thread"] {
   opacity: 0;
   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
 }
-// app-direct-messages-component[mode="main"] {
-//   flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-//   width: 100%;
-//   min-width: 0%;
-//   height: clamp(500px, 80vh, 1000px);
-//   overflow: hidden;
-//   opacity: 1;
-//   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
-// }
+
 
 app-direct-messages-component.threadsComponentActive {
   flex: 0 0 500px;      /* offen: feste Basis (der normale threads-component ist offen*/
@@ -335,13 +362,3 @@ app-direct-messages-component.threadsComponentActive {
   opacity: 1;
 }
 
-// app-channel-user-selection-component {
-//         flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
-//         width: 100%;
-//         max-width:366px;
-//         height: clamp(500px, 80vh, 1000px);
-//         min-width: 0%;
-//         overflow: hidden;
-//         opacity: 1;
-//         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-//     }

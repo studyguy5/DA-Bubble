@@ -539,8 +539,8 @@ export class DirectMessagesComponent {
     let channel
     let input = document.getElementById('messageInput') as HTMLTextAreaElement;
     let inputNeutral = document.getElementById('neutralInput') as HTMLTextAreaElement;
-    if (!input && !inputNeutral) return
-    let message = input.value.trim()
+    if (!input || !inputNeutral) return
+    // let message = input.value.trim()
     let memberOrChannelSymbol = inputNeutral.value.slice(0, 1)
     let choiseFromInput = inputNeutral.value.slice(1, inputNeutral.value.length)
     if (memberOrChannelSymbol === '@') {
