@@ -1,3 +1,7 @@
+$slide-time: 0.5s;
+$slide-ease: ease-in-out;
+$gap: 20px; // = gap von .mainChatArea
+
 body.mainUserPage{
     max-width: 1920px;
     width:100%;
@@ -11,7 +15,7 @@ body.mainUserPage{
     flex-direction: column;
     width:100%;
     margin-top:25px;
-    gap:20px;
+    // gap:20px;
     @media (max-width:900px) {
         width:98%;
         overflow:clip;
@@ -19,7 +23,7 @@ body.mainUserPage{
      @media(min-width:300px) and (max-width:600px),(max-height:900px) {
         margin-top:10px;
         width:100%;
-        gap:0px;
+        // gap:0px;
         min-height:100%;
         overflow:clip;
     }
@@ -47,97 +51,39 @@ body.mainUserPage{
 }
 
 @media (max-width: 900px) {
-    app-direct-messages-component[mode="main"] {
-        flex: 0 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-        width: 0;
-        min-width: 0;
-        height: clamp(500px, 100%, 1000px);
-        overflow: hidden;
-        opacity: 0;
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-    }
-    app-direct-messages-component[mode="main"].mobileChoosen {
-        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
+    /* Alle drei Flächen sind gleich breit und teilen sich --step (0 = Auswahl, 1 = Direct, 2 = Thread),
+       gesetzt am .mainChatArea. So fahren sie immer exakt gleich weit und gleich schnell. */
+    app-channel-user-selection-component,
+    app-direct-messages-component[mode="main"],
+    .mainChatArea app-direct-messages-component[mode="thread"] {
+        flex: 0 0 100%;
         width: 100%;
         min-width: 100%;
-        height: clamp(500px, 88vh, 1000px);
         overflow: hidden;
         opacity: 1;
-        transform: translateX(calc(-100% - 10px));
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-    }
-    app-direct-messages-component[mode="thread"].threadsComponentActive.mobileOpen {
-        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-        width: 100%;
-        min-width: 98%;
-        height: clamp(500px, 75vh, 1000px);
-        overflow: hidden;
-        opacity: 1;
-        transform: translateX(-206%);
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+        transform: translateX(calc(var(--step, 0) * (-100% - #{$gap})));
+        transition: transform $slide-time $slide-ease;
     }
     app-channel-user-selection-component {
-        flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
-        width: 100%;
-        min-width: 100%;
         height: clamp(500px, 80vh, 1000px);
-        overflow: hidden;
-        opacity: 1;
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
     }
-    app-channel-user-selection-component.selectSlideToLeft {
-        flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
-        width: 100%;
-        min-width: 100%;
-        overflow: hidden;
-        opacity: 1;
-        transform: translateX(-100vw);
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
+    app-direct-messages-component[mode="main"] {
+        height: clamp(500px, 88vh, 1000px);
+    }
+    .mainChatArea app-direct-messages-component[mode="thread"] {
+        height: clamp(500px, 75vh, 1000px);
     }
 }
 
 @media (max-width:600px){
     app-channel-user-selection-component {
-        flex: 1 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
-        width: 105%;
-        min-width: 100%;
         border-radius: 0px;
         height: clamp(500px, 100%, 100%);
-        overflow: hidden;
-        opacity: 1;
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
     }
-    app-direct-messages-component[mode="main"].mobileChoosen {
-        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-        width: 100%;
-        min-width: 100%;
+    app-direct-messages-component[mode="main"],
+    .mainChatArea app-direct-messages-component[mode="thread"] {
         height: clamp(500px, 100%, 1000px);
-        overflow: hidden;
-        opacity: 1;
-        transform: translateX(calc(-103% - 5px));
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
     }
-    app-direct-messages-component[mode="main"].mobileChoosen.threasactiveSlideToLeft {
-        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-        width: 100%;
-        min-width: 100%;
-        height: clamp(500px, 100%, 1000px);
-        overflow: hidden;
-        opacity: 1;
-        transform: translateX(-211%);
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-    }
-    app-direct-messages-component[mode="thread"].mobileOpen.threadsComponentActive {
-        flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
-        width: 100%;
-        min-width: 100%;
-        height: clamp(500px, 100%, 1000px);
-        overflow: hidden;
-        opacity: 1;
-        transform: translateX(-207%);
-        transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
-    }
-    
 }
     
 .headerSearchBarAndProfileArea{
@@ -148,8 +94,11 @@ body.mainUserPage{
     min-height:69px;
     >.backButtonDiv{
         display:none;
-        &.show{
-            display:flex;
+        // Back-Button gibt es nur mobil; über 900px bleibt er trotz .show versteckt
+        @media(max-width:900px){
+            &.show{
+                display:flex;
+            }
         }
         cursor:pointer;
         >.mobileBackButton{
@@ -176,8 +125,11 @@ body.mainUserPage{
     >img:nth-child(2){
         display:block;
         margin-left:10px;
-        &.show{
-            display:none;
+        // Logo wird nur mobil durch den Back-Button ersetzt
+        @media(max-width:900px){
+            &.show{
+                display:none;
+            }
         }
         @media(max-width:600px){
             height:49px;
@@ -324,7 +276,9 @@ body.mainUserPage{
     }
     @media(min-width:300px) and (max-width: 600px),(max-height:900px){
         padding:0px 0px;
-        height: calc(100vh - 80px);
+        // 10px margin-top + 69px Header + 20px gap der .topLayerChatbox = 99px, dazu 1px Reserve
+        // height: calc(100vh - 100px);
+        height: calc(100dvh - 80px); // dvh = ohne die Browser-Adressleiste auf dem Handy mitzurechnen
     }
     // @media (max-width: 430px) {
     //     padding: 0px 15px;

@@ -1,56 +1,131 @@
 main {
-    width: 676px;
-    height: 469px;
+    // max-width: 676px;
+    min-width: 676px;
+    width: 100%;
+    max-width: 676px;
+    // min-width: min(100%, 400px);
+    box-sizing: border-box;
+    max-height: 469px;
+    height: min(100%, 469px);
     background-color: rgba(255, 255, 255, 1);
     padding: 48px 56px;
     box-sizing: border-box;
     border-radius: 30px;
     font-family: 'Nunito_regular';
 
+    @media(max-width:700px), (max-height:800px) {
+        min-width: 500px;
+        width: 100%;
+        height: 100%;
+        padding: 40px 45px;
+    }
+
+    @media(max-width:610px), (max-height:700px) {
+        min-width: 400px;
+        padding: 35px 45px;
+    }
+
+    @media(max-width:450px), (max-height:600px) {
+        min-width: 300px;
+        padding: 20px 30px;
+
+        >.impressumHeader {
+            margin-left: -10px;
+        }
+
+        >.impressumMainInfo {
+            h2:first-child {
+                font-size: 30px;
+            }
+
+            margin-bottom:15px;
+        }
+
+        >.impressumFooter {
+            h2:nth-child(1) {
+                font-size: 20px;
+            }
+        }
+    }
+
+    @media(max-width:350px), (max-height:600px) {
+        min-width: 250px;
+        padding: 40px 38px;
+    }
+
     >.impressumHeader {
         display: flex;
         justify-content: start;
-        width:40px;
-        height:40px;
+        width: 40px;
+        height: 40px;
         margin-bottom: 32px;
+
+        @media(max-height:600px) {
+            margin-bottom: 15px;
+        }
+
         >img {
             display: flex;
             font-style: bold;
             font-weight: 700px;
             border-radius: 100px;
-            &:hover{
+
+            &:hover {
                 background-color: grey;
                 cursor: pointer;
             }
         }
     }
-    >.impressumMainInfo{
+
+    >.impressumMainInfo {
         display: flex;
         justify-content: start;
         flex-direction: column;
         margin-bottom: 32px;
-        >h2{
-            font-size:46px;
+        width: 100%;
+        min-width: min(100%, 300px);
+        max-width: 676px;
+        box-sizing: border-box;
+
+        @media(max-width:450px), (max-height:600px) {
+            margin-bottom: 15px;
+
+        }
+
+        // @media(max-width:700px), (max-height:600px) {
+        //     min-width: 500px;
+        // }
+
+        // @media(max-width:610px), (max-height:500px) {
+        //     min-width: 300px;
+        // }
+
+        >h2 {
+            font-size: 46px;
             color: #444DF2;
-            margin:0px 0px 16px 0px;
+            margin: 0px 0px 16px 0px;
         }
-        >p{
-            margin:0px;
-            font-size:20px;
+
+        >p {
+            margin: 0px;
+            font-size: 20px;
         }
-        >p:nth-last-child(1){
+
+        >p:nth-last-child(1) {
             margin-bottom: 16px;
         }
 
     }
-    >.impressumFooter{
-        >h2{
-            font-size:32px;
+
+    >.impressumFooter {
+        >h2 {
+            font-size: 32px;
             color: #444DF2;
             margin: 0px 0px 16px 0px;
         }
-        >p{
-            font-size:20px;
+
+        >p {
+            font-size: 20px;
         }
     }
 }

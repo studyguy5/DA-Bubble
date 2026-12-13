@@ -126,14 +126,22 @@
                         <div class="emojiBoxWithCounter">
 
                             @if (reaction.emoji.includes('./')) {
+                                <div class="infoAboutReaction">
+                                    <img [src]="reaction.emoji" alt="ReaktionHover">
+                                    <p class="whoReacted">{{reactorNames(this.directChat.selectedThreadMessage()?.uuid ?? '', reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
                             <img [src]="reaction.emoji" alt="Reaktion">
-                            <p
-                                (click)="postEmojiToSupabase(emoji.toString(), directChat.selectedThreadMessage()?.uuid ?? '')">
+                            <p (click)="postEmojiToSupabase(reaction.emoji, directChat.selectedThreadMessage()?.uuid ?? '')">
                                 {{reaction.anzahl}}</p>
                             } @else {
-                            <p (click)="postEmojiToSupabase(emoji.toString(), directChat.selectedThreadMessage()?.uuid ?? '')"
-                                class="emoji">{{
-                                reaction.emoji }}</p>
+                                <div class="infoAboutReaction">
+                                    <p>{{reaction.emoji}}</p>
+                                    <p class="whoReacted">{{reactorNames(this.directChat.selectedThreadMessage()?.uuid ?? '', reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
+                            <p (click)="postEmojiToSupabase(reaction.emoji, directChat.selectedThreadMessage()?.uuid ?? '')"
+                                class="emoji">{{reaction.emoji }}</p>
                             <p>{{reaction.anzahl}}</p>
                             }
 
@@ -170,9 +178,9 @@
                     <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" class="nameAndTimeBox">
                         <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage"
                             [class.threads]="mode() === 'thread'" class="actionBox">
-                            <img (click)="postEmojiToSupabase( './icons/check_green.svg', directChat.selectedThreadMessage()?.uuid ?? '')"
+                            <img (click)="postEmojiToSupabase( './icons/check_green.svg', threadmessage.uuid)"
                                 src="./icons/check_green.svg">
-                            <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', directChat.selectedThreadMessage()?.uuid ?? '')"
+                            <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', threadmessage.uuid)"
                                 src="./icons/thumbs_up.svg">
 
 
@@ -215,10 +223,20 @@
                         <div class="emojiBoxWithCounter">
 
                             @if (reaction.emoji.includes('./')) {
-                            <img (click)="postEmojiToSupabase(emoji.toString(), directChat.selectedThreadMessage()?.uuid ?? '')" [src]="reaction.emoji" alt="Reaktion">
+                                <div class="infoAboutReaction">
+                                    <img [src]="reaction.emoji" alt="ReaktionHover">
+                                    <p class="whoReacted">{{reactorNames(threadmessage.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
+                            <img (click)="postEmojiToSupabase(emoji.toString(), threadmessage.uuid)" [src]="reaction.emoji" alt="Reaktion">
                             <p>{{reaction.anzahl}}</p>
                             } @else {
-                            <p (click)="postEmojiToSupabase(emoji.toString(), directChat.selectedThreadMessage()?.uuid ?? '')"
+                                <div class="infoAboutReaction">
+                                    <p>{{reaction.emoji}}</p>
+                                    <p class="whoReacted">{{reactorNames(threadmessage.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
+                            <p (click)="postEmojiToSupabase(emoji.toString(), threadmessage.uuid ?? '')"
                                 class="emoji">{{
                                 reaction.emoji }}</p>
                             <p>{{reaction.anzahl}}</p>
@@ -382,10 +400,20 @@
                         <div class="emojiBoxWithCounter">
                             <!-- hier schleife und if anpassen, damit es bei identischen den Counter erhöht======================================== -->
                             @if (reaction.emoji.includes('./')) {
+                                <div class="infoAboutReaction">
+                                    <img [src]="reaction.emoji" alt="ReaktionHover">
+                                    <p class="whoReacted">{{reactorNames(message.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
                             <img [src]="reaction.emoji" alt="Reaktion">
-                            <p (click)="postEmojiToSupabase(reaction.emoji, message.uuid)">{{reaction.anzahl}}</p>
+                            <p (click)="postEmojiToSupabase(reaction.emoji, message.uuid)" class="emoji">{{reaction.anzahl}}</p>
                             @if(this.count !== 0){<p>{{count}}</p>}
                             } @else {
+                                <div class="infoAboutReaction">
+                                    <p class="emoji">{{reaction.emoji}}</p>
+                                    <p class="whoReacted">{{reactorNames(   message.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>
+                                </div>
                             <p (click)="postEmojiToSupabase(reaction.emoji, message.uuid)" class="emoji">{{
                                 reaction.emoji }}</p>
                             <p>{{reaction.anzahl}}</p>
@@ -396,7 +424,7 @@
                     }
                     <div class="emojiIcon">
                         <svg (click)="openEmojiPickerDialog(asReaction = true, $event, message.uuid)"
-                                class="smileyIcon" width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                class="smileyIcon" viewBox="0 0 40 40" fill="currentColor"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <mask id="mask0_178682_16898" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8"
                                     y="8" width="24" height="24">
@@ -553,10 +581,20 @@
                         <div class="emojiBoxWithCounter">
                             <!-- hier schleife und if anpassen, damit es bei identischen den Counter erhöht======================================== -->
                             @if (reaction.emoji.includes('./')) {
+                                <div class="infoAboutReaction">
+                                    <img [src]="reaction.emoji" alt="ReaktionHover">
+                                    <p class="whoReacted">{{reactorNames(message.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
                             <img [src]="reaction.emoji" alt="Reaktion">
                             <p (click)="postEmojiToSupabase(reaction.emoji, message.uuid)">{{reaction.anzahl}}</p>
                             @if(this.count !== 0){<p>{{count}}</p>}
                             } @else {
+                                <div class="infoAboutReaction">
+                                    <p>{{reaction.emoji}}</p>
+                                    <p class="whoReacted">{{reactorNames(message.uuid, reaction.emoji)}}</p>
+                                    <p class="infotext">hat reagiert</p>        
+                                </div>
                             <p (click)="postEmojiToSupabase(reaction.emoji, message.uuid)" class="emoji">{{
                                 reaction.emoji }}</p>
                             <p>{{reaction.anzahl}}</p>

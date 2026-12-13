@@ -1,7 +1,6 @@
 import { Component, Inject, ViewChild, viewChild, ElementRef, AfterViewInit, computed, inject } from '@angular/core';
 import { input, effect, signal, Input } from '@angular/core';
 import { User, Channel, ChannelMember, Message, ChatRoomMember, Members } from '../../../interfaces/interfaces';
-import { Dialog } from '@angular/cdk/dialog';
 import { Overlay } from '@angular/cdk/overlay';
 import { ChannelInfoComponent } from '../dialogs/channel-info-component/channel-info-component';
 import { AddMemberToChannelComponent } from '../dialogs/add-member-to-channel-component/add-member-to-channel-component';
@@ -23,6 +22,8 @@ import twemoji from '@twemoji/api';
 import { JsonPipe } from '@angular/common';
 import { output } from '@angular/core';
 import { afterRenderEffect } from '@angular/core';
+import { Dialog, DialogRef } from '@angular/cdk/dialog';
+
 
 interface ProfileMember {
   username: string;
@@ -37,7 +38,8 @@ interface ProfileMember {
   styleUrl: './direct-messages-component.scss',
 })
 export class DirectMessagesComponent {
-
+  
+  private dialogRef = inject(DialogRef, { optional: true });
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
 
   @Input() selectUserFromDialog: (user: any) => void = () => { };
@@ -146,6 +148,16 @@ export class DirectMessagesComponent {
     return counts;
   })
 
+  reactorNames(messageId: string, emoji: string, maxNames = 2): string {
+  const names = this.emoji()
+    .filter(r => r.message_id === messageId && r.emoji === emoji)
+    .map(r => this.allMembers().find(m => m.uuid === r.user_id)?.username)
+    .filter((n): n is string => !!n);
+  if (names.length <= 1) return names[0] ?? '';
+  if (names.length <= maxNames) return names.slice(0, -1).join(', ') + ' und ' + names.at(-1);
+  return names.slice(0, maxNames).join(', ') + ' und ' + (names.length - maxNames) + ' weitere';
+  }
+
   hiddenCount(messageId: any) {
     const list = this.countEach().get(messageId) ?? [];
     return list
@@ -159,6 +171,7 @@ export class DirectMessagesComponent {
 
   postEmojiToSupabase(emoji: string, message_uuid: string) {
     this.userReactionService.pushReactions(emoji, message_uuid)
+    console.log('emoji wurde gepushed')
   }
 
   asReaction: boolean = false
@@ -417,38 +430,65 @@ export class DirectMessagesComponent {
     }
   }
 
-  openAddMemberToChannelDialog() {
+  async openAddMemberToChannelDialog() {
     const channel = this.selectedChannel();
-    if (!channel) {
-      return;
-    }
-    this.dialog.open(AddMemberToChannelComponent,
-
-      {
+    let avatarUrl = await this.userService.searchingForMembers(channel)
+this.membersWithAvatarForDialog.set(avatarUrl as any)
+    if(innerWidth < 900){
+      this.dialog.open(MemberOverviewComponent, {
         positionStrategy: this.overlay.position()
           .flexibleConnectedTo(this.anchorDiv)
           .withPositions([{
             originX: 'center',
             originY: 'center',
-            overlayX: 'end',
-            overlayY: 'bottom',
-            offsetY: 0,
-            offsetX: 20
-          }])
-          // .withFlexibleDimensions(true)
-          // .withViewportMargin(0)
-          .withPush(true),
-        width: '514px',
+            overlayX: 'center',
+            overlayY: 'center',
+          }]),
+        width: '325px',
         height: 'fit-content',
-        maxHeight: 'fit-content',
-        panelClass: 'addMemberToChannelDialog',
+        panelClass: 'tagMembersDialog',
         data: {
-          title: 'add member to channel',
-          channel: channel
+          title: 'Member Overview',
+          channel: channel,
+          members: this.membersWithAvatarForDialog(),
+          onSelectUser: (user: any) =>
+            this.selectUserFromDialog?.(user)
         },
+      });
+    }else{
+
+      const channel = this.selectedChannel();
+      if (!channel) {
+        return;
       }
-    )
-  }
+      this.dialog.open(AddMemberToChannelComponent,
+  
+        {
+          positionStrategy: this.overlay.position()
+            .flexibleConnectedTo(this.anchorDiv)
+            .withPositions([{
+              originX: 'center',
+              originY: 'center',
+              overlayX: 'end',
+              overlayY: 'bottom',
+              offsetY: 0,
+              offsetX: 20
+            }])
+            // .withFlexibleDimensions(true)
+            // .withViewportMargin(0)
+            .withPush(true),
+          width: '514px',
+          height: 'fit-content',
+          maxHeight: 'fit-content',
+          panelClass: 'addMemberToChannelDialog',
+          data: {
+            title: 'add member to channel',
+            channel: channel
+          },
+        }
+      )
+    }
+    }
 
 
   async getProfiles() {
@@ -771,7 +811,9 @@ export class DirectMessagesComponent {
   }
 
   closeThreadsComponent() {
-    this.openthreadsComponent.emit(false)
+  this.openthreadsComponent.emit(false)
+  this.threadsMobileOpen.emit(false)
+  this.directChat.selectedThreadId.set('')
+  this.dialogRef?.close()
   }
-
 }

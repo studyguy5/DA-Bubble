@@ -7,15 +7,15 @@
         @if(memberWithAvatar.length != null){
 
         @for(member of memberWithAvatar(); track member.uuid){
-        <div (click)="openProfileOverviewDialog(member.uuid)" class="memberOverviewItem">
+        <div (click)="openProfileOverviewDialog(member.uuid)" class="memberOverviewItem" #memberOverviewItem>
             <img [src]="member.avatar_url">
             <img [src]="member.activity_status === true ? this.status_online : this.status_offline">
             <p>{{member.username === this.owner().username ? member.username + ' (Du)' : member.username}}</p>
         </div>
         }
-        <div class="addMemberPoint">
+        <div (click)="openAddMemberToChannelDialog()" class="addMemberPoint" #addMemberAnchor>
             <img src="./icons/addMemberToChannelIcon.svg">
-            <p>Mitglieder hinzufügen</p>
+            <p (click)="openAddMemberToChannelDialog()">Mitglieder hinzufügen</p>
         </div>
         }
     </div>

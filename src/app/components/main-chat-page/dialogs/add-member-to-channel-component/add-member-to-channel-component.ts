@@ -22,7 +22,7 @@ export class AddMemberToChannelComponent {
 
   constructor(@Inject(DIALOG_DATA) public data: AddMemberToChannelDialogData, @Inject(DialogRef) public dialogRef: DialogRef<AddMemberToChannelComponent>
     , private cd: ChangeDetectorRef) {
-    // this.data = data
+    this.data = data
 
   }
   open: boolean = false
@@ -60,7 +60,7 @@ export class AddMemberToChannelComponent {
     // debugger;
     if (this.filterResult?.length > 0 && this.searchInput.value.length > 0) {
       this.open = true;
-      this.cd.detectChanges()
+      // this.cd.detectChanges()
     } else {
       this.open = false
       this.cd.detectChanges()

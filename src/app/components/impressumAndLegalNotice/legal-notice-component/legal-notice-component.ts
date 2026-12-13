@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Route } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-legal-notice-component',
@@ -9,8 +9,12 @@ import { Route } from '@angular/router';
 })
   export class LegalNoticeComponent {
 
-    constructor() {
+    constructor(private readonly router: Router) {
 
     }
+
+    goBackToLogin(): void {
+    this.router.navigate(['/login'])
+  }
     
   }

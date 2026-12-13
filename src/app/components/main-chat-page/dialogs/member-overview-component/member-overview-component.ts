@@ -1,4 +1,4 @@
-import { Component, Inject, signal } from '@angular/core';
+import { Component, ElementRef, Inject, signal } from '@angular/core';
 import { DIALOG_DATA, Dialog } from '@angular/cdk/dialog';
 import { DialogRef } from '@angular/cdk/dialog';
 import { createClient } from '@supabase/supabase-js';
@@ -7,7 +7,8 @@ import { input, effect } from '@angular/core';
 import { Channel } from '../../../../interfaces/interfaces';
 import { ProfileOverviewComponent } from '../../dialogs/profile-overview-component/profile-overview-component';
 import { ViewChild } from '@angular/core';
-// import { ChannelUserSelectionComponent } from '../channel-user-selection-component/channel-user-selection-component';
+import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
+import { Overlay } from '@angular/cdk/overlay';
 
 
 // export interface MemberOverviewDialogData {
@@ -37,12 +38,13 @@ interface ProfileMember {
 })
 export class MemberOverviewComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
-  // channels = input<Channel | null>(null)
+  @ViewChild('addMemberAnchor', { static: false }) addMemberAnchor!: ElementRef;
   members = signal<ProfileMember[]>([])
   memberWithAvatar = signal<ProfileMember[]>([])
   // @ViewChild(ChannelUserSelectionComponent) channelUserSelection!: ChannelUserSelectionComponent;
   constructor(@Inject(DIALOG_DATA) public channelData: MemberOverviewDialogData, 
-  @Inject(DialogRef) public dialogRef: DialogRef<MemberOverviewComponent>, @Inject(Dialog) private dialog: Dialog) {
+  @Inject(DialogRef) public dialogRef: DialogRef<MemberOverviewComponent>, @Inject(Dialog) private dialog: Dialog, @Inject(Overlay) public overlay: Overlay) {
+  
   this.memberWithAvatar.set(this.channelData.members)
   this.getOwner()
   effect(() => {
@@ -109,4 +111,36 @@ export class MemberOverviewComponent {
       )
     }
 
+    openAddMemberToChannelDialog() {
+    // //  const channel = this.selectedChannel();
+    //       if (!channel) {
+    //         return;
+    //       }
+          this.dialog.open(AddMemberToChannelComponent,
+      
+            {
+              positionStrategy: this.overlay.position()
+                .flexibleConnectedTo(this.addMemberAnchor)
+                .withPositions([{
+                  originX: 'center',
+                  originY: 'center',
+                  overlayX: 'end',
+                  overlayY: 'bottom',
+                  offsetY: 0,
+                  offsetX: 20
+                }])
+                // .withFlexibleDimensions(true)
+                // .withViewportMargin(0)
+                .withPush(true),
+              width: '514px',
+              height: 'fit-content',
+              maxHeight: 'fit-content',
+              panelClass: 'addMemberToChannelDialog',
+              data: {
+                title: 'add member to channel',
+                channel: this.channelData.channel
+              },
+            }
+          )
+        }
 }

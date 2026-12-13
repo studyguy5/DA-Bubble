@@ -32,7 +32,9 @@ export class UserReactionService {
       message_id: message_uuid,
        emoji
     })
-    if(!data || error) return
+    if(!data || error) {
+      console.log('Reaction pushed to supabase')
+    }
   }
 }
 

@@ -59,6 +59,7 @@ export interface ChannelMember {
 }
 
 export interface Emoji {
+user_id: string;
   emoji: string;
   message_id: string
 }

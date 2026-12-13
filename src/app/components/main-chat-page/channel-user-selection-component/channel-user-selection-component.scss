@@ -3,20 +3,28 @@
     max-width: 366px;
     min-height: 0px;
     height: clamp(500px, 100%, 940px);
-    // max-height:940px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background-color: rgba(255, 255, 255, 1);
     border-radius: 30px;
     padding: 32px 30px;
     box-sizing: border-box;
     opacity: 1;
     position: relative;
+    display: flex;
+    flex-direction: column;
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
 
     @media(max-width:600px) {
         border-radius: 0px;
         height: 100%;
 
-    } 
+    }
+
+    @media(max-height:900px) {
+        padding: 25px 30px;
+    }
 
     .messageWrapper {
         display: flex;
@@ -190,11 +198,12 @@
             font-size: 16px;
             color: rgba(128, 128, 128, 1);
         }
-        @media(min-width:300px) and (max-width:530px){
+
+        @media(min-width:300px) and (max-width:530px) {
             margin-bottom: 10px;
-            padding:8px 25px;
+            padding: 8px 25px;
             height: 35px;
-            
+
         }
     }
 
@@ -204,16 +213,16 @@
         max-height: fit-content;
     }
 
-    @media(min-width:1130px){
+    @media(min-width:1130px) {
         .mobileCommonSearchBar {
             display: none;
+        }
     }
-}
 
     @media (min-width: 900px) and (max-width: 1130px) {
         width: 300px;
         max-width: 300px;
-        padding: 32px 15px;
+        // padding: 32px 15px;
 
         .mobileCommonSearchBar {
             display: none;
@@ -277,20 +286,22 @@
             height: 50px;
         }
     }
-
+    
 
     >h2 {
         font-family: 'Nunito_regular';
-        margin-right: 44px;
+        margin-right: 24px;
     }
-
+    
     >.editsquare {
+        min-width:20px;
         >img:first-child {
             display: block;
             margin-left: 40px;
+            // margin-left:-40px;
 
             @media (min-width: 900px) and (max-width: 1130px) {
-                margin-left: 0px;
+                margin-left: 5px;
             }
         }
 
@@ -315,6 +326,9 @@
             >img:last-child {
                 display: block;
                 margin-left: 40px;
+                @media(min-width:900px) and (max-width:1130px){
+                    margin-left: 5px;
+                }
             }
         }
 
@@ -339,8 +353,9 @@
         justify-content: space-between;
     }
 
-    @media(min-width:300px) and (max-width:530px),(max-height:900px) {
+    @media(min-width:300px) and (max-width:530px), (max-height:900px) {
         margin-top: 10px;
+
         .ChannelListDiv {
 
             >h2 {
@@ -450,12 +465,15 @@
 
 .channelKollapsingList {
     display: flex;
+    flex: 0 1 auto;
+    min-height: 0; // min-height würde max-height: 0 übersteuern, daher nur im offenen Zustand (.channelListVisible)
     max-height: 0px;
     margin-left: 45px;
     flex-direction: column;
     gap: 15px;
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
+    margin-bottom: 10px;
 
     @media (min-width: 900px) and (max-width: 1130px) {
         margin-left: 10px;
@@ -464,6 +482,7 @@
     // background-color:beige;
     >.newChannelButton {
         display: flex;
+        flex: 0 0 auto;
         align-items: center;
         gap: 10px;
 
@@ -473,10 +492,11 @@
             font-size: 18px;
             margin: 0px;
 
-            @media (min-width: 300px) and (max-width: 530px),(max-heigth:900px) {
+            @media (min-width: 300px) and (max-width: 530px),
+            (max-heigth:900px) {
                 font-size: 16px;
             }
-            
+
         }
 
         >img:first-child {
@@ -493,8 +513,8 @@
         &:hover {
             cursor: pointer;
             color: rgba(68, 77, 242, 1);
-            
-            
+
+
 
             >img:first-child {
                 display: none;
@@ -526,10 +546,12 @@
     }
 
     >.actualChannelsToChoose {
+        flex: 1 1 0; // nimmt den Rest und scrollt; der Button darunter behält immer seinen Platz
+        min-height: 0;
         display: flex;
         flex-direction: column;
         gap: 10px;
-        overflow-y: scroll;
+        overflow-y: auto;
 
         @media (min-width: 900px) and (max-width: 1130px) {
             width: 230px;
@@ -558,7 +580,8 @@
                 font-size: 17px;
             }
 
-            @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+            @media (min-width: 300px) and (max-width: 530px),
+            (max-height:900px) {
                 font-size: 16px;
             }
 
@@ -575,19 +598,35 @@
 }
 
 .channelListVisible {
-    max-height: 220px;
+    max-height: 35%; // Anteil an der Höhe der Box, Rest verteilt Flex
+    min-height: 140px; // Platz für mindestens 2 Channels + Gap + "Channel hinzufügen"
     width: 261px;
     transition: max-height 0.3s ease-in-out 0.3s;
 }
 
 .directMessagesHeader {
     display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin-bottom: 10px;
     cursor: pointer;
     gap: 10px;
+
+    @media(max-width:1130px) {
+        gap: 5px;
+    }
 
     >img:nth-child(1) {
         rotate: -90deg;
         margin-right: 5px;
+        width: 30px;
+        height: 30px;
+
+        @media(max-width:1130px) {
+            width: 25px;
+            height: 25px;
+        }
     }
 
     >img:nth-child(2) {
@@ -596,6 +635,13 @@
 
     >img:nth-child(3) {
         display: block;
+        width: 35px;
+        height: 35px;
+
+        @media(max-width:1130px) {
+            width: 25px;
+            height: 25px;
+        }
     }
 
     >img:nth-child(4) {
@@ -607,7 +653,12 @@
         font-size: 20px;
         font-weight: 700;
 
-        @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+        @media(max-width:1130px) {
+            font-size: 18px;
+        }
+
+        @media (min-width: 300px) and (max-width: 530px),
+        (max-height:900px) {
             font-size: 18px;
         }
     }
@@ -621,6 +672,13 @@
             display: block;
             rotate: -90deg;
             margin-right: 5px;
+            width: 30px;
+            height: 30px;
+
+            @media(max-width:1130px) {
+                width: 25px;
+                height: 25px;
+            }
         }
 
         >img:nth-child(3) {
@@ -628,8 +686,15 @@
         }
 
         >img:nth-child(4) {
-            scale: 0.96;
+            scale: 0.90;
             display: block;
+            width: 35px;
+            height: 35px;
+
+            @media(max-width:1130px) {
+                width: 25px;
+                height: 25px;
+            }
         }
 
         >img:nth-child(5) {
@@ -662,7 +727,13 @@
             font-size: 20px;
             font-weight: 700;
             color: rgba(68, 77, 242, 1);
-            @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+
+            @media(max-width:1130px) {
+                font-size:18px;
+            }
+
+            @media (min-width: 300px) and (max-width: 530px),
+            (max-height:900px) {
                 font-size: 18px;
             }
         }
@@ -673,6 +744,8 @@
     display: flex;
     flex-direction: column;
     align-items: start;
+    flex: 0 1 auto;
+    min-height: 0;
     margin-left: 45px;
     gap: 10px;
     overflow-y: auto;
@@ -699,18 +772,15 @@
     align-items: start;
     margin-left: 45px;
     flex-direction: column;
-    min-height: 0px;
-    // height: clamp(100px, 80%, 420px);
-    max-height: calc(90vh - 160px - 360px);
+    min-height: 120px;
+    max-height: 45%; // Anteil an der Höhe der Box, Rest verteilt Flex
     gap: 13px;
     overflow-y: auto;
     scrollbar-width: thin;
     transition: max-height 0.3s ease-in-out 0.3s;
-    @media(max-width:900px){
-        max-height: calc(100% - 100px - 184px);
-    }
-    @media(max-width:600px) {
-        max-height: calc(100% - 100px - 180px);
+
+    @media(max-width:1130px) {
+        margin-left: 22px;
     }
 }
 
@@ -741,14 +811,23 @@
     position: relative;
     cursor: pointer;
 
-    @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+    >.avatarImg {
+        width: 50px;
+        height: 50px;
+        // scale:0.8;
+    }
+
+    @media (min-width: 300px) and (max-width: 530px),
+    (max-height:900px) {
         font-size: 17px;
-        height:48px;
-        >p{
+        height: 48px;
+
+        >p {
             margin: 13px 0px;
         }
+
         >.avatarImg {
-            width: 40px;
+            width: 50px;
             height: 50px;
             // scale:0.8;
         }
@@ -770,15 +849,16 @@
 
     >.activity_status {
         position: absolute;
-        left: 35px;
-        top: 40px;
+        left: 30px;
+        top: 38px;
         width: 15px;
         height: 15px;
 
-        @media (min-width: 300px) and (max-width: 530px),(max-height:900px) {
+        @media (min-width: 300px) and (max-width: 530px),
+        (max-height:900px) {
             width: 13px;
             height: 13px;
-            top: 30px;
+            top: 37px;
             left: 30px;
 
         }
@@ -810,8 +890,8 @@
         background-color: rgba(68, 77, 242, 1);
         border-radius: 35px;
         padding: 12px;
-        right: 25px;
-        bottom: 25px;
+        right: 40px;
+        bottom: 40px;
         position: absolute;
 
         @media(min-width:900px) {
@@ -854,7 +934,7 @@
 .optionToMinimizeDiv {
     position: absolute;
     left: -10px;
-    bottom: 227px;
+    bottom: 57px;
     width: 50px;
     height: 245px;
     writing-mode: vertical-lr;
@@ -895,6 +975,7 @@
 
         color: rgba(68, 77, 242, 1);
     }
+
     @media(max-width:900px) {
         display: none;
     }
@@ -940,7 +1021,7 @@
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            object-fit: cover;
+            // object-fit: cover;
         }
 
         >.activity_status {

@@ -1,7 +1,7 @@
 
 <div class="topLayerChatbox">
     <div class="headerSearchBarAndProfileArea">
-        <div [class.show]="mobileChoosen()" (click)="slideBackToSelectWindow()" class="backButtonDiv">
+        <div [class.show]="mobileChoosen()" (click)="openthreadsComponent() ? openthreadsComponent.set(false) : slideBackToSelectWindow()" class="backButtonDiv">
             <img [class.show]="mobileChoosen()"  class="mobileBackButton" src="./icons/backButton_black.svg">
             <img [class.show]="mobileChoosen()" src="./images/devSpaceMobile.svg">
         </div>
@@ -25,7 +25,7 @@
             <img src="/icons/arrowDownLila.svg">
         </div>
     </div>
-    <div class="mainChatArea">
+    <div class="mainChatArea" [style.--step]="openthreadsComponent() ? 2 : (mobileChoosen() ? 1 : 0)">
         <app-channel-user-selection-component  [class.selectSlideToLeft]="selectSlideToLeft()" (selectedChannel)="getChoiceFromChannelSelectionComponent($any($event))" (mobileChoosen)="onMobileChoosen($event)" (selectSlideToLeft)="onSelectSlideToLeft($event)"
         (selectedUser)="getChoiceFromSelectionComponent($any($event))" (devSpaceChannel)="openOrCloseDevSpace($any($event))"></app-channel-user-selection-component>
     
