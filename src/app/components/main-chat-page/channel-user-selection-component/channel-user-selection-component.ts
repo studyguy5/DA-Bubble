@@ -189,7 +189,9 @@ openSelectedOnMobile(){
     this.dialog.open(CreateChannelComponent,
       {
         width: '872px',
+        // maxWidth: 'calc(100vw - 2rem)',
         height: '539px',
+        // maxHeight: 'calc(90dvh - 2rem)',
         panelClass: 'createChannelDialog',
         data: {
           title: 'Create Channel'

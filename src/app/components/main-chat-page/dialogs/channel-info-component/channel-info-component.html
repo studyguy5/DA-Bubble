@@ -40,11 +40,21 @@
                     {{channel()?.created_by}}
                 }
             </div>
-            <!-- am besten setzt du channel Name auch mit dem selben konzept um, da man so die animation besser hinbekommt  ==================================-->
-            <!-- <div class="channelDescriptionheaderandSaveLine">
-                <label for="">Beschreibung (optional)</label>
-                <a href="">Speichern</a>
-            </div> -->
+            <div class="channelMembersInfo">
+                <h2>Mitglieder</h2>
+                <div class="memberList">
+                    @for(member of membersWithAvatarForDialog(); track member.id){
+                        <div class="member">
+                            <img [src]="member.avatar_url" alt="Avatar">
+                            <p>{{member.username}}</p>
+                        </div>
+                    }
+                    <div (click)="openAddMemberDialog()" class="member addMember">
+                        <img src="./icons/addMemberToChannelIcon.svg" alt="Mitglieder hinzufügen">
+                        <p>Mitglieder hinzufügen</p>
+                    </div>
+                </div>
+            </div>
         </form>
         <button (click)="leaveChannel()" class="pushChannel">Channel Verlassen</button>
     </div>

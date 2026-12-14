@@ -61,7 +61,7 @@ export class AddMemberToChannelComponent {
     if (this.filterResult?.length > 0 && this.searchInput.value.length > 0) {
       this.open = true;
       // this.cd.detectChanges()
-    } else {
+    } else if(this.searchInput.value.length == 0) {
       this.open = false
       this.cd.detectChanges()
     }

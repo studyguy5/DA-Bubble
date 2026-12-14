@@ -15,17 +15,20 @@ body.mainUserPage{
     flex-direction: column;
     width:100%;
     margin-top:25px;
-    // gap:20px;
+    gap:20px;
     @media (max-width:900px) {
         width:98%;
         overflow:clip;
     }
-     @media(min-width:300px) and (max-width:600px),(max-height:900px) {
+     @media(min-width:300px) and (max-width:600px),(min-height:550px) and (max-height:900px) {
         margin-top:10px;
         width:100%;
-        // gap:0px;
-        min-height:100%;
-        overflow:clip;
+        gap:10px;
+        min-height:calc(100% - 10px);
+        // overflow:clip;
+    }
+    @media(max-width:900px) and (max-height:700px){
+        gap:0px;
     }
 }
 
@@ -278,7 +281,8 @@ body.mainUserPage{
         padding:0px 0px;
         // 10px margin-top + 69px Header + 20px gap der .topLayerChatbox = 99px, dazu 1px Reserve
         // height: calc(100vh - 100px);
-        height: calc(100dvh - 80px); // dvh = ohne die Browser-Adressleiste auf dem Handy mitzurechnen
+        // 10px margin-top + 69px Header + 10px gap = 89px, +1px Reserve
+        height: calc(100dvh - 90px); // dvh = ohne die Browser-Adressleiste auf dem Handy mitzurechnen
     }
     // @media (max-width: 430px) {
     //     padding: 0px 15px;

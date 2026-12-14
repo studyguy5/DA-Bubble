@@ -38,7 +38,7 @@ interface ProfileMember {
   styleUrl: './direct-messages-component.scss',
 })
 export class DirectMessagesComponent {
-  
+
   private dialogRef = inject(DialogRef, { optional: true });
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
 
@@ -67,10 +67,10 @@ export class DirectMessagesComponent {
   allMessagesForSearching = input<any[]>([])
   devSpaceSwitch = input<boolean>(false)
 
-  
-    onSelectSlideToLeft = output<boolean>()
-    onMobileChoosen = output<boolean>()
-  
+
+  onSelectSlideToLeft = output<boolean>()
+  onMobileChoosen = output<boolean>()
+
 
   ownMessage: any
   public directChat = inject(UserChatThreadService)
@@ -113,7 +113,7 @@ export class DirectMessagesComponent {
     this.onSelectSlideToLeft.emit(choosen)
     this.onMobileChoosen.emit(choosen)
   }
-  
+
 
   selectNextChannel() {
     const next: any = this.userService.channelTable().find(channel => channel.name === 'Welcome-Channel')
@@ -149,13 +149,13 @@ export class DirectMessagesComponent {
   })
 
   reactorNames(messageId: string, emoji: string, maxNames = 2): string {
-  const names = this.emoji()
-    .filter(r => r.message_id === messageId && r.emoji === emoji)
-    .map(r => this.allMembers().find(m => m.uuid === r.user_id)?.username)
-    .filter((n): n is string => !!n);
-  if (names.length <= 1) return names[0] ?? '';
-  if (names.length <= maxNames) return names.slice(0, -1).join(', ') + ' und ' + names.at(-1);
-  return names.slice(0, maxNames).join(', ') + ' und ' + (names.length - maxNames) + ' weitere';
+    const names = this.emoji()
+      .filter(r => r.message_id === messageId && r.emoji === emoji)
+      .map(r => this.allMembers().find(m => m.uuid === r.user_id)?.username)
+      .filter((n): n is string => !!n);
+    if (names.length <= 1) return names[0] ?? '';
+    if (names.length <= maxNames) return names.slice(0, -1).join(', ') + ' und ' + names.at(-1);
+    return names.slice(0, maxNames).join(', ') + ' und ' + (names.length - maxNames) + ' weitere';
   }
 
   hiddenCount(messageId: any) {
@@ -243,12 +243,13 @@ export class DirectMessagesComponent {
     }
   }
 
-  openInfoDialog() {
+ async openInfoDialog() {
     const channel = this.selectedChannel();
     if (!channel) {
       return;
     }
-
+    let avatarUrl = await this.userService.searchingForMembers(channel)
+    this.membersWithAvatarForDialog.set(avatarUrl as any)
     this.dialog.open(ChannelInfoComponent,
       {
         width: '872px',
@@ -257,6 +258,7 @@ export class DirectMessagesComponent {
         data: {
           title: 'Create Channel',
           channel: channel,
+          member: this.membersWithAvatarForDialog(),
           onLeft: () => this.selectNextChannel(),
         },
       }
@@ -324,7 +326,7 @@ export class DirectMessagesComponent {
     )
   }
 
- 
+
   filtered: any = []
   memberData: any
   async openTagMembersDialog() {
@@ -378,7 +380,7 @@ export class DirectMessagesComponent {
     const offsetY = cursorY - anchorY;
     const offsetX3 = cursorXNeutral ? cursorXNeutral - anchorX3 : undefined;
     const offsetY3 = cursorYNeutral ? cursorYNeutral - anchorY3 : undefined;
-    
+
     const newposition = this.overlay.position().flexibleConnectedTo(inputNeutral?.value.length > 0 ? this.anchorDiv3 : this.anchorDiv2).withPositions([{
       originX: 'center',
       originY: useDiv3 ? 'top' : 'bottom',
@@ -433,8 +435,8 @@ export class DirectMessagesComponent {
   async openAddMemberToChannelDialog() {
     const channel = this.selectedChannel();
     let avatarUrl = await this.userService.searchingForMembers(channel)
-this.membersWithAvatarForDialog.set(avatarUrl as any)
-    if(innerWidth < 900){
+    this.membersWithAvatarForDialog.set(avatarUrl as any)
+    if (innerWidth < 900) {
       this.dialog.open(MemberOverviewComponent, {
         positionStrategy: this.overlay.position()
           .flexibleConnectedTo(this.anchorDiv)
@@ -455,14 +457,14 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
             this.selectUserFromDialog?.(user)
         },
       });
-    }else{
+    } else {
 
       const channel = this.selectedChannel();
       if (!channel) {
         return;
       }
       this.dialog.open(AddMemberToChannelComponent,
-  
+
         {
           positionStrategy: this.overlay.position()
             .flexibleConnectedTo(this.anchorDiv)
@@ -488,7 +490,7 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
         }
       )
     }
-    }
+  }
 
 
   async getProfiles() {
@@ -616,7 +618,7 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
   }
 
 
-// eventuell auslagern in einen service===================================================
+  // eventuell auslagern in einen service===================================================
   async sendMessageToSelectedUser() {
     let input = document.getElementById('messageInput') as HTMLTextAreaElement;
     if (!input) return
@@ -648,7 +650,7 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
     const user = this.selectedUser()
     this.userService.createPrivateRoomAndSendMessage(messageText, user)
   }
-// eventuell auslagern in einen service==========================================================
+  // eventuell auslagern in einen service==========================================================
   subscribeToChanges() {
 
     const channels = this.supabase.channel('custom-all-channel')
@@ -794,15 +796,15 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
     input.focus();
   }
   threadsAsDialogOrNot = output<boolean>()
-  threadsMobileOpen:any = output()
-  threadId:any = output<string>()
+  threadsMobileOpen: any = output()
+  threadId: any = output<string>()
   startThreadSessionWithSpecificMessagge(messageUUID: string) {
     this.directChat.selectedThreadId.set(messageUUID)
     this.directChat.pullThreadMessagesForReplies()
-    if(innerWidth < 1500 && innerWidth > 900){
+    if (innerWidth < 1500 && innerWidth > 900) {
       this.threadId.emit(messageUUID)
-      
-    }else{
+
+    } else {
       this.openthreadsComponent.emit(true)
 
     }
@@ -811,9 +813,9 @@ this.membersWithAvatarForDialog.set(avatarUrl as any)
   }
 
   closeThreadsComponent() {
-  this.openthreadsComponent.emit(false)
-  this.threadsMobileOpen.emit(false)
-  this.directChat.selectedThreadId.set('')
-  this.dialogRef?.close()
+    this.openthreadsComponent.emit(false)
+    this.threadsMobileOpen.emit(false)
+    this.directChat.selectedThreadId.set('')
+    this.dialogRef?.close()
   }
 }

@@ -550,7 +550,7 @@
         min-height: 0;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 5px;
         overflow-y: auto;
 
         @media (min-width: 900px) and (max-width: 1130px) {
@@ -597,9 +597,23 @@
     }
 }
 
+// global (styles.scss), nicht im Component-Stylesheet, weil das Overlay außerhalb deiner Komponente hängt
+// .createChannelDialog {
+// //   width: 600px;
+//   max-width: calc(90vw - 2rem) !important;
+// @media(max-width:900px){
+//     max-width: calc(90vw - 2rem) !important;
+// }
+//   @media (max-width: 600px) {
+//     width: 100vw;
+//     max-width: 100vw !important;
+//     height: 100dvh;
+//   }
+// }
+
 .channelListVisible {
-    max-height: 35%; // Anteil an der Höhe der Box, Rest verteilt Flex
-    min-height: 140px; // Platz für mindestens 2 Channels + Gap + "Channel hinzufügen"
+    max-height: 45%; // Anteil an der Höhe der Box, Rest verteilt Flex
+    min-height: 180px; // Platz für mindestens 2 Channels + Gap + "Channel hinzufügen"
     width: 261px;
     transition: max-height 0.3s ease-in-out 0.3s;
 }
@@ -609,12 +623,13 @@
     align-items: center;
     flex: 0 1 auto;
     min-height: 0;
-    margin-bottom: 10px;
+    max-height:25px;
+    margin: 10px 0px;
     cursor: pointer;
     gap: 10px;
 
     @media(max-width:1130px) {
-        gap: 5px;
+        gap: 10px;
     }
 
     >img:nth-child(1) {
@@ -635,12 +650,12 @@
 
     >img:nth-child(3) {
         display: block;
-        width: 35px;
-        height: 35px;
+        width: 25px;
+        height: 25px;
 
         @media(max-width:1130px) {
-            width: 25px;
-            height: 25px;
+            width: 20px;
+            height: 20px;
         }
     }
 
@@ -652,7 +667,7 @@
         font-family: 'Nunito_regular';
         font-size: 20px;
         font-weight: 700;
-
+        margin:0px;
         @media(max-width:1130px) {
             font-size: 18px;
         }
@@ -688,12 +703,12 @@
         >img:nth-child(4) {
             scale: 0.90;
             display: block;
-            width: 35px;
-            height: 35px;
+            width: 25px;
+            height: 25px;
 
             @media(max-width:1130px) {
-                width: 25px;
-                height: 25px;
+                width: 20px;
+                height: 20px;
             }
         }
 
@@ -773,7 +788,7 @@
     margin-left: 45px;
     flex-direction: column;
     min-height: 120px;
-    max-height: 45%; // Anteil an der Höhe der Box, Rest verteilt Flex
+    max-height: 55%; // Anteil an der Höhe der Box, Rest verteilt Flex
     gap: 13px;
     overflow-y: auto;
     scrollbar-width: thin;

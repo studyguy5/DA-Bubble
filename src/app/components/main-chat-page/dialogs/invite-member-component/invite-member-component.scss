@@ -3,6 +3,9 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    @media(max-width:600px){
+        padding:30px;
+    }
 }
 
 .headerAndCloseButton {
@@ -12,6 +15,9 @@ section {
     justify-content: space-between;
     width: 100%;
     margin-bottom: 20px;
+    @media(max-width:600px){
+        margin-bottom:10px;
+    }
 
     >p {
         font-family: 'Nunito_600';
@@ -29,6 +35,14 @@ section {
     }
 }
 
+.rectangleDiv{
+    display:flex;
+    width:100%;
+    margin-bottom:10px;
+    justify-content: center;
+    align-items: center;
+}
+
 .inviteMemberOptions {
     display: flex;
     flex-direction: column;
@@ -36,6 +50,9 @@ section {
     justify-self: left;
     width: 500px;
     height: 120px;
+    @media(max-width:600px){
+        width:100%;
+    }
 
     >.firstOption {
         display: flex;
@@ -43,6 +60,8 @@ section {
         >p{
             font-family: 'Nunito_600';
             font-size:18px;
+            word-break: normal;
+            word-wrap: break-word;
         }
     }
 

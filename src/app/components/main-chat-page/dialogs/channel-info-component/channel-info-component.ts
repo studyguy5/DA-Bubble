@@ -8,9 +8,11 @@ import { Channel } from '../../../../interfaces/interfaces';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { effect } from '@angular/core';
+import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
 export interface ChannelInfoDialogData {
   title: string;
   channel: Channel;
+  member: any;
   onLeft: Function
 }
 @Component({
@@ -22,10 +24,12 @@ export interface ChannelInfoDialogData {
 export class ChannelInfoComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   channel = signal<Channel | null>(null);
-  constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>) {
+  membersWithAvatarForDialog = signal<any>(null);
+  constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>,@Inject(Dialog) private dialog: Dialog,) {
     this.channel.set(data.channel);
+    this.membersWithAvatarForDialog.set(data.member)
     console.log('data:', data);
-    // console.log('channel:', this.channel);
+    console.log('channel Member in channel Info:', data.member);
     effect(() => {
       this.channel()
     });
@@ -217,6 +221,18 @@ export class ChannelInfoComponent {
     this.channelInfoGroup.patchValue({
       channelInfoName: this.channel()?.name,
       channelInfoDescription: this.channel()?.description,
+    });
+  }
+
+  openAddMemberDialog() {
+    this.dialog.open(AddMemberToChannelComponent, {
+      panelClass: 'addMemberinInfoDialog',
+      data: {
+        channel: this.channel(),
+        onLeft: () => {
+          this.closeDialog();
+        }
+      }
     });
   }
 
