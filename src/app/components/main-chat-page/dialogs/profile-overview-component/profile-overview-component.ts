@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { Dialog, DIALOG_DATA } from '@angular/cdk/dialog';
+import { Dialog, DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
 import { UserService } from '../../../../services/user-service/user-service';
 import { ChannelUserSelectionComponent } from '../../channel-user-selection-component/channel-user-selection-component';
 
@@ -11,7 +11,7 @@ import { ChannelUserSelectionComponent } from '../../channel-user-selection-comp
 })
 export class ProfileOverviewComponent {
 
-  constructor(@Inject(Dialog) private dialog: Dialog, @Inject(DIALOG_DATA) public data: any,
+  constructor(@Inject(Dialog) private dialog: Dialog, @Inject(DialogRef) private dialogRef: DialogRef<ProfileOverviewComponent>, @Inject(DIALOG_DATA) public data: any,
    private userService: UserService) {
   
     this.data = data
@@ -30,6 +30,11 @@ switchMessageButton() {
 }
 
 closeDialog(){
+  // Nur diesen Dialog schließen, wenn der Aufrufer es verlangt (z.B. aus dem Channel-Info-Dialog)
+  if (this.data?.closeOnlyThis) {
+    this.dialogRef.close()
+    return
+  }
   this.dialog.closeAll()
 }
 
@@ -39,7 +44,7 @@ openDirektMessageWithThisUser(data: any) {
     user.uuid === this.data.member)
     this.sendMessage = true
     this.data.onSelectUser?.(selectedUser);
-    this.closeDialog()
+    this.dialog.closeAll()
   }
 }
 

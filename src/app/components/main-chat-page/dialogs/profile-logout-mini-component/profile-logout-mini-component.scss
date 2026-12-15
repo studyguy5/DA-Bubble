@@ -8,6 +8,10 @@
     gap:15px;
     align-items: center;
     justify-content: center;
+    @media(max-width: 600px),(max-height: 1000px){
+        padding:20px;
+        gap:10px;
+    }
     >p{
         font-family: 'Nunito_regular';
         margin:0px;

@@ -5,7 +5,7 @@
     height: clamp(500px, 100%, 940px);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    // overflow: hidden;
     background-color: rgba(255, 255, 255, 1);
     border-radius: 30px;
     padding: 32px 30px;
@@ -20,6 +20,11 @@
         border-radius: 0px;
         height: 100%;
 
+    }
+     @media(min-height:1255px) {
+        height: clamp(500px, 90vh, 95vh);
+        flex:1;
+        max-height: 95vh;
     }
 
     @media(max-height:900px) {
@@ -262,10 +267,18 @@
     max-width: 0px;
     padding: 0px;
 
-    overflow: hidden;
+    // overflow: hidden;
     padding: 32px 0px;
 
     transition: padding 0.2s ease-in-out 0.1s, max-width 0.18s ease-in-out 0.1s;
+
+    // Der Inhalt läuft sonst über die 0px Breite hinaus; nur der Button zum Wiederöffnen bleibt sichtbar
+    >*:not(.optionToMinimizeDiv) {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.1s ease-in-out, visibility 0s linear 0.1s;
+    }
 }
 
 .devSpaceTopDiv {
@@ -475,8 +488,8 @@
     transition: max-height 0.3s ease-in-out;
     margin-bottom: 10px;
 
-    @media (min-width: 900px) and (max-width: 1130px) {
-        margin-left: 10px;
+    @media (max-width: 1130px) {
+        margin-left: 22px;
     }
 
     // background-color:beige;
@@ -552,13 +565,14 @@
         flex-direction: column;
         gap: 5px;
         overflow-y: auto;
-
+        scrollbar-width: thin;
+        width:261px;
         @media (min-width: 900px) and (max-width: 1130px) {
-            width: 230px;
+            width: 218px;
         }
 
         @media (max-width: 900px) {
-            width: 70vw;
+            width: 100%;
         }
 
         >.channel {
@@ -614,8 +628,14 @@
 .channelListVisible {
     max-height: 45%; // Anteil an der Höhe der Box, Rest verteilt Flex
     min-height: 180px; // Platz für mindestens 2 Channels + Gap + "Channel hinzufügen"
-    width: 261px;
+    width: calc(100% - 22px);
     transition: max-height 0.3s ease-in-out 0.3s;
+    // flex: 0 1 auto; // flex-grow, flex-shrink, flex-basis
+    overflow-y: auto;
+    scrollbar-width:thin;
+    scrollbar-color: rgba(68, 77, 242, 1) rgba(236, 238, 254, 0.2);
+    box-sizing: border-box;
+    
 }
 
 .directMessagesHeader {
@@ -765,9 +785,10 @@
     gap: 10px;
     overflow-y: auto;
     scrollbar-width: thin;
-    // background-color:bisque;
+    scrollbar-color: rgba(68, 77, 242, 1) rgba(236, 238, 254, 0.2);
     max-height: 0px;
     transition: max-height 0.3s ease-in-out;
+    
 
     >p {
         width: fit-content;
@@ -920,8 +941,8 @@
         background-color: rgb(106, 111, 218);
         border-radius: 35px;
         padding: 12px;
-        right: 25px;
-        bottom: 25px;
+        right: 40px;
+        bottom: 40px;
         position: absolute;
         display: none;
 
@@ -948,7 +969,7 @@
 
 .optionToMinimizeDiv {
     position: absolute;
-    left: -10px;
+    left: -30px;
     bottom: 57px;
     width: 50px;
     height: 245px;

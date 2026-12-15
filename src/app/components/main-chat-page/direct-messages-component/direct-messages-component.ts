@@ -1,7 +1,7 @@
 import { Component, Inject, ViewChild, viewChild, ElementRef, AfterViewInit, computed, inject } from '@angular/core';
 import { input, effect, signal, Input } from '@angular/core';
 import { User, Channel, ChannelMember, Message, ChatRoomMember, Members } from '../../../interfaces/interfaces';
-import { Overlay } from '@angular/cdk/overlay';
+import { Overlay, ConnectedPosition } from '@angular/cdk/overlay';
 import { ChannelInfoComponent } from '../dialogs/channel-info-component/channel-info-component';
 import { AddMemberToChannelComponent } from '../dialogs/add-member-to-channel-component/add-member-to-channel-component';
 import { TagMembersComponent } from '../dialogs/tag-members-component/tag-members-component';
@@ -83,7 +83,7 @@ export class DirectMessagesComponent {
     private overlay: Overlay, private userService: UserService, private userReactionService: UserReactionService,
     private editMessageService: EditMessageService
   ) {
-    console.log('KLICK', this.channel?.uuid);
+    // console.log('KLICK', this.channel?.uuid);
     afterRenderEffect(() => {
       const msgs: any = this.directChat.userChat()
       const element = this.scrollContainer()?.nativeElement
@@ -273,6 +273,7 @@ export class DirectMessagesComponent {
       {
         positionStrategy: this.overlay.position()
           .flexibleConnectedTo(this.anchorDiv)
+          .withViewportMargin(10)
           .withPositions([{
             originX: 'center',
             originY: 'center',
@@ -329,6 +330,25 @@ export class DirectMessagesComponent {
 
   filtered: any = []
   memberData: any
+  // Caret-Position (Oberkante der Caret-Zeile) im Viewport; Scrollen im Feld wird abgezogen
+  private getCaretPoint(el: HTMLInputElement | HTMLTextAreaElement) {
+    const caret = getCaretCoordinates(el, el.selectionStart ?? 0)
+    const rect = el.getBoundingClientRect()
+    return {
+      x: rect.left + caret.left - el.scrollLeft,
+      y: rect.top + caret.top - el.scrollTop,
+      lineHeight: caret.height,
+    }
+  }
+
+  // 1. Wahl: Dialog-Unterkante sitzt knapp über dem Caret. Passt das nicht, erscheint er darunter.
+  private tagPositions(lineHeight: number, onlyBelow: boolean): ConnectedPosition[] {
+    const above: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 }
+    const below: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'top', offsetY: (lineHeight*2) + 17 }
+    // oberes Suchfeld ("Neue Nachricht"): immer nach unten öffnen
+    return onlyBelow ? [below] : [above, below]
+  }
+
   async openTagMembersDialog() {
     let input = document.getElementById('messageInput') as HTMLTextAreaElement;
     let inputNeutral = document.getElementById('neutralInput') as HTMLTextAreaElement;
@@ -352,70 +372,29 @@ export class DirectMessagesComponent {
     }
     this.filtered = relevantPart ?? relevantPartNeutral
     this.filteredMembers.set(this.filtered)
-    if (!input) return
-    let position: any = input.selectionStart ?? 0
-    let positionNeutral: any = inputNeutral?.selectionStart ?? 0
-    let before = input.value.slice(0, position)
-    const coords = getCaretCoordinates(input, position)
-    const cordsNeutral = inputNeutral ? getCaretCoordinates(inputNeutral, positionNeutral) : null
-    // x-Position des Cursors relativ zum Viewport
-    const inputRect = input.getBoundingClientRect(); // method returns the size of an element and its position relative to the viewport.
-    const cursorX = inputRect.left + coords.left;
-    const cursorY = inputRect.top + coords.top;
-    const inputRectNeutral = inputNeutral ? inputNeutral.getBoundingClientRect() : null; // method returns the size of an element and its position relative to the viewport.
-    const cursorXNeutral = inputRectNeutral && cordsNeutral ? (inputRectNeutral.left + cordsNeutral.left - 150) : null;
-    const cursorYNeutral = inputRectNeutral && cordsNeutral ? (inputRectNeutral.top + cordsNeutral.top - 50) : null;
-    const anchorRect = this.anchorDiv2.nativeElement.getBoundingClientRect();
-    const anchorX = anchorRect.left + 310;
-    const anchorY = anchorRect.top + 10;
-    anchorRect.width = `0px`;
-    anchorRect.height = `0px`;
-    const anchorRect3 = this.anchorDiv3?.nativeElement.getBoundingClientRect();
-    const anchorX3 = anchorRect3?.left + 210;
-    const anchorY3 = anchorRect3?.top - 80
-    anchorRect3 ? anchorRect3.width = `0px` : undefined;
-    anchorRect3 ? anchorRect3.height = `0px` : undefined;
-    // Offset berechnen: Differenz zwischen Cursor und Anchor
-    const offsetX = cursorX - anchorX;
-    const offsetY = cursorY - anchorY;
-    const offsetX3 = cursorXNeutral ? cursorXNeutral - anchorX3 : undefined;
-    const offsetY3 = cursorYNeutral ? cursorYNeutral - anchorY3 : undefined;
-
-    const newposition = this.overlay.position().flexibleConnectedTo(inputNeutral?.value.length > 0 ? this.anchorDiv3 : this.anchorDiv2).withPositions([{
-      originX: 'center',
-      originY: useDiv3 ? 'top' : 'bottom',
-      overlayX: 'center',
-      overlayY: useDiv3 ? 'top' : 'bottom',
-      offsetX: useDiv3 ? offsetX3 : offsetX,
-      offsetY: useDiv3 ? offsetY3 : offsetY,
-    }])
+    // Aktives Feld (oben "Neue Nachricht" oder unten Chat-Input) und Caret-Punkt im Viewport
+    const el = useDiv3 ? inputNeutral : input
+    if (!el) return
+    const p = this.getCaretPoint(el)
     const query = useDiv3 ? relevantPartNeutral : relevantPart;
-    console.log('run', { useDiv3, relevantPart, relevantPartNeutral, query });
     if (this.dialog.openDialogs.length > 0 && this.positionStrategy) {
-      const dlg = this.dialog.openDialogs[0].componentInstance;
-      dlg.updateInputValue(query);
+      // Dialog ist schon offen: Text aktualisieren und mit dem Caret mitwandern
       this.dialog.openDialogs[0].componentInstance.updateInputValue(query);
-      this.positionStrategy.withPositions([{
-        originX: 'center',
-        originY: useDiv3 ? 'top' : 'bottom',
-        overlayX: 'center',
-        overlayY: useDiv3 ? 'top' : 'bottom',
-        offsetX: useDiv3 ? offsetX3 : offsetX,
-        offsetY: useDiv3 ? offsetY3 : offsetY,
-      }]),
-        this.positionStrategy.apply()
+      this.positionStrategy.setOrigin({ x: p.x, y: p.y }).withPositions(this.tagPositions(p.lineHeight, useDiv3))
+      this.positionStrategy.apply()
       return;
     } else {
       this.dialog.closeAll()
-      this.positionStrategy = newposition;
+      this.positionStrategy = this.overlay.position()
+        .flexibleConnectedTo({ x: p.x, y: p.y })
+        .withPositions(this.tagPositions(p.lineHeight, useDiv3))
+        .withViewportMargin(10)
+        .withPush(true);
       this.dialog.open(TagMembersComponent,
         {
           autoFocus: '#messageInput',
           restoreFocus: true,
-          positionStrategy: this.positionStrategy
-            // .withFlexibleDimensions(true)
-            // .withViewportMargin(0)
-            .withPush(true),
+          positionStrategy: this.positionStrategy,
           width: '325px',
           height: 'fit-content',
           panelClass: 'tagMembersDialog',
@@ -445,10 +424,12 @@ export class DirectMessagesComponent {
             originY: 'center',
             overlayX: 'center',
             overlayY: 'center',
-          }]),
+          }])
+          .withViewportMargin(10)
+          .withPush(true),
         width: '325px',
         height: 'fit-content',
-        panelClass: 'tagMembersDialog',
+        panelClass: 'addMemberMobileDialog',
         data: {
           title: 'Member Overview',
           channel: channel,
@@ -675,7 +656,7 @@ export class DirectMessagesComponent {
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },
         (payload) => {
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
           const profile = payload.new as Partial<ChannelMember> & { uuid: string };
           this.members.update((state: any) => {
             if (state.find((member: any) => member.user_id === profile.uuid)) {

@@ -19,7 +19,7 @@
       "dependsOn": ["server", "chrome"],
       "dependsOrder": "parallel",
       "problemMatcher": [],
-      "runOptions": { "runOn": "folderOpen" }
+      // "runOptions": { "runOn": "folderOpen" }
     }
   ]
 }

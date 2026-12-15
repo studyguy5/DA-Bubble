@@ -37,6 +37,8 @@
         }
 
         >img {
+            position: relative;
+
             &:hover {
                 cursor: pointer;
                 background-color: grey;
@@ -50,29 +52,38 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        position: relative;
 
-        >img {
-            text-align: center;
-            margin: 0 auto;
-            width: 200px;
-            height: 200px;
-            border-radius: 100px;
-        }
+        >.avatarImageWrapper {
+            position: relative;
 
-        >.AvatarEditMode {
-            position: absolute;
-            top: 145px;
-            left: 270px;
-            width: 25px;
-            height: 35px;
-            cursor: pointer;
+            >img {
+                text-align: center;
+                margin: 0 auto;
+                width: 200px;
+                height: 200px;
+                border-radius: 100px;
 
-            &:hover {
-                background-color: grey;
-                border-radius: 10px;
+                @media(max-width: 600px), (max-height: 1000px) {
+                    width: clamp(100px, 23vw, 200px);
+                    height: clamp(100px, 23vw, 200px);
+                }
+            }
+
+            >.AvatarEditMode {
+                position: absolute;
+                right: clamp(4px, 2vw, 8px);
+                bottom: clamp(4px, 2vw, 8px);
+                width: 25px;
+                height: 35px;
+                cursor: pointer;
+
+                &:hover {
+                    background-color: grey;
+                    border-radius: 10px;
+                }
             }
         }
+
 
         >.OwnUserNameAndEditMode {
             gap: 15px;
@@ -104,10 +115,11 @@
                     border-radius: 15px;
                     border: none;
                     padding: 5px 10px;
-                    color:rgb(6, 62, 214);
+                    color: rgb(6, 62, 214);
                     // background-color: rgba(68, 77, 242, 1);
                     transition: 0.3s;
-                    font-size:18px;
+                    font-size: 18px;
+
                     &:hover {
                         transition: 0.3s;
                         background-color: rgba(68, 77, 242, 0.7);
@@ -185,7 +197,10 @@
             display: none;
             justify-content: space-between;
             width: 306px;
-
+            @media(max-width:600px),(max-height:1000px){
+                gap:10px;
+                width:260px;
+            }
             // margin-top:38px;
             >button {
                 width: 141px;
@@ -195,7 +210,10 @@
                 border-radius: 25px;
                 border: none;
                 cursor: pointer;
-
+                @media(max-width:600px),(max-height:1000px){
+                
+                width:120px;
+            }
                 &:first-child {
                     background-color: white;
                     border: 1px solid rgba(68, 77, 242, 1);
@@ -226,7 +244,7 @@
                 font-style: 600;
                 font-weight: bold;
                 font-family: 'Nunito_600';
-                color:blue;
+                color: blue;
             }
 
             >.OwnEmailHeader {
@@ -242,9 +260,9 @@
                     font-size: 20px;
                     margin-bottom: 15px;
                     margin-top: 0px;
-                    
+
                 }
-                
+
             }
         }
     }
@@ -254,8 +272,8 @@
     display: flex !important;
     opacity: 1;
     transition:
-        display 2.2s ease-in-out,
-        opacity 2.2s ease-in-out;
+        display 1.5s ease-in-out,
+        opacity 1.5s ease-in-out;
     transition-behavior: allow-discrete;
 
     @starting-style {
@@ -267,12 +285,4 @@
 .invisible {
     opacity: 0;
     display: none !important;
-    transition:
-        opacity 0.01s ease-in-out,
-        display 0.15s ease-in-out 0.1s;
-    transition-behavior: allow-discrete;
-
-    @starting-style {
-        opacity: 1;
-    }
 }

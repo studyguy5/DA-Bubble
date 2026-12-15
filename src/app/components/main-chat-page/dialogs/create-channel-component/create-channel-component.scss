@@ -10,6 +10,11 @@
         justify-content: space-between;
         align-items: center;
         padding:15px;
+        @media(max-width:350px){
+            h2{
+                font-size:20px;
+            }
+        }
         >img{
             cursor: pointer;
             // padding:5px;

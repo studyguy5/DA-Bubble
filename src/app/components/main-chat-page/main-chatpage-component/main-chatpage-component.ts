@@ -53,7 +53,7 @@ export class MainChatpageComponent {
     this.addBodyClassForMain();
     this.fillTreadsSignal();
     effect(() => {
-      console.log('threadsComponent signal value from parent', this.openthreadsComponent())
+      // console.log('threadsComponent signal value from parent', this.openthreadsComponent())
       this.userService.currentUser()
     })
 
@@ -186,7 +186,7 @@ export class MainChatpageComponent {
   getChoiceFromChannelSelectionComponent(selectedChannel: Channel) {
     this.selectedChannel.set(selectedChannel);
     this.selectedUser.set(null);
-    
+
   }
 
 
@@ -198,30 +198,31 @@ export class MainChatpageComponent {
 
 
   openProfileLogoutMiniMenu() {
-
+    let isMobile = window.innerWidth <= 350;
+    let dynamicOffset = isMobile  ? -250 : -270;
     this.dialog.open(ProfileLogoutMiniComponent,
-
+      
       {
         positionStrategy: this.overlay.position()
-          .flexibleConnectedTo(this.profileLogoutMiniMenu)
-          .withPositions([{
-            originX: 'center',
-            originY: 'center',
-            overlayX: 'start',
-            overlayY: 'top',
-            offsetY: 30,
-            offsetX: -270
-          }]).withViewportMargin(0)
-          .withPush(false),
-        width: '282px',
-        minWidth: '282px',
-        height: '181px',
-        panelClass: 'profileLogoutMiniDialog',
-        data: {
-          title: 'profileLogoutMiniDialog'
-        },
-      }
-    )
+        .flexibleConnectedTo(this.profileLogoutMiniMenu)
+        .withPositions([{
+          originX: 'center',
+          originY: 'center',
+          overlayX: 'start',
+          overlayY: 'top',
+          offsetY: 30,
+          offsetX: dynamicOffset,
+            }]).withViewportMargin(35)
+            .withPush(false),
+          width: '282px',
+          minWidth: '282px',
+          height: '181px',
+          panelClass: 'profileLogoutMiniDialog',
+          data: {
+            title: 'profileLogoutMiniDialog'
+          },
+        }
+      )
   }
 
   async searchForTextMessagesInChannelsAndPrivateMessages() {

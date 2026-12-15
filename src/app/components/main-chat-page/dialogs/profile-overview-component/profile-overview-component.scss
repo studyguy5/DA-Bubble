@@ -5,6 +5,7 @@
     
     padding: 40px;
     box-sizing: border-box;
+    
     >.sendMessageButton{
         display: none;
         align-self: center;
@@ -21,6 +22,9 @@
         &.visible{
             display: block;
         }
+        @media(max-width:600px),(max-height: 1000px){
+            margin-top: 22px;
+        }
     }
 
     >.profileOverviewHeader{
@@ -30,6 +34,9 @@
         box-sizing: border-box;
         height:40px;
         margin-bottom: 45px;
+        @media(max-width:600px),(max-height: 1000px){
+                    margin-bottom: 22px;
+                }
         >p{
             font-family: 'Nunito_regular';
             margin:0px;
@@ -58,6 +65,10 @@
             width:200px;
             height:200px;
             border-radius: 100px;
+            @media(max-width: 600px),(max-height: 1000px){
+                width:clamp(100px,23vw,200px);
+                height:clamp(100px,23vw,200px);
+            }
         }
         >.UserNameAndstatus{
             gap:15px;
@@ -68,6 +79,9 @@
             margin-top:45px;
             margin-bottom: 45px;
             font-family: 'Nunito_regular';
+             @media(max-width: 600px),(max-height: 1000px){
+                margin: 1.275em 0px;
+            }
             >.statuswrapper{
                 display:flex;
                 align-items: center;

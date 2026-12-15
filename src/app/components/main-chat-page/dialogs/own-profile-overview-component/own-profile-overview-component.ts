@@ -24,28 +24,14 @@ export class OwnProfileOverviewComponent {
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
   constructor(@Inject(Dialog) private dialog: Dialog, private userService: UserService, @Inject(DIALOG_DATA) public data: any) {
     this.OwnProfileInfos = data.ownInfos[0]
-    console.log('this.data in own profile', this.OwnProfileInfos)
+    // console.log('this.data in own profile', this.OwnProfileInfos)
     // this.getOwnProfileInfos()
 
   }
   OwnProfileInfos: any
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
-  // async ngOnInit(): Promise<void> {
-  //   await this.getOwnProfileInfos();
-  // }
-
-  // async getOwnProfileInfos() {
-  //   const { data, error } = await this.supabase.auth.getUser()
-  //   if (!data || error) return
-
-  //   console.log('this.profileInfos', this.profileInfos)
-  //   const allProfiles: any = await this.userService.getAllUsers()
-  //   this.collectedInfos = allProfiles.filter((profile: any) => profile.uuid === data.user.id)
-  //   this.profileInfos.set(this.collectedInfos)
-  //   console.log('profileInfos', this.profileInfos())
-  //   return this.profileInfos ?? []
-  // }
+  
 
   closeDialog() {
     this.dialog.closeAll()
@@ -63,11 +49,14 @@ export class OwnProfileOverviewComponent {
     }
 
   }
+  cancelEdit(){
+    this.editMode = false
+  }
 
   openAvatarSelect() {
   this.dialog.open(SelectAvatarComponent, {
     width: '606px',
-    maxWidth: 'none',
+    maxWidth: '90vw',
     panelClass: 'avatarSelectDialog',
   });
 }

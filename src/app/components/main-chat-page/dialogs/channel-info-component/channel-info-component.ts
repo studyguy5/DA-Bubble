@@ -9,6 +9,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { effect } from '@angular/core';
 import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
+import { ProfileOverviewComponent } from '../profile-overview-component/profile-overview-component';
 export interface ChannelInfoDialogData {
   title: string;
   channel: Channel;
@@ -195,7 +196,7 @@ export class ChannelInfoComponent {
   }
 
   async patchChannelDescription() {
-    debugger;
+    // debugger;
     const update = this.channelInfoGroup.get('channelInfoDescription')?.value
     console.log('Description', update)
     const updateChannelDescription = await this.supabase
@@ -229,6 +230,19 @@ export class ChannelInfoComponent {
       panelClass: 'addMemberinInfoDialog',
       data: {
         channel: this.channel(),
+        onLeft: () => {
+          this.closeDialog();
+        }
+      }
+    });
+  }
+  openProfileOverViewDialog(member:any) {
+    this.dialog.open(ProfileOverviewComponent, {
+      panelClass: 'ProfileOverViewInInfoDialog',
+      data: {
+        channel: this.membersWithAvatarForDialog(),
+        member: member.uuid,
+        closeOnlyThis: true,
         onLeft: () => {
           this.closeDialog();
         }

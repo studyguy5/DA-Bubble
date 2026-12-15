@@ -32,7 +32,7 @@ export class UserService {
     let myself = await this.supabase.auth.getUser();
     if (myself.data?.user?.id) {
       this.ownMessage = myself.data?.user?.id
-      console.log('currentUser', this.ownMessage)
+      // console.log('currentUser', this.ownMessage)
 
     }
     return this.ownMessage
@@ -128,14 +128,12 @@ export class UserService {
   }
 
   async getAllUsers() {
-    // if (this.userTable().length) return;
     let { data: Userprofile, error } = await this.supabase
       .from('profiles')
       .select('*')
     if (!Userprofile || error) return
-    // debugger;
     this.userTable.set(Userprofile as any)
-    console.log('Data from supabase:', Userprofile)
+    // console.log('Data from supabase:', Userprofile)
     return Userprofile
   }
 
@@ -150,7 +148,7 @@ export class UserService {
       .eq('chat_rooms.message_type', 'channel');
     let names = data?.map((item: any) => item.chat_rooms)
 
-    console.log('Data channel:======================', names)
+    // console.log('Data channel:======================', names)
     if (!data || error) return
     this.channelTable.set(names as any)
   }
@@ -224,7 +222,7 @@ export class UserService {
     const user = await this.supabase.auth?.getUser();
     if (!user) return
     const realUser = user.data.user
-    console.log('realuser', realUser)
+    // console.log('realuser', realUser)
 
     if (document.hidden || !document.hasFocus()) {
 

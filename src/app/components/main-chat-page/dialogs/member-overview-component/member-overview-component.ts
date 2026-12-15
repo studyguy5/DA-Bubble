@@ -103,7 +103,8 @@ export class MemberOverviewComponent {
           panelClass: 'ProfileOverviewDialog',
           data: {
             title: 'add member to channel',
-            channel: this.rightProfile,
+            channel: memberData,
+            member: member_uuid,
             onSelectUser: this.channelData.onSelectUser
           },
   
