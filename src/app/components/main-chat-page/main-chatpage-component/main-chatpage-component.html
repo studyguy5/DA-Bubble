@@ -12,7 +12,7 @@
         </div>
         <div #profileLogoutMiniMenu (click)="openProfileLogoutMiniMenu()" class="profileAndSettings">
             @if(userService.currentUser() && userService.currentUser() != null) {
-               <p>{{userService.currentUser()?.username}}</p> 
+               <p>{{userService.currentUser()?.username}}</p>
             }@else {
                 {{'Guest'}}
             }

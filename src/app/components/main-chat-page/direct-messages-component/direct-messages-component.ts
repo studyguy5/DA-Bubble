@@ -23,6 +23,7 @@ import { JsonPipe } from '@angular/common';
 import { output } from '@angular/core';
 import { afterRenderEffect } from '@angular/core';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
+import { supabaseClient } from '../../../services/supabase.client';
 
 
 interface ProfileMember {
@@ -52,11 +53,13 @@ export class DirectMessagesComponent {
   filteredMembers = signal<Members[]>([])
   members = signal<ChannelMember[] | null>([])
   twemoji = twemoji
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
 
   selectedUser = input<User | null>(null)
   selectedChannel = input<Channel | null>(null)
 
+  maxAvatars = 6;
   allMembers = signal<Members[]>([])
   positionStrategy?: FlexibleConnectedPositionStrategy;
   emoji = signal<Emoji[]>([])
@@ -243,7 +246,7 @@ export class DirectMessagesComponent {
     }
   }
 
- async openInfoDialog() {
+  async openInfoDialog() {
     const channel = this.selectedChannel();
     if (!channel) {
       return;
@@ -286,7 +289,7 @@ export class DirectMessagesComponent {
           // .withViewportMargin(0)
           .withPush(true),
         width: '415px',
-        height: '411px',
+        height: 'fit-content',
         panelClass: 'memberOverviewDialog',
         data: {
           title: 'View Members',
@@ -301,7 +304,8 @@ export class DirectMessagesComponent {
 
   async openProfileOverview(member_uuid: any) {
     const channel = this.selectedChannel();
-    let avatarUrl = await this.userService.searchingForMembers(channel)
+    let avatarUrl = channel ? await this.userService.searchingForMembers(channel) : this.allMembers()
+    // let avatarUrl = await this.userService.searchingForMembers(channel)
     this.membersWithAvatarForDialog.set(avatarUrl as any)
     await this.openProfileOverviewDialog(member_uuid)
   }
@@ -313,7 +317,8 @@ export class DirectMessagesComponent {
     this.dialog.open(ProfileOverviewComponent,
       {
         width: '500px',
-        height: '705px',
+        minHeight: '405px',
+        maxHeight: '705px',
         panelClass: 'ProfileOverviewDialog',
         data: {
           title: 'add member to channel',
@@ -344,7 +349,7 @@ export class DirectMessagesComponent {
   // 1. Wahl: Dialog-Unterkante sitzt knapp über dem Caret. Passt das nicht, erscheint er darunter.
   private tagPositions(lineHeight: number, onlyBelow: boolean): ConnectedPosition[] {
     const above: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom', offsetY: -4 }
-    const below: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'top', offsetY: (lineHeight*2) + 17 }
+    const below: ConnectedPosition = { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'top', offsetY: (lineHeight * 2) + 17 }
     // oberes Suchfeld ("Neue Nachricht"): immer nach unten öffnen
     return onlyBelow ? [below] : [above, below]
   }
@@ -456,11 +461,12 @@ export class DirectMessagesComponent {
               overlayY: 'bottom',
               offsetY: 0,
               offsetX: 20
-            }])
+            }]),
             // .withFlexibleDimensions(true)
             // .withViewportMargin(0)
-            .withPush(true),
+            // .withPush(true),
           width: '514px',
+          minHeight: '291px',
           height: 'fit-content',
           maxHeight: 'fit-content',
           panelClass: 'addMemberToChannelDialog',
@@ -634,7 +640,7 @@ export class DirectMessagesComponent {
   // eventuell auslagern in einen service==========================================================
   subscribeToChanges() {
 
-    const channels = this.supabase.channel('custom-all-channel')
+    const channels = this.supabase.channel('customb' + crypto.randomUUID() + '-all-channel')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'messages' },
@@ -659,6 +665,7 @@ export class DirectMessagesComponent {
           // console.log('Change received!', payload)
           const profile = payload.new as Partial<ChannelMember> & { uuid: string };
           this.members.update((state: any) => {
+            if (!state) return state
             if (state.find((member: any) => member.user_id === profile.uuid)) {
               return state.map((member: any) => {
                 if (member.user_id === profile.uuid) {
@@ -672,7 +679,16 @@ export class DirectMessagesComponent {
           }
           )
         }
-      ).subscribe()
+      )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'chat_room_members' },
+        () => {
+          const channel = this.selectedChannel();
+          if (channel) this.getSelectedMEMBERS(channel.uuid);
+        }
+      )
+      .subscribe()
   }
 
 

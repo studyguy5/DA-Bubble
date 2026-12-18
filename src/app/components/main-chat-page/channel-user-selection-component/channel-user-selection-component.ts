@@ -57,7 +57,7 @@ export class ChannelUserSelectionComponent {
   active = false
   devSpaceOpen = false
   openDevSpace(choise: boolean) {
-    console.log('openDevSpace')
+    // console.log('openDevSpace')
 
     this.devSpaceChannel.emit(choise);
     

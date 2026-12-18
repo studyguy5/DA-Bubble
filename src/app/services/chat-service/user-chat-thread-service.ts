@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { computed, signal } from '@angular/core';
 import { Message } from '../../interfaces/interfaces';
-import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../../src/environment/environment_prod';
+// import { createClient } from '@supabase/supabase-js';
+// import { environment } from '../../../../src/environment/environment_prod';
+import { supabaseClient } from '../supabase.client';
 @Injectable({
   providedIn: 'root',
 })
 export class UserChatThreadService {
-
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   selectedThreadId = signal<string>('')
   userChat = signal<Message[]>([])
 
@@ -23,7 +24,7 @@ export class UserChatThreadService {
   }
 
   subscribeToChanges() {
-    const channels = this.supabase.channel('custom-all-channel')
+    const channels = this.supabase.channel('customc-all-channel')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },

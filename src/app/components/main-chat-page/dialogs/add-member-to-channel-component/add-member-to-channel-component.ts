@@ -52,7 +52,7 @@ export class AddMemberToChannelComponent {
     }
 
     this.searchInput = input;
-    console.log(this.searchInput.value);
+    // console.log(this.searchInput.value);
     const data = await this.memberListHelperFunction()
     this.filterResult = data?.filter((item: any) => {
       return item.username.toLowerCase().includes(this.searchInput.value.toLowerCase())
@@ -66,26 +66,23 @@ export class AddMemberToChannelComponent {
       this.cd.detectChanges()
     }
     // this.cd.detectChanges()
-    console.log('memberList', this.filterResult);
+    // console.log('memberList', this.filterResult);
     return this.filterResult && this.open
   }
 
   top: any;
   left: any;
 
-  // getPosition() {
-  //   let inputEl = document.querySelector('.memberInputField')
-  //   const rect = inputEl?.getBoundingClientRect();
-  //   if(rect){
-  //     this.top = rect.bottom + 4;   // unter dem Input
-  //     this.left = rect.left;
-  //   }
-  // }
+  removeUser(user: any) {
+    let index = this.members.indexOf(user);
+    this.members.splice(index, 1);
+    this.memberfit = false
+  }
 
   members: any = []
   memberfit: boolean = false
   selectMemberToAdd(member: any) {
-    console.log(member);
+    // console.log(member);
     let input = document.querySelector('.memberInputField') as HTMLInputElement
     // input.style.display = 'none'
     let memberList = document.querySelector('.MemberDropdownList') as HTMLInputElement
@@ -108,7 +105,7 @@ export class AddMemberToChannelComponent {
     input.value = ''
   }
   pushMemberToChannel() {
-    debugger;
+    // debugger;
     this.addMemberToChannelInSupabase()
     this.unselectMemberToAdd()
   }

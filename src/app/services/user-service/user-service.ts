@@ -3,13 +3,15 @@ import { User, Channel } from '../../interfaces/interfaces';
 import { createClient, RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { environment } from '../../../../src/environment/environment_prod';
 import { effect } from '@angular/core';
+import { supabaseClient } from '../supabase.client';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
 
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   userTable = signal<User[]>([])
   channelTable = signal<Channel[]>([])
   currentUser: any = signal<User | null>(null);
@@ -85,7 +87,7 @@ export class UserService {
   }
 
   subscribeToChanges() {
-    const channels = this.supabase.channel('custom-all-channel')
+    const channels = this.supabase.channel('all-channel')
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },
@@ -210,10 +212,10 @@ export class UserService {
     const uuid = await this.supabase.auth.getUser();
     const { data: ProfileNames, error } = await this.supabase
       .from('profiles')
-      .select('username, uuid, avatar_url')
+      .select('username, uuid, avatar_url, activity_status')
 
     if (!ProfileNames || error) console.log('error from ProfileNames', error)
-    // console.log('ProfileNames for Messages', ProfileNames)
+    console.log('ProfileNames for Messages', ProfileNames)
     // this.allMembers.set(ProfileNames as any)
     return ProfileNames
   }

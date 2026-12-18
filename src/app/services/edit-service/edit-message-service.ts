@@ -1,12 +1,14 @@
 import { Injectable } from '@angular/core';
-import { createClient } from '@supabase/supabase-js';
-import { environment } from '../../../environment/environment_prod';
+// import { createClient } from '@supabase/supabase-js';
+// import { environment } from '../../../environment/environment_prod';
+import { supabaseClient } from '../supabase.client';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EditMessageService {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   constructor() {
 
   }

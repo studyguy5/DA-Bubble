@@ -40,7 +40,7 @@
             <p>ODER</p>
             <hr>
         </div>
-        <button class="googleLogin" type="text"><img src="./images/google_logo.svg" alt="google">Anmelden mit
+        <button (click)="signInWithGoogle()" class="googleLogin" type="text"><img src="./images/google_logo.svg" alt="google">Anmelden mit
             Google</button>
         <div class="signInGuestLoginButtonArea">
             <button [disabled]="loginGroup.invalid" (click)="submitRegisterData()" type="text">Anmelden</button>

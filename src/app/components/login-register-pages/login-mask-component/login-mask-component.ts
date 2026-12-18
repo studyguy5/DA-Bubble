@@ -4,6 +4,7 @@ import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { Router, ActivatedRoute } from '@angular/router';
+import { supabaseClient } from '../../../services/supabase.client';
 
 @Component({
   selector: 'app-login-mask-component',
@@ -12,7 +13,8 @@ import { Router, ActivatedRoute } from '@angular/router';
   styleUrl: './login-mask-component.scss',
 })
 export class LoginMaskComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   loginGroup = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
@@ -113,6 +115,18 @@ preFillData() {
     console.log(error);
   }
 
+}
+
+async signInWithGoogle() {
+ const error = await this.supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: 'http://localhost:4200/home',
+    }
+  })
+  if (error){
+    console.error('Google-Login fehlgeschlagen:', error.error);
+}
 }
 
 redirectToResetWindowViaEmail() {

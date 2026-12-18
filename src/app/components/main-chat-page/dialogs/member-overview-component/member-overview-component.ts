@@ -1,4 +1,4 @@
-import { Component, ElementRef, Inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, Inject, signal } from '@angular/core';
 import { DIALOG_DATA, Dialog } from '@angular/cdk/dialog';
 import { DialogRef } from '@angular/cdk/dialog';
 import { createClient } from '@supabase/supabase-js';
@@ -9,6 +9,7 @@ import { ProfileOverviewComponent } from '../../dialogs/profile-overview-compone
 import { ViewChild } from '@angular/core';
 import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
 import { Overlay } from '@angular/cdk/overlay';
+import { UserService } from '../../../../services/user-service/user-service';
 
 
 // export interface MemberOverviewDialogData {
@@ -43,7 +44,8 @@ export class MemberOverviewComponent {
   memberWithAvatar = signal<ProfileMember[]>([])
   // @ViewChild(ChannelUserSelectionComponent) channelUserSelection!: ChannelUserSelectionComponent;
   constructor(@Inject(DIALOG_DATA) public channelData: MemberOverviewDialogData, 
-  @Inject(DialogRef) public dialogRef: DialogRef<MemberOverviewComponent>, @Inject(Dialog) private dialog: Dialog, @Inject(Overlay) public overlay: Overlay) {
+  @Inject(DialogRef) public dialogRef: DialogRef<MemberOverviewComponent>, @Inject(Dialog) private dialog: Dialog, @Inject(Overlay) public overlay: Overlay
+, @Inject(UserService) private userService: UserService) {
   
   this.memberWithAvatar.set(this.channelData.members)
   this.getOwner()
@@ -52,6 +54,12 @@ export class MemberOverviewComponent {
     
   })
   }
+
+  memberList = computed(() =>
+  this.channelData.members.map(m =>
+    this.userService.userTable().find(u => u.uuid === m.uuid) ?? m
+  )
+);
 
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
@@ -99,12 +107,14 @@ export class MemberOverviewComponent {
         //     .withPush(true),
         {
           width: '500px',
-          height: '705px',
+          minHeight: '405px',
+          maxHeight: '705px',
           panelClass: 'ProfileOverviewDialog',
           data: {
             title: 'add member to channel',
             channel: memberData,
             member: member_uuid,
+            closeOnlyThis: true,
             onSelectUser: this.channelData.onSelectUser
           },
   
@@ -117,6 +127,7 @@ export class MemberOverviewComponent {
     //       if (!channel) {
     //         return;
     //       }
+    console.log('this diolog is open')
           this.dialog.open(AddMemberToChannelComponent,
       
             {
@@ -127,16 +138,18 @@ export class MemberOverviewComponent {
                   originX: 'center',
                   originY: 'center',
                   overlayX: 'end',
-                  overlayY: 'bottom',
-                  offsetY: 0,
+                  overlayY: 'top',
+                  offsetY: -180,
                   offsetX: 20
                 }])
                 .withFlexibleDimensions(true)
                 .withViewportMargin(0),
                 // .withPush(true),
               width: '514px',
-              height: '300px',
-              maxHeight: '400px',
+              // height: '300px',
+              minHeight: '300px',
+              // maxHeight: 'fit-content',
+              maxHeight: 'fit-content',
               panelClass: 'addMemberToChannelDialog',
               data: {
                 title: 'add member to channel',

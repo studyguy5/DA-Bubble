@@ -6,11 +6,11 @@
         <img src="./icons/blackCloseIcon.svg" (click)="closeDialog()">
     </div>
     <div class="profileOverviewContent">
-        <img [src]="data.channel.find(user => user.uuid == data.member)?.avatar_url">
+        <img [src]="profile()?.avatar_url">
         <div class="UserNameAndstatus">
-            <p><b>{{data.channel.find(user => user.uuid == data.member)?.username}}</b></p>
+            <p><b>{{profile()?.username}}</b></p>
             <div class="statuswrapper">
-                <img [src]="data.channel.find(user => user.uuid == data.member)?.activity_status === true ? this.status_online : this.status_offline"><p>{{data.channel.find(user => user.uuid == data.member)?.activity_status === true ? 'Aktiv' : 'Abwesend'}}</p>
+                <img [src]="profile()?.activity_status === true ? this.status_online : this.status_offline"><p>{{profile()?.activity_status === true ? 'Aktiv' : 'Abwesend'}}</p>
             </div>
         </div>
         <div class="emailWrapper">
@@ -18,10 +18,10 @@
                 <p><img src="./icons/mailIconBlack.svg"></p>
                 <p><b>E-Mail-Adresse</b></p>
             </div>
-            <p>{{data.channel.find(user => user.uuid == data.member)?.email}}</p>
+            <p>{{profile()?.email}}</p>
         </div>
     </div>
-    <button [class.visible]="this.sendMessage" class="sendMessageButton" (click)="openDirektMessageWithThisUser(data)">Nachricht senden</button>
+    <button [class.visible]="this.sendMessage" class="sendMessageButton" (click)="openDirektMessageWithThisUser()">Nachricht senden</button>
 </div>
 
 }

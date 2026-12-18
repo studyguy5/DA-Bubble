@@ -11,7 +11,7 @@
                 <div class="selectedMember">
                     <img class="memberAvatar" [src]="member.avatar_url">
                     <p>{{member.username}}</p>
-                    <img class="closeIcon" src="./icons/blackCloseIcon.svg">
+                    <img (click)="removeUser(member.uuid)" class="closeIcon" src="./icons/blackCloseIcon.svg">
                 </div>
                 }
             </div>

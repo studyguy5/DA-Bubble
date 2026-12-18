@@ -6,7 +6,7 @@
     <div class="memberOverviewList">
         @if(memberWithAvatar.length != null){
 
-        @for(member of memberWithAvatar(); track member.uuid){
+        @for(member of memberList(); track member.uuid){
         <div (click)="openProfileOverviewDialog(member.uuid)" class="memberOverviewItem" #memberOverviewItem>
             <img [src]="member.avatar_url">
             <img [src]="member.activity_status === true ? this.status_online : this.status_offline">

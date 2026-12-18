@@ -97,7 +97,7 @@ export class MainChatpageComponent {
       this.directChat.userChat.set([]);
     } else {
       this.devSpaceChannel.set(choise);
-      console.log('choise', choise)
+      // console.log('choise', choise)
     }
   }
 

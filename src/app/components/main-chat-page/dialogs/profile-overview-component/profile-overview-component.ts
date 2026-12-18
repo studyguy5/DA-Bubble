@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { Dialog, DialogRef, DIALOG_DATA } from '@angular/cdk/dialog';
 import { UserService } from '../../../../services/user-service/user-service';
 import { ChannelUserSelectionComponent } from '../../channel-user-selection-component/channel-user-selection-component';
+import {computed } from '@angular/core';
 
 @Component({
   selector: 'app-profile-overview-component',
@@ -25,6 +26,12 @@ showData() {
   this.switchMessageButton()
 }
 
+
+profile = computed(() =>
+  this.userService.userTable().find(u => u.uuid === this.data.member)
+  ?? this.data.channel.find((u: any) => u.uuid === this.data.member)
+);
+
 switchMessageButton() {
   this.data.channel.find((user: any) => user.uuid == this.data.member).activity_status === true ? this.sendMessage = false : this.sendMessage = true
 }
@@ -32,6 +39,7 @@ switchMessageButton() {
 closeDialog(){
   // Nur diesen Dialog schließen, wenn der Aufrufer es verlangt (z.B. aus dem Channel-Info-Dialog)
   if (this.data?.closeOnlyThis) {
+    console.log('close only this dialog')
     this.dialogRef.close()
     return
   }
@@ -39,7 +47,7 @@ closeDialog(){
 }
 
 sendMessage = false
-openDirektMessageWithThisUser(data: any) {
+openDirektMessageWithThisUser() {
   const selectedUser = this.data.channel.find((user: any) => 
     user.uuid === this.data.member)
     this.sendMessage = true

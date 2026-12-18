@@ -151,7 +151,7 @@
     <div [class.withoutDelay]="this.wasOpenBefore" [class.memberListVisible]="this.memberListVisible"
         class="memberListForDirectMessages">
         @if(userService.userTable().length > 0){
-        @for(user of userService.userTable(); track user){
+        @for(user of userService.userTable(); track $index){
         @if(user.gender === 'male'){
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
             <img [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url">
