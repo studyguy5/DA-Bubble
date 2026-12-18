@@ -91,7 +91,7 @@ export class UserService {
         { event: '*', schema: 'public', table: 'profiles' },
         (payload: any) => {
           this.getAllUsers()
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
           const me = this.currentUser();
           if (me && payload.new?.uuid === me.uuid) {
             this.currentUser.update((state: any) => ({
@@ -220,7 +220,7 @@ export class UserService {
 
   async switchActivityStatus() {
     const user = await this.supabase.auth?.getUser();
-    if (!user) return
+    if (!user.data.user) return
     const realUser = user.data.user
     // console.log('realuser', realUser)
 
@@ -239,14 +239,17 @@ export class UserService {
   }
 
   startOnline_Offline_Status_listener() {
+  const updateStatus = () => void this.switchActivityStatus();
+  document.addEventListener('visibilitychange', updateStatus);
+  window.addEventListener('focus', updateStatus);
+  window.addEventListener('blur', updateStatus);
 
-    const updateStatus = () => {
-      void this.switchActivityStatus();
-    };
-    document.addEventListener('visibilitychange', updateStatus);
-    window.addEventListener('focus', updateStatus);
-    window.addEventListener('blur', updateStatus);
-  }
+  this.supabase.auth.onAuthStateChange((event) => {
+    if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') {
+      setTimeout(updateStatus, 0); // nicht direkt im Callback awaiten
+    }
+  });
+}
 
   async getMessagesFromSelectedChannel(uuid: string) {
     // debugger;

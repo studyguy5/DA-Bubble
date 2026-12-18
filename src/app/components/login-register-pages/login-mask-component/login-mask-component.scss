@@ -29,6 +29,10 @@
     }
 }
 
+.wrongCredentials{
+    border:2px solid red;
+}
+
 .loginInnerMask {
     display: flex;
     flex-direction: column;

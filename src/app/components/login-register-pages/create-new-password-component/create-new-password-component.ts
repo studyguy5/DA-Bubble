@@ -21,11 +21,15 @@ passwordfilled = false
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
     passwordConfirm: new FormControl('', [Validators.required, Validators.minLength(8)]),
   })
+  passwordChanged = false
   startPasswordRecovery() {
     
     const data = this.supabase.auth.onAuthStateChange(async (event) => {
       if (event === 'PASSWORD_RECOVERY') {
         const { error } = await this.supabase.auth.updateUser({ password: 'new-password' });
+        if(!error){
+          this.passwordChanged = true
+        }
       }
     });
   }
@@ -45,4 +49,12 @@ passwordfilled = false
       this.passwordfilled = false
     }
   }
+
+  // FeedbackTrigger() {
+  //   this.passwordChanged = !this.passwordChanged
+  //   setTimeout(() => {
+  //     this.passwordChanged = !this.passwordChanged
+  //     console.log('reset')
+  //   }, 2500);
+  // }
 }

@@ -19,6 +19,7 @@ export class RegisterMaskComponent {
     fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
     email: new FormControl('', [Validators.required, Validators.minLength(8)]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    acceptTerms: new FormControl(false, [Validators.requiredTrue]),
   });
   // private router = Inject(Router)
 

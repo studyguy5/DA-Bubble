@@ -61,7 +61,7 @@ export class MemberOverviewComponent {
     currentUser.then((data) => {
       console.log('currentUser', data.data?.session?.user?.id)
       this.owner.set(this.channelData.members.find((member: any) => member.uuid == data.data?.session?.user?.id))
-      console.log('owner', this.owner)
+      // console.log('owner', this.owner)
     })
   }
   
@@ -120,6 +120,7 @@ export class MemberOverviewComponent {
           this.dialog.open(AddMemberToChannelComponent,
       
             {
+              // positionStrategy: this.overlay.position().global().centerVertically(),
               positionStrategy: this.overlay.position()
                 .flexibleConnectedTo(this.addMemberAnchor)
                 .withPositions([{
@@ -130,12 +131,12 @@ export class MemberOverviewComponent {
                   offsetY: 0,
                   offsetX: 20
                 }])
-                // .withFlexibleDimensions(true)
-                // .withViewportMargin(0)
-                .withPush(true),
+                .withFlexibleDimensions(true)
+                .withViewportMargin(0),
+                // .withPush(true),
               width: '514px',
-              height: 'fit-content',
-              maxHeight: 'fit-content',
+              height: '300px',
+              maxHeight: '400px',
               panelClass: 'addMemberToChannelDialog',
               data: {
                 title: 'add member to channel',

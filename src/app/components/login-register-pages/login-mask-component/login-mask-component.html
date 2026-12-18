@@ -2,8 +2,8 @@
     <div class="loginInnerMask">
         <p>Anmeldung</p>
         <p>Wir empfehlen dir, die E-Mail-Adresse zu nutzen, die<br> du bei der Arbeit verwendest.</p>
-        <form [formGroup]="loginGroup">
-            <div class="emailWrapper">
+        <form (click)="resetFeedback()" [formGroup]="loginGroup">
+            <div [class.wrongCredentials]="this.wrongCredentials()" class="emailWrapper">
                 <img src="./icons/email_Icon.svg">
                 <input type="email" placeholder="E-Mail" formControlName="email">
             </div>
@@ -16,7 +16,7 @@
                 }
                 }
             </div>
-            <div class="passwordWrapper">
+            <div [class.wrongCredentials]="this.wrongCredentials()" class="passwordWrapper">
                 <img src="./icons/password_Icon.svg">
                 <input type="password" placeholder="Password" formControlName="password">
             </div>
@@ -27,7 +27,10 @@
                 }@else if (loginGroup.controls.password.hasError('minlength')) {
                     <p>password is wrong</p>
                 }
-                }
+            }
+            @if(this.wrongCredentials()){
+                <p>Wrong password or email</p>
+            }
             </div>
         </form>
         <button (click)="redirectToResetWindowViaEmail()" class="forgotPassword" type="text">Passwort

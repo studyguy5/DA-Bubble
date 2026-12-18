@@ -70,7 +70,7 @@ export class MainChatpageComponent {
   readonly status_offline = '/icons/status_offline.svg';
   fillTreadsSignal() {
     this.threadsComponent.set('threadsComponent');
-    console.log('threadsComponent signal value from parent', this.threadsComponent())
+    // console.log('threadsComponent signal value from parent', this.threadsComponent())
   }
 
   addBodyClassForMain() {

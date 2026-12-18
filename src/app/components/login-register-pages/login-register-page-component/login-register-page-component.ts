@@ -41,27 +41,18 @@ export class LoginRegisterPageComponent {
     )
   }
 
-  // preroute = signal(null)
-
-  // private route = inject(ActivatedRoute);
-  //   private router = inject(Router);
+  
     goBack() {
       const returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/login';
       this.router.navigateByUrl(returnUrl);
     }
 
-  // hideElements(){
-  //   let site = this.router.url.split('/')[0]
-  //   if(site === 'impressum'){
-  //     this.impressum = true
-  //   }
-  // }
 
 
   checkUrl() {
     let url = this.router.url
     let pfad = url.split('/')[1]
-    console.log(pfad)
+    // console.log(pfad)
     if (pfad?.includes('selectAvatar') || pfad?.includes('register') ||
     pfad?.includes('impressum') || pfad?.includes('legalnotice') || pfad?.includes('reset-password-with-email')
     || pfad?.includes('create-new-password')
