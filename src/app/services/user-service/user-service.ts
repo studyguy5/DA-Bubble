@@ -1,5 +1,5 @@
-import { Injectable, signal, OnInit } from '@angular/core';
-import { User, Channel } from '../../interfaces/interfaces';
+import { Injectable, signal, OnInit, WritableSignal } from '@angular/core';
+import { User, Channel, Members, ProfileInfos, CurrentUserProfile, Message } from '../../interfaces/interfaces';
 import { createClient, RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { environment } from '../../../../src/environment/environment_prod';
 import { effect } from '@angular/core';
@@ -14,7 +14,7 @@ export class UserService {
   // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   userTable = signal<User[]>([])
   channelTable = signal<Channel[]>([])
-  currentUser: any = signal<User | null>(null);
+  currentUser = signal<CurrentUserProfile | null>(null);
   constructor() {
     this.switchActivityStatus();
     this.startOnline_Offline_Status_listener()
@@ -26,23 +26,23 @@ export class UserService {
     this.getCurrentSignedInUser()
 
     this.subscribeToChanges()
-    // this.currenTUser()
+    this.currenTUser()
   }
 
-  ownMessage: string = ''
+  ownMessage: WritableSignal<string> = signal<string>('')
   async currenTUser(): Promise<any> {
     let myself = await this.supabase.auth.getUser();
     if (myself.data?.user?.id) {
-      this.ownMessage = myself.data?.user?.id
+      this.ownMessage.set(myself.data?.user?.id)
       // console.log('currentUser', this.ownMessage)
 
     }
-    return this.ownMessage
+    return this.ownMessage()
   }
 
-  async memberListHelperFunction(channel: any) {
+  async memberListHelperFunction(channel: Channel) {
     // let uuid = this.channel.uuid
-    console.log('channel in Service=============', channel)
+    // console.log('channel in Service=============', channel)
     const { data, error } = await this.supabase
       .from('chat_room_members')
       .select('user_id, chat_room_id')
@@ -51,23 +51,23 @@ export class UserService {
     return data ?? []
   }
 
-  async searchingForMembers(channel: any) {
+  async searchingForMembers(channel: Channel) {
     const data = await this.memberListHelperFunction(channel)
-    let memberIds = data?.map((item: any) => item.user_id)
+    let memberIds = data?.map((item) => item.user_id)
     const { data: avatarUrl, error: avatarError } = await this.supabase
       .from('profiles')
       .select('avatar_url, username, uuid, activity_status, email')
       .in('uuid', memberIds as any)
       .order('username', { ascending: true })
-    
+
     if (!avatarUrl || avatarError) return
     return avatarUrl
   }
 
-  async listingMembersToTag(channel: any) {
+  async listingMembersToTag(channel: Channel) {
     if (channel !== null) {
       const data = await this.memberListHelperFunction(channel)
-      let memberIds = data?.map((item: any) => item.user_id)
+      let memberIds = data?.map((item) => item.user_id)
       const { data: avatarUrl, error: avatarError } = await this.supabase
         .from('profiles')
         .select('avatar_url, username, uuid, email')
@@ -91,16 +91,18 @@ export class UserService {
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },
-        (payload: any) => {
+        (payload: RealtimePostgresChangesPayload<CurrentUserProfile>) => {
           this.getAllUsers()
-          // console.log('Change received!', payload)
+          if (payload.eventType === 'DELETE') return;
+          const update = payload.new;
           const me = this.currentUser();
-          if (me && payload.new?.uuid === me.uuid) {
-            this.currentUser.update((state: any) => ({
-              ...state,
-              avatar_url: payload.new.avatar_url,
-              activity_status: payload.new.activity_status,
-            }));
+          if (me && update?.uuid === me.uuid) {
+            this.currentUser.update((state) =>
+              state
+                ? { ...state, avatar_url: payload.new.avatar_url,
+                   activity_status: payload.new.activity_status }
+                : state
+            );
           }
         }
       )
@@ -112,7 +114,7 @@ export class UserService {
         },
         (payload) => {
           this.getAllChannels()
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
         }
       )
       .on(
@@ -134,7 +136,7 @@ export class UserService {
       .from('profiles')
       .select('*')
     if (!Userprofile || error) return
-    this.userTable.set(Userprofile as any)
+    this.userTable.set(Userprofile)
     // console.log('Data from supabase:', Userprofile)
     return Userprofile
   }
@@ -148,7 +150,7 @@ export class UserService {
       .in('role', ['owner', 'member'])
       .eq('user_id', userId.data.user?.id)
       .eq('chat_rooms.message_type', 'channel');
-    let names = data?.map((item: any) => item.chat_rooms)
+    let names = data?.map((item) => item.chat_rooms)
 
     // console.log('Data channel:======================', names)
     if (!data || error) return
@@ -214,8 +216,10 @@ export class UserService {
       .from('profiles')
       .select('username, uuid, avatar_url, activity_status')
 
-    if (!ProfileNames || error) console.log('error from ProfileNames', error)
-    console.log('ProfileNames for Messages', ProfileNames)
+    if (!ProfileNames || error) return
+      
+      // console.log('error from ProfileNames', error)
+    // console.log('ProfileNames for Messages', ProfileNames)
     // this.allMembers.set(ProfileNames as any)
     return ProfileNames
   }
@@ -241,21 +245,21 @@ export class UserService {
   }
 
   startOnline_Offline_Status_listener() {
-  const updateStatus = () => void this.switchActivityStatus();
-  document.addEventListener('visibilitychange', updateStatus);
-  window.addEventListener('focus', updateStatus);
-  window.addEventListener('blur', updateStatus);
+    const updateStatus = () => void this.switchActivityStatus();
+    document.addEventListener('visibilitychange', updateStatus);
+    window.addEventListener('focus', updateStatus);
+    window.addEventListener('blur', updateStatus);
 
-  this.supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') {
-      setTimeout(updateStatus, 0); // nicht direkt im Callback awaiten
-    }
-  });
-}
+    this.supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') {
+        setTimeout(updateStatus, 0); // nicht direkt im Callback awaiten
+      }
+    });
+  }
 
   async getMessagesFromSelectedChannel(uuid: string) {
     // debugger;
-    const { data, error }: any = await this.supabase
+    const { data, error } = await this.supabase
       .from('messages')
       .select('*, replies:messages!parent_message_id(count)')
       .eq('chat_room_id', uuid)
@@ -268,8 +272,8 @@ export class UserService {
     // console.log('Nachrichten für den ausgewählten Channel:', data);
     return data
   }
-  chat_room_id: any
-  messages: any
+  chat_room_id: string[] = []
+  messages: Message[] = []
   async getMessagesFromSelectedUser(author_id: string, participant_uuid: string | null) {
     // debugger;
     const { data: roomA, error: error } = await this.supabase
@@ -294,7 +298,7 @@ export class UserService {
       ?.map(room => room.chat_room_id)
       .filter(id => roomB?.some(room => room.chat_room_id === id)); // die gemeinsamen chat_room_ids
     if (!roomId || roomId.length === 0) {
-      console.log('roomId456', roomId)
+      // console.log('roomId456', roomId)
       return
     }
 
@@ -304,29 +308,29 @@ export class UserService {
       .select('*')
       .in('uuid', this.chat_room_id)
       .eq('message_type', 'private') // in chat_rooms die private chat_rooms finden
-    console.log('chatRoom', chatRoom)
+    // console.log('chatRoom', chatRoom)
     if (roomIdError) {
-      console.log('roomIdError', roomIdError)
+      // console.log('roomIdError', roomIdError)
     }
 
 
-    let uuid: any = chatRoom?.map((item: any) => item.uuid) //die ids der private chat_rooms
+    let uuid = chatRoom?.map((item) => item.uuid) //die ids der private chat_rooms
     const { data: messages, error: messagesError } = await this.supabase
       .from('messages')
       .select('*, replies:messages!parent_message_id(count)')
-      .in('chat_room_id', uuid)
+      .in('chat_room_id', uuid as string[])
       .is('parent_message_id', null)
       .order('created_at', { ascending: true })
     if (!messages || messagesError) {
       console.error('Fehler beim Laden der Nachrichten:', messagesError);
     }
-    console.log('Nachrichten:', messages);
-    this.messages = messages
+    // console.log('Nachrichten:', messages);
+    this.messages = messages ?? []
 
     return this.messages ?? []
   }
 
-  async getSelectedMembers(uuid: any | null) {
+  async getSelectedMembers(uuid: string | null) {
     // let member = this.members()
 
     if (!uuid) {
@@ -337,7 +341,7 @@ export class UserService {
       .from('chat_room_members')
       .select('user_id, chat_room_id')
       .eq('chat_room_id', uuid);
-    let memberIds = members?.map((item: any) => item.user_id)
+    let memberIds = members?.map((item) => item.user_id)
 
     if (!members || error) console.log('error', error)
 
@@ -345,10 +349,10 @@ export class UserService {
       .from('profiles')
       .select('avatar_url, uuid')
       .in('uuid', memberIds as any);
-    let membersWithAvatar = members?.map((item: any) => {
+    let membersWithAvatar = members?.map((item) => {
       return {
         ...item,
-        avatar_url: avatarUrl?.find((avatar: any) => avatar.uuid == item.user_id)?.avatar_url
+        avatar_url: avatarUrl?.find((avatar) => avatar.uuid == item.user_id)?.avatar_url
       }
     })
     // console.table('membersWithAvatar', membersWithAvatar)
@@ -358,15 +362,15 @@ export class UserService {
     return membersWithAvatar
   }
 
-  async sendMessageToSelectedChannel(channel: any | null) {
+  async sendMessageToSelectedChannel(channel: Channel | null) {
     // const channel = this.selectedChannel();
     const user = await this.supabase.auth.getUser();
     if (channel) {
       let input = document.getElementById('messageInput') as HTMLTextAreaElement;
-      console.log('input wurde geholt ?=====================', input)
+      // console.log('input wurde geholt ?=====================', input)
       if (!input) return
       let message = input.value
-      console.log('send message', message)
+      // console.log('send message', message)
       if (!message) return
       const { data, error } = await this.supabase
         .from('messages')
@@ -377,7 +381,7 @@ export class UserService {
 
         })
       input.value = ''
-      console.log('uuid', user.data.user?.id)
+      // console.log('uuid', user.data.user?.id)
       if (!data || error) return
     }
 
@@ -417,7 +421,7 @@ export class UserService {
     // const user = this.selectedUser();
     const { data: currentUser, error: userError } = await this.supabase.auth.getUser();
     if (userError) {
-      console.error('Fehler beim Abrufen des aktuellen Benutzers:', userError);
+      // console.error('Fehler beim Abrufen des aktuellen Benutzers:', userError);
       return;
     }
 
@@ -435,12 +439,12 @@ export class UserService {
       console.error('Message konnte nicht erstellt werden:', messageError);
       return;
     }
-    console.log('Neue Nachricht:', newMessage);
+    // console.log('Neue Nachricht:', newMessage);
 
   }
 
 
-  async createPrivateRoomAndSendMessage(messageText: string, user: any) {
+  async createPrivateRoomAndSendMessage(messageText: string, user: User) {
 
     const currentUser = await this.supabase.auth.getUser()
     const { data: newRoom, error: createRoomError } = await this.supabase

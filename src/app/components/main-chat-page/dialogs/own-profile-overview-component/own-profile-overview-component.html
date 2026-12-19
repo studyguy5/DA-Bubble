@@ -6,7 +6,7 @@
     <div class="OwnprofileOverviewContent">
         @if(this.OwnProfileInfos !== null){
         <div class="avatarImageWrapper">
-            <img [src]="this.OwnProfileInfos?.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : this.OwnProfileInfos?.avatar_url">
+            <img referrerpolicy="no-referrer" [src]="this.OwnProfileInfos?.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : this.OwnProfileInfos?.avatar_url">
             <img (click)="openAvatarSelect()" class="AvatarEditMode" src="./icons/edit_square.svg">
         </div>
         <div class="OwnUserNameAndEditMode">

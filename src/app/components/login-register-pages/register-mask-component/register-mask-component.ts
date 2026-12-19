@@ -32,7 +32,7 @@ export class RegisterMaskComponent {
     const fullName = this.registerGroup.getRawValue().fullName || '';
     const email = this.registerGroup.getRawValue().email || '';
     const password = this.registerGroup.getRawValue().password || '';
-    console.log('ausgeloggte UserDaten', fullName, email, password);
+    // console.log('ausgeloggte UserDaten', fullName, email, password);
     
     const { data, error } = await this.supabase.auth.signUp(
       {
@@ -46,7 +46,7 @@ export class RegisterMaskComponent {
     );
     
     if (error || !data) {
-      console.log(error);
+      // console.log(error);
       throw error
     }
     let user = data.user;
@@ -62,13 +62,13 @@ export class RegisterMaskComponent {
       .eq('uuid', user.id)
 
     if (profilError) {
-      console.log(profilError);
+      // console.log(profilError);
       throw profilError
     }
 
 
     if (data) {
-      console.log('successfully created account', data);
+      // console.log('successfully created account', data);
       await this.router.navigateByUrl('selectAvatar');
     }
 

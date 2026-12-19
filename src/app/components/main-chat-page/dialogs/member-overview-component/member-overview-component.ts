@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, Inject, signal } from '@angular/core';
+import { Component, computed, ElementRef, Inject, signal, WritableSignal } from '@angular/core';
 import { DIALOG_DATA, Dialog } from '@angular/cdk/dialog';
 import { DialogRef } from '@angular/cdk/dialog';
 import { createClient } from '@supabase/supabase-js';
@@ -20,8 +20,8 @@ import { UserService } from '../../../../services/user-service/user-service';
 
 interface MemberOverviewDialogData {
   title: string;
-  channel: any;
-  onSelectUser?: any;
+  channel: Channel;
+  onSelectUser?: (chatRoomId: string, userId: string) => void;
   members: ProfileMember[]
 }
 interface ProfileMember {
@@ -50,7 +50,7 @@ export class MemberOverviewComponent {
   this.memberWithAvatar.set(this.channelData.members)
   this.getOwner()
   effect(() => {
-    console.log('members =====??????', this.channelData.members)
+    // console.log('members =====??????', this.channelData.members)
     
   })
   }
@@ -63,12 +63,12 @@ export class MemberOverviewComponent {
 
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
-  owner: any = signal(null)
+  owner = signal<ProfileMember | null>(null)
   getOwner() {
     let currentUser = this.supabase.auth.getSession()
     currentUser.then((data) => {
-      console.log('currentUser', data.data?.session?.user?.id)
-      this.owner.set(this.channelData.members.find((member: any) => member.uuid == data.data?.session?.user?.id))
+      // console.log('currentUser', data.data?.session?.user?.id)
+      this.owner.set(this.channelData.members.find((member) => member.uuid == data.data?.session?.user?.id) ?? null)
       // console.log('owner', this.owner)
     })
   }
@@ -77,8 +77,8 @@ export class MemberOverviewComponent {
   closeDialog() {
     this.dialogRef.close();
   }
-  rightProfile: any
-  async openProfileOverviewDialog(member_uuid: any) {
+  rightProfile: ProfileMember | undefined
+  async openProfileOverviewDialog(member_uuid: string) {
       // const channel = this.selectedChannel();
       // if (!channel) {
       //   console.warn('Kein Channel ausgewählt – Dialog wird nicht geöffnet.');
@@ -89,7 +89,7 @@ export class MemberOverviewComponent {
       this.rightProfile = memberData.find((item) => 
       item.uuid == member_uuid
       )
-      console.log('memberData', memberData)
+      // console.log('memberData', memberData)
       this.dialog.open(ProfileOverviewComponent,
         // {
         //   positionStrategy: this.overlay.position()
@@ -127,7 +127,7 @@ export class MemberOverviewComponent {
     //       if (!channel) {
     //         return;
     //       }
-    console.log('this diolog is open')
+    // console.log('this diolog is open')
           this.dialog.open(AddMemberToChannelComponent,
       
             {

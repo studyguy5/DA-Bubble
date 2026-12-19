@@ -13,16 +13,16 @@ export class EditMessageService {
 
   }
 
-  async pushEditedMessage(messageId: string, newContent: any) {
+  async pushEditedMessage(messageId: string, newContent: string) {
     const { data, error } = await this.supabase
       .from('messages')
       .update({ content: newContent })
       .eq('uuid', messageId);
 
     if (error) {
-      console.error('Error updating message:', error);
+      // console.error('Error updating message:', error);
     } else {
-      console.log('Message updated successfully:', data);
+      // console.log('Message updated successfully:', data);
     }
   }
 }

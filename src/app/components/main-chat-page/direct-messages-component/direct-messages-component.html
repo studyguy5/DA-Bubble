@@ -4,13 +4,13 @@
             [class.devSpaceActive]="devSpaceSwitch()">
             @if(threadsComponent() === 'threadsComponent'){
             <div class="threadsName">
-                <p>{{selectedChannel()?.name ? '#' + selectedChannel()?.name : '@' + selectedUser()?.username}}</p>
+                <p>{{selectedChannel()?.name ? '#Thread ' + selectedChannel()?.name : '@Thread ' + selectedUser()?.username}}</p>
             </div>
             }
             @if(mode() === 'main'){
             @if(selectedUser(); as user){
             <!-- <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg"> -->
-            <img class="avatar" [src]="user.avatar_url === 'null'? this.DEFAULT_MALE_AVATAR : user.avatar_url">
+            <img referrerpolicy="no-referrer" class="avatar" [src]="user.avatar_url === 'null'? this.DEFAULT_MALE_AVATAR : user.avatar_url">
             <h2 (click)="openInfoDialog()">{{user.username === 'null' ? 'User' : user.username}}</h2>
 
             }@else if(selectedChannel(); as channel){
@@ -46,7 +46,7 @@
             <div (click)="openMemberOverviewDialog()" class="memberListAndCountWrapper">
                     <div class="memberList">
                         @for(member of membersArray.slice(0, maxAvatars); track $index){
-                        <img [src]="member.avatar_url ? member.avatar_url : this.DEFAULT_MALE_AVATAR">
+                        <img referrerpolicy="no-referrer" [src]="member.avatar_url ? member.avatar_url : this.DEFAULT_MALE_AVATAR">
                         }
                         @if(membersArray.length > maxAvatars){
                         <span class="moreMembers">+{{ membersArray.length - maxAvatars }}</span>
@@ -78,7 +78,7 @@
                 <!-- <p>Debug – Nachrichten im Signal: {{ userChat().length }}</p> -->
                 <hr>
             </div>
-            <div [class.foreignMessage]="directChat.selectedThreadMessage()?.author_id !== this.ownMessage"
+            <div [class.foreignMessage]="directChat.selectedThreadMessage()?.author_id !== this.userService.ownMessage()"
                 class="messageReactionsAndProfileWrapper">
 
                 <div class="ProfileNameMessageReactionBox">
@@ -105,7 +105,7 @@
                             </svg>
                         </div>
 
-                        <p [class.visible]="directChat.selectedThreadMessage()?.author_id === this.ownMessage"
+                        <p [class.visible]="directChat.selectedThreadMessage()?.author_id === this.userService.ownMessage()"
                             class="time">{{directChat.selectedThreadMessage()?.created_at | date: 'HH:mm'}}</p>
                         <p class="profileName">{{(allMembers().find(member => member.uuid ==
                             directChat.selectedThreadMessage()?.author_id)?.username) !== 'null' ?
@@ -114,11 +114,11 @@
                             (allMembers().find(member => member.uuid ==
                             directChat.selectedThreadMessage()?.author_id)?.username) === 'null' ?
                             'User' : 'User'}}</p>
-                        <p [class.visible]="directChat.selectedThreadMessage()?.author_id !== this.ownMessage"
+                        <p [class.visible]="directChat.selectedThreadMessage()?.author_id !== this.userService.ownMessage()"
                             class="time">{{directChat.selectedThreadMessage()?.created_at | date: 'HH:mm'}}</p>
 
                     </div>
-                    <p [class.foreignMessage]="directChat.selectedThreadMessage()?.author_id !== this.ownMessage"
+                    <p [class.foreignMessage]="directChat.selectedThreadMessage()?.author_id !== this.userService.ownMessage()"
                         class="content">{{directChat.selectedThreadMessage()?.content}}</p>
                     <div class="reactionsAndSmileyBox">
                         @if(emoji(); as emoji){
@@ -158,7 +158,7 @@
                     </div>
                 </div>
                 <div class="AvatarBox">
-                    <img
+                    <img referrerpolicy="no-referrer"
                         [src]="(members()?.find(member => member.user_id == directChat.selectedThreadMessage()?.author_id)?.avatar_url) ? 
                             (members()?.find(member => member.user_id == directChat.selectedThreadMessage()?.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
                 </div>
@@ -177,12 +177,12 @@
                 <!-- <p>Debug – Nachrichten im Signal: {{ userChat().length }}</p> -->
                 <hr>
             </div>
-            <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage"
+            <div [class.foreignMessage]="threadmessage?.author_id !== this.userService.ownMessage()"
                 class="messageReactionsAndProfileWrapper">
 
                 <div class="ProfileNameMessageReactionBox">
-                    <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" class="nameAndTimeBox">
-                        <div [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage"
+                    <div [class.foreignMessage]="threadmessage?.author_id !== this.userService.ownMessage()" class="nameAndTimeBox">
+                        <div [class.foreignMessage]="threadmessage?.author_id !== this.userService.ownMessage()"
                             [class.threads]="mode() === 'thread'" class="actionBox">
                             <img (click)="postEmojiToSupabase( './icons/check_green.svg', threadmessage.uuid)"
                                 src="./icons/check_green.svg">
@@ -205,7 +205,7 @@
                             </svg>
                         </div>
 
-                        <p [class.visible]="threadmessage?.author_id === this.ownMessage" class="time">
+                        <p [class.visible]="threadmessage?.author_id === this.userService.ownMessage()" class="time">
                             {{threadmessage?.created_at | date: 'HH:mm'}}</p>
                         <p class="profileName">{{(allMembers().find(member => member.uuid ==
                             threadmessage?.author_id)?.username) !== 'null' ?
@@ -214,11 +214,11 @@
                             (allMembers().find(member => member.uuid ==
                             threadmessage?.author_id)?.username) === 'null' ?
                             'User' : 'User'}}</p>
-                        <p [class.visible]="threadmessage?.author_id !== this.ownMessage" class="time">
+                        <p [class.visible]="threadmessage?.author_id !== this.userService.ownMessage()" class="time">
                             {{threadmessage?.created_at | date: 'HH:mm'}}</p>
 
                     </div>
-                    <p [class.foreignMessage]="threadmessage?.author_id !== this.ownMessage" class="content">
+                    <p [class.foreignMessage]="threadmessage?.author_id !== this.userService.ownMessage()" class="content">
                         {{threadmessage?.content}}</p>
                     <div class="reactionsAndSmileyBox">
                         @if(emoji(); as emoji){
@@ -243,7 +243,7 @@
                                 <p class="whoReacted">{{reactorNames(threadmessage.uuid, reaction.emoji)}}</p>
                                 <p class="infotext">hat reagiert</p>
                             </div>
-                            <p (click)="postEmojiToSupabase(emoji.toString(), threadmessage.uuid ?? '')" class="emoji">
+                            <p (click)="postEmojiToSupabase(emoji.toString(), threadmessage.uuid)" class="emoji">
                                 {{
                                 reaction.emoji }}</p>
                             <p>{{reaction.anzahl}}</p>
@@ -253,7 +253,7 @@
                         </div>
                         }
 
-                        @if(hiddenCount(threadmessage?.uuid); as h){
+                        @if(hiddenCount(threadmessage.uuid); as h){
                         <p>{{h}} mehr Anzeigen</p>
                         }
 
@@ -262,7 +262,7 @@
                     </div>
                 </div>
                 <div class="AvatarBox">
-                    <img
+                    <img referrerpolicy="no-referrer"
                         [src]="(members()?.find(member => member.user_id == threadmessage?.author_id)?.avatar_url) ? 
                             (members()?.find(member => member.user_id == threadmessage?.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
                 </div>
@@ -290,10 +290,10 @@
 
                 <hr>
             </div>
-            <div [class.foreignMessage]="message.author_id !== this.ownMessage"
+            <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()"
                 class="messageReactionsAndProfileWrapper">
                 <div class="editMessageBox">
-                    <textarea id="editMessageInput" placeholder="Nachricht bearbeiten"
+                    <textarea id="editMessageInput" [placeholder]="placeholder()"
                         [value]="message.content"></textarea>
                     <div class="editToolBox">
                         <svg (click)="openEmojiPickerDialog(asReaction = false, $event, message.uuid)"
@@ -318,8 +318,8 @@
                     </div>
                 </div>
                 <div class="ProfileNameMessageReactionBox">
-                    <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="nameAndTimeBox">
-                        <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="actionBox">
+                    <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="nameAndTimeBox">
+                        <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="actionBox">
                             <img (click)="postEmojiToSupabase( './icons/check_green.svg', message.uuid)"
                                 src="./icons/check_green.svg">
                             <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', message.uuid)"
@@ -356,8 +356,8 @@
                             </svg>
 
 
-                            <svg [class.notEditable]="message.author_id !== this.ownMessage"
-                                (click)="openEditMessageDialog(message, $event)" class="editIcon" width="40" height="40"
+                            <svg [class.notEditable]="message.author_id !== this.userService.ownMessage()"
+                                (click)="openEditMessageDialog( $event)" class="editIcon" width="40" height="40"
                                 viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <mask id="mask0_1823_21564" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8"
                                     y="8" width="24" height="24">
@@ -375,7 +375,7 @@
                         <div (click)="editMessage(message.content, $event)" class="editMessage">
                             <p>Nachricht bearbeiten</p>
                         </div>
-                        <p [class.visible]="message.author_id === this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id === this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
                         <p (click)="openProfileOverview(message.author_id)" class="profileName">
                             {{(allMembers().find(member => member.uuid ==
@@ -383,11 +383,11 @@
                             (allMembers().find(member => member.uuid == message.author_id)?.username) :
                             (allMembers().find(member => member.uuid == message.author_id)?.username) === 'null' ?
                             'User' : 'User'}}</p>
-                        <p [class.visible]="message.author_id !== this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id !== this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
 
                     </div>
-                    <p [class.foreignMessage]="message.author_id !== this.ownMessage" class="content">
+                    <p [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="content">
                         {{message.content}}</p>
                     <div class="threadMessageCount">
                         @let count = $any(message).replies?.[0]?.count ?? 0;
@@ -449,7 +449,7 @@
                     </div>
                 </div>
                 <div class="AvatarBox">
-                    <img
+                    <img referrerpolicy="no-referrer"
                         [src]="(members()?.find(member => member.user_id == message.author_id)?.avatar_url) ? 
                             (members()?.find(member => member.user_id == message.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
                 </div>
@@ -471,10 +471,10 @@
                 <!-- <p>Debug – Nachrichten im Signal: {{ userChat().length }}</p> -->
                 <hr>
             </div>
-            <div [class.foreignMessage]="message.author_id !== this.ownMessage"
+            <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()"
                 class="messageReactionsAndProfileWrapper">
                 <div class="editMessageBox">
-                    <textarea id="editMessageInput" placeholder="Nachricht bearbeiten"
+                    <textarea id="editMessageInput" [placeholder]="placeholder()"
                         [value]="message.content"></textarea>
                     <div class="editToolBox">
                         <svg (click)="openEmojiPickerDialog(asReaction = false, $event, message.uuid)"
@@ -499,8 +499,8 @@
                     </div>
                 </div>
                 <div class="ProfileNameMessageReactionBox">
-                    <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="nameAndTimeBox">
-                        <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="actionBox">
+                    <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="nameAndTimeBox">
+                        <div [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="actionBox">
                             <img (click)="postEmojiToSupabase( './icons/check_green.svg', message.uuid)"
                                 src="./icons/check_green.svg">
                             <img (click)="postEmojiToSupabase( './icons/thumbs_up.svg', message.uuid)"
@@ -537,8 +537,8 @@
                             </svg>
 
 
-                            <svg [class.notEditable]="message.author_id !== this.ownMessage"
-                                (click)="openEditMessageDialog(message, $event)" class="editIcon" width="40" height="40"
+                            <svg [class.notEditable]="message.author_id !== this.userService.ownMessage()"
+                                (click)="openEditMessageDialog( $event)" class="editIcon" width="40" height="40"
                                 viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <mask id="mask0_1823_21564" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="8"
                                     y="8" width="24" height="24">
@@ -556,7 +556,7 @@
                         <div (click)="editMessage(message.content, $event)" class="editMessage">
                             <p>Nachricht bearbeiten</p>
                         </div>
-                        <p [class.visible]="message.author_id === this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id === this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
                         <p (click)="openProfileOverview(message.author_id)" class="profileName">
                             {{(allMembers().find(member => member.uuid ==
@@ -564,11 +564,11 @@
                             (allMembers().find(member => member.uuid == message.author_id)?.username) :
                             (allMembers().find(member => member.uuid == message.author_id)?.username) === 'null' ?
                             'User' : 'User'}}</p>
-                        <p [class.visible]="message.author_id !== this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id !== this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
 
                     </div>
-                    <p [class.foreignMessage]="message.author_id !== this.ownMessage" class="content">
+                    <p [class.foreignMessage]="message.author_id !== this.userService.ownMessage()" class="content">
                         {{message.content}}</p>
                     <div (click)="startThreadSessionWithSpecificMessagge(message.uuid)" class="threadMessageCount">
                         @let count = $any(message).replies?.[0]?.count ?? 0;
@@ -632,7 +632,7 @@
                     </div>
                 </div>
                 <div class="AvatarBox">
-                    <img
+                    <img referrerpolicy="no-referrer"
                         [src]="(members()?.find(member => member.user_id == message.author_id)?.avatar_url) ? 
                             (members()?.find(member => member.user_id == message.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
                 </div>
@@ -643,7 +643,7 @@
         }@else if(directChat.userChat().length < 1 || directChat.userChat()==undefined || directChat.userChat()==[]){
             @if(selectedUser(); as user){ <div class="welcomeMessageWrapper">
             <div class="ImageAndName">
-                <img [src]="user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_MALE_AVATAR">
+                <img referrerpolicy="no-referrer" [src]="user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_MALE_AVATAR">
                 <p>{{user.username !== 'null' ? user.username : 'User'}}</p>
             </div>
             <p>Diese Unterhaltung findet nur zwischen dir und <b>@{{user.username !== 'null' ? user.username :
@@ -659,7 +659,7 @@
     }
     <div #tagMembersDiv class="chatInputField">
         <textarea (input)="searchForMembersInTextField()" #messageInput id="messageInput" type="textArea"
-            placeholder="Nachricht schreiben"></textarea>
+            [placeholder]="placeholder()"></textarea>
         <div class="toolDiv">
             <div class="textAreaToolsLeft">
 

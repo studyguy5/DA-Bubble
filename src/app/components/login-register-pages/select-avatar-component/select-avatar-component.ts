@@ -27,10 +27,10 @@ userFeedbackEdit = signal(false)
     this.path = "./images/avatarDefault.svg";
   }
 
-  private dialog: any = inject(Dialog)
+  private dialog: Dialog = inject(Dialog)
 
   selectAvatar(path: string) {  
-    let bigelement: any = document.querySelector('.choosenAvatarBox img');
+    let bigelement: HTMLImageElement | null = document.querySelector('.choosenAvatarBox img');
     if (bigelement) {
       bigelement.src = path
       this.path = path
@@ -41,7 +41,7 @@ userFeedbackEdit = signal(false)
   async pushAvatarChoiseToSupabase(){
     // debugger; eventuell die URL abfragen, damit das Userfeedback je nach situation richtig ist
     if(!this.path) return
-    console.log('this.path', this.path)
+    // console.log('this.path', this.path)
     const { data: { user }, error: userError } = await this.supabase.auth.getUser()
     if(!user || userError) return
     const { data, error } = await this.supabase
@@ -51,7 +51,7 @@ userFeedbackEdit = signal(false)
     })
     .eq('uuid', user.id)
     if(error) {
-      console.log('error', error)
+      // console.log('error', error)
       return
     }
     // if(user){
@@ -62,22 +62,22 @@ userFeedbackEdit = signal(false)
     // }
 
     if(user && this.router.url === '/login') {
-      console.log('data', data)
+      // console.log('data', data)
       
       this.router.navigate(['home'])
       this.userFeedback.set(true)
-      console.log('this.userFeedback', this.userFeedback())
+      // console.log('this.userFeedback', this.userFeedback())
       setTimeout(() => {
         this.userFeedback.set(false)
-        console.log('this.userFeedback', this.userFeedback())
+        // console.log('this.userFeedback', this.userFeedback())
       }, 3000);
     }else if(user && this.router.url === '/home') {
       this.router.navigate(['home'])
       this.userFeedbackEdit.set(true)
-      console.log('this.userFeedbackEdit', this.userFeedbackEdit())
+      // console.log('this.userFeedbackEdit', this.userFeedbackEdit())
       setTimeout(() => {
         this.userFeedbackEdit.set(false)
-        console.log('this.userFeedbackEdit', this.userFeedbackEdit())
+        // console.log('this.userFeedbackEdit', this.userFeedbackEdit())
         this.dialog.closeAll()
       }, 3000);
     }

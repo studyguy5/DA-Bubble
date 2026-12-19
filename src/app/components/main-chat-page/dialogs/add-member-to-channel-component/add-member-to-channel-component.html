@@ -9,9 +9,9 @@
             <div [class.spezial]="this.memberfit" class="selectedMembers">
                 @for(member of members; track member.uuid){
                 <div class="selectedMember">
-                    <img class="memberAvatar" [src]="member.avatar_url">
+                    <img referrerpolicy="no-referrer" class="memberAvatar" [src]="member.avatar_url">
                     <p>{{member.username}}</p>
-                    <img (click)="removeUser(member.uuid)" class="closeIcon" src="./icons/blackCloseIcon.svg">
+                    <img (click)="removeUser(member)" class="closeIcon" src="./icons/blackCloseIcon.svg">
                 </div>
                 }
             </div>
@@ -19,11 +19,11 @@
         </div>
     </div>
     <div [class.open]="this.open"  class="MemberDropdownList">
-        @if(searchInput != '' && open && filterResult?.length > 0){
+        @if(searchInput != '' && open && filterResult.length){
         @for(item of filterResult; track item.uuid){
 
         <div (click)="selectMemberToAdd(item)" class="searchResult">
-            <img [src]="item.avatar_url">
+            <img referrerpolicy="no-referrer" [src]="item.avatar_url">
             <p>{{item.username}}</p>
 
         </div>

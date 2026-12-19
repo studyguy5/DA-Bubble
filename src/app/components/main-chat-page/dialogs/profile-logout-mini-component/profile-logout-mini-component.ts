@@ -3,7 +3,7 @@ import { UserService } from '../../../../services/user-service/user-service';
 import { Router } from '@angular/router';
 import { Dialog, DIALOG_DATA } from '@angular/cdk/dialog';
 import { OwnProfileOverviewComponent } from '../own-profile-overview-component/own-profile-overview-component';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { signal } from '@angular/core';
 import { ProfileInfos } from '../../../../interfaces/interfaces';
@@ -16,14 +16,14 @@ import { ProfileInfos } from '../../../../interfaces/interfaces';
 })
 export class ProfileLogoutMiniComponent {
 
-  constructor(private userService: UserService, private router: Router, @Inject(Dialog) private dialog: any) {
+  constructor(private userService: UserService, private router: Router, @Inject(Dialog) private dialog: Dialog) {
     // this.userService = userService
   } 
 
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   readonly profileInfos = signal<ProfileInfos[]>([]);
-  collectedInfos: any
-  ownData: any
+  collectedInfos:ProfileInfos[] = []
+  ownData: ProfileInfos[] = []
 
   logout(){
    this.userService.logoutService()
@@ -47,11 +47,11 @@ export class ProfileLogoutMiniComponent {
       const { data, error } = await this.supabase.auth.getUser()
       if (!data || error) return
   
-      console.log('this.profileInfos', this.profileInfos)
-      const allProfiles: any = await this.userService.getAllUsers()
-      this.collectedInfos = allProfiles.filter((profile: any) => profile.uuid === data.user.id)
+      // console.log('this.profileInfos', this.profileInfos)
+      const allProfiles = (await this.userService.getAllUsers()) ?? []
+      this.collectedInfos = allProfiles?.filter((profile) => profile.uuid === data.user.id)
       this.profileInfos.set(this.collectedInfos)
-      console.log('profileInfos', this.profileInfos())
+      // console.log('profileInfos', this.profileInfos())
       return this.profileInfos ?? []
     }
 

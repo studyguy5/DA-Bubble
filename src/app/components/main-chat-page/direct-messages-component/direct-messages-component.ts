@@ -1,12 +1,12 @@
 import { Component, Inject, ViewChild, viewChild, ElementRef, AfterViewInit, computed, inject } from '@angular/core';
 import { input, effect, signal, Input } from '@angular/core';
-import { User, Channel, ChannelMember, Message, ChatRoomMember, Members } from '../../../interfaces/interfaces';
+import { User, Channel, ChannelMember, Message, ChatRoomMember, Members, CurrentUserProfile } from '../../../interfaces/interfaces';
 import { Overlay, ConnectedPosition } from '@angular/cdk/overlay';
 import { ChannelInfoComponent } from '../dialogs/channel-info-component/channel-info-component';
 import { AddMemberToChannelComponent } from '../dialogs/add-member-to-channel-component/add-member-to-channel-component';
 import { TagMembersComponent } from '../dialogs/tag-members-component/tag-members-component';
 import { ProfileOverviewComponent } from '../dialogs/profile-overview-component/profile-overview-component';
-import { createClient, RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
+import { createClient, RealtimeChannel, RealtimePostgresChangesPayload, UserResponse } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { MemberOverviewComponent } from '../dialogs/member-overview-component/member-overview-component';
 import { DatePipe } from '@angular/common';
@@ -43,16 +43,16 @@ export class DirectMessagesComponent {
   private dialogRef = inject(DialogRef, { optional: true });
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
 
-  @Input() selectUserFromDialog: (user: any) => void = () => { };
+  @Input() selectUserFromDialog: (user: User) => void = () => { };
   @ViewChild('addMemberDiv', { static: false }) anchorDiv!: ElementRef;
   @ViewChild('tagMembersDiv', { static: false }) anchorDiv2!: ElementRef;
   @ViewChild('topInputField', { static: false }) anchorDiv3!: ElementRef;
   @ViewChild(MemberOverviewComponent) memberOverviewComponent!: MemberOverviewComponent;
-  uuid: any
-  channel: any
-  filteredMembers = signal<Members[]>([])
+  
+  channel: Channel | null = null
+  // filteredMembers = signal<Members[]>([])
   members = signal<ChannelMember[] | null>([])
-  twemoji = twemoji
+  // twemoji = twemoji
   supabase = supabaseClient
   // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
 
@@ -60,7 +60,7 @@ export class DirectMessagesComponent {
   selectedChannel = input<Channel | null>(null)
 
   maxAvatars = 6;
-  allMembers = signal<Members[]>([])
+  allMembers = signal<CurrentUserProfile[]>([])
   positionStrategy?: FlexibleConnectedPositionStrategy;
   emoji = signal<Emoji[]>([])
 
@@ -75,20 +75,19 @@ export class DirectMessagesComponent {
   onMobileChoosen = output<boolean>()
 
 
-  ownMessage: any
   public directChat = inject(UserChatThreadService)
   isLoading = signal<boolean>(false)
   scrollContainer = viewChild<ElementRef<HTMLElement>>('scrollContainer');
   membersWithAvatarForDialog = signal<Members[]>([])
-  static showMessagesFromSelectedChannelOrUser: any;
+
   constructor(
     @Inject(Dialog) private dialog: Dialog,
-    private overlay: Overlay, private userService: UserService, private userReactionService: UserReactionService,
+    private overlay: Overlay, public userService: UserService, private userReactionService: UserReactionService,
     private editMessageService: EditMessageService
   ) {
     // console.log('KLICK', this.channel?.uuid);
     afterRenderEffect(() => {
-      const msgs: any = this.directChat.userChat()
+      const msgs = this.directChat.userChat()
       const element = this.scrollContainer()?.nativeElement
       // console.log('effect läuft', msgs?.length, this.scrollContainer()?.nativeElement)
       if (element) {
@@ -106,10 +105,15 @@ export class DirectMessagesComponent {
     this.subscribeToChanges()
     this.getProfiles()
     this.getAllReactions()
-    this.userService.currenTUser().then(userId => {
-      this.ownMessage = userId;
-    });
+    
+  }
+  private timer = 0
+  ngOnInit(){
+    this.timer = setInterval(() => this.animatePlaceholder(), 70);
+  }
 
+  ngOnDestroy(){
+    clearInterval(this.timer)
   }
 
   selectSlideToLeft(choosen: boolean) {
@@ -119,13 +123,13 @@ export class DirectMessagesComponent {
 
 
   selectNextChannel() {
-    const next: any = this.userService.channelTable().find(channel => channel.name === 'Welcome-Channel')
+    const next: Channel | undefined = this.userService.channelTable().find(channel => channel.name === 'Welcome-Channel')
     if (next)
-      console.log('channel wird gewählt ==============') // Liste ist nach dem Leave bereits aktualisiert
-    this.selectedChannelChange.emit(next)
+      // console.log('channel wird gewählt ==============') // Liste ist nach dem Leave bereits aktualisiert
+    this.selectedChannelChange.emit(next as Channel)
   }
 
-  count: any = 0
+  count: number = 0
   async getAllReactions() {
     let reactions = await this.userReactionService.getReactions()
     this.emoji.set(reactions as any)
@@ -161,29 +165,26 @@ export class DirectMessagesComponent {
     return names.slice(0, maxNames).join(', ') + ' und ' + (names.length - maxNames) + ' weitere';
   }
 
-  hiddenCount(messageId: any) {
+  hiddenCount(messageId: string) {
     const list = this.countEach().get(messageId) ?? [];
     return list
       .slice(this.maxReactions())
       .reduce((sum, r) => sum + r.anzahl, 0);
   }
-  extend: any
-  extendEmojiView() {
-    this.extend = true
-  }
+  
 
   postEmojiToSupabase(emoji: string, message_uuid: string) {
     this.userReactionService.pushReactions(emoji, message_uuid)
-    console.log('emoji wurde gepushed')
+    // console.log('emoji wurde gepushed')
   }
 
   asReaction: boolean = false
   openEmojiPickerDialog(asReaction: boolean, event?: MouseEvent, message_uuid?: string) {
     const input = this.messageInput()?.nativeElement as HTMLTextAreaElement;
     let targetElement = event?.target as HTMLElement;
-    const rightTextArea: any = targetElement.closest('.messageWrapper')?.querySelector('#editMessageInput') as HTMLTextAreaElement;
+    const rightTextArea = targetElement.closest('.messageWrapper')?.querySelector('#editMessageInput') as HTMLTextAreaElement;
     if (!input) return
-    let position: any = input.selectionStart ?? 0
+    let position = input.selectionStart ?? 0
     const coords = getCaretCoordinates(input, position)
     // x-Position des Cursors relativ zum Viewport
     const inputRect = input.getBoundingClientRect(); // method returns the size of an element and its position relative to the viewport.
@@ -217,7 +218,7 @@ export class DirectMessagesComponent {
         this.positionStrategy.apply()
     } else {
       this.positionStrategy = newposition;
-      let ref = this.dialog.open(EmojiPickerComponent,
+      let ref = this.dialog.open<Emoji>(EmojiPickerComponent,
         {
           autoFocus: '#messageInput',
           restoreFocus: true,
@@ -233,7 +234,7 @@ export class DirectMessagesComponent {
           }
         }
       )
-      ref.closed.subscribe((emoji: any) => {
+      ref.closed.subscribe((emoji) => {
         if (emoji && !asReaction && rightTextArea === undefined) {
           input.value += emoji.unicode
         } else if (emoji && !asReaction && rightTextArea) {
@@ -270,7 +271,7 @@ export class DirectMessagesComponent {
 
   async openMemberOverviewDialog() {
     const channel = this.selectedChannel();
-    let avatarUrl = await this.userService.searchingForMembers(channel)
+    let avatarUrl = await this.userService.searchingForMembers(channel as Channel)
     this.membersWithAvatarForDialog.set(avatarUrl as any)
     this.dialog.open(MemberOverviewComponent,
       {
@@ -295,14 +296,14 @@ export class DirectMessagesComponent {
           title: 'View Members',
           channel: channel,
           members: this.membersWithAvatarForDialog(),
-          onSelectUser: (user: any) =>
+          onSelectUser: (user: User) =>
             this.selectUserFromDialog?.(user)
         },
       }
     )
   }
 
-  async openProfileOverview(member_uuid: any) {
+  async openProfileOverview(member_uuid: string) {
     const channel = this.selectedChannel();
     let avatarUrl = channel ? await this.userService.searchingForMembers(channel) : this.allMembers()
     // let avatarUrl = await this.userService.searchingForMembers(channel)
@@ -310,8 +311,8 @@ export class DirectMessagesComponent {
     await this.openProfileOverviewDialog(member_uuid)
   }
 
-  rightProfile: any
-  async openProfileOverviewDialog(member_uuid: any) {
+  rightProfile: Members[] = []
+  async openProfileOverviewDialog(member_uuid: string) {
     let memberData = this.membersWithAvatarForDialog()
     this.rightProfile = memberData
     this.dialog.open(ProfileOverviewComponent,
@@ -324,7 +325,7 @@ export class DirectMessagesComponent {
           title: 'add member to channel',
           channel: this.rightProfile,
           member: member_uuid,
-          onSelectUser: (user: any) =>
+          onSelectUser: (user: User) =>
             this.selectUserFromDialog?.(user)
         },
 
@@ -333,8 +334,8 @@ export class DirectMessagesComponent {
   }
 
 
-  filtered: any = []
-  memberData: any
+  filtered: string = ''
+  memberData: Pick<User, 'uuid' | 'username' | 'avatar_url'>[] = []
   // Caret-Position (Oberkante der Caret-Zeile) im Viewport; Scrollen im Feld wird abgezogen
   private getCaretPoint(el: HTMLInputElement | HTMLTextAreaElement) {
     const caret = getCaretCoordinates(el, el.selectionStart ?? 0)
@@ -345,6 +346,24 @@ export class DirectMessagesComponent {
       lineHeight: caret.height,
     }
   }
+
+  
+  private placeholderTexts = ['schreibe eine Nachricht...', 'was steht an?', 'was gibt es neues?', 'was ist los?']
+  placeholder = signal('')
+  private charIndex = 0
+  private textIndex = 0
+  private pause = 0;
+  animatePlaceholder(){
+    if(this.pause > 0){this.pause--; return}
+    const text = this.placeholderTexts[this.textIndex]
+    this.charIndex++
+    this.placeholder.set(text.substring(0, this.charIndex))
+    if (this.charIndex === text.length) {
+      this.pause = 60
+      this.charIndex = 0
+      this.textIndex = (this.textIndex + 1) % this.placeholderTexts.length
+  }
+}
 
   // 1. Wahl: Dialog-Unterkante sitzt knapp über dem Caret. Passt das nicht, erscheint er darunter.
   private tagPositions(lineHeight: number, onlyBelow: boolean): ConnectedPosition[] {
@@ -359,24 +378,24 @@ export class DirectMessagesComponent {
     let inputNeutral = document.getElementById('neutralInput') as HTMLTextAreaElement;
     if (!input && !inputNeutral) return
     const allchannels = this.userService.channelTable()
-    let position1: any = input.selectionStart ?? 0
-    let position2: any = inputNeutral?.selectionStart ?? 0
-    position1 = input.value.length > 0 ? input.value.slice(0, position1) : inputNeutral.value.slice(0, position2)
-    const atIndex = position1.length > 0 ? position1.lastIndexOf('@') : position2.lastIndexOf('@')
-    const routeIndex = position1.lastIndexOf('#') ?? position2.lastIndexOf('#')
+    const position1 = input.value.slice(0, input.selectionStart ?? 0)
+    const position2 = inputNeutral?.value.slice(0, inputNeutral.selectionStart ?? 0) ?? ''
+    const searchText = position1.length > 0 ? position1 : position2
+    const atIndex = searchText.lastIndexOf('@')
+    const routeIndex = searchText.lastIndexOf('#')
     const relevantPart = atIndex >= 0 ? position1.slice(atIndex + 1) : routeIndex >= 0 ? position1.slice(routeIndex + 1) : position1
     const relevantPartNeutral = atIndex >= 0 ? position1.slice(atIndex + 1) : routeIndex >= 0 ? position1.slice(routeIndex + 1) : position1
     const useDiv3 = inputNeutral?.value.length > 0
     const channel = this.selectedChannel();
     if (!useDiv3) {
-      const Memberdata = await this.userService.listingMembersToTag(channel)
-      this.memberData = Memberdata
+      const Memberdata = await this.userService.listingMembersToTag(channel as Channel)
+      this.memberData = Memberdata ?? []
     } else {
       const MemberdataGlobal = this.allMembers()
-      this.memberData = MemberdataGlobal
+      this.memberData = MemberdataGlobal ?? []
     }
     this.filtered = relevantPart ?? relevantPartNeutral
-    this.filteredMembers.set(this.filtered)
+    // this.filteredMembers.set(this.filtered)
     // Aktives Feld (oben "Neue Nachricht" oder unten Chat-Input) und Caret-Punkt im Viewport
     const el = useDiv3 ? inputNeutral : input
     if (!el) return
@@ -418,7 +437,7 @@ export class DirectMessagesComponent {
 
   async openAddMemberToChannelDialog() {
     const channel = this.selectedChannel();
-    let avatarUrl = await this.userService.searchingForMembers(channel)
+    let avatarUrl = await this.userService.searchingForMembers(channel as Channel)
     this.membersWithAvatarForDialog.set(avatarUrl as any)
     if (innerWidth < 900) {
       this.dialog.open(MemberOverviewComponent, {
@@ -439,7 +458,7 @@ export class DirectMessagesComponent {
           title: 'Member Overview',
           channel: channel,
           members: this.membersWithAvatarForDialog(),
-          onSelectUser: (user: any) =>
+          onSelectUser: (user: User) =>
             this.selectUserFromDialog?.(user)
         },
       });
@@ -490,25 +509,25 @@ export class DirectMessagesComponent {
   async showMessagesFromSelectedChannelOrUser() {
     try {
       let channel = this.selectedChannel();
-      let user: any = await this.supabase.auth.getUser();
-      let participant: any = this.selectedUser();
+      let user = (await this.supabase.auth.getUser()).data.user?.id;
+      let participant = this.selectedUser();
       if (channel) {
         await Promise.all([
           this.getSelectedMEMBERS(channel.uuid),
           this.getMessagesFromSelectedCHANNEL(channel.uuid)
         ])
-        user = null
+        
       }
       if (!channel) {
-        console.warn('Kein Channel ausgewählt – Nachrichten werden nicht angezeigt.');
+        // console.warn('Kein Channel ausgewählt – Nachrichten werden nicht angezeigt.');
         channel = null
       }
-      if (participant) {
+      if (participant && user) {
         this.members.set(null);
-        console.log('user id format', user.data.user)
-        await this.getMessagesFromSelectedUSER(user.data.user?.id, participant?.uuid)
+        // console.log('user id format', user.data.user)
+        await this.getMessagesFromSelectedUSER(user, participant?.uuid)
       } else {
-        console.warn('Kein Benutzer ausgewählt – Nachrichten werden nicht angezeigt.');
+        // console.warn('Kein Benutzer ausgewählt – Nachrichten werden nicht angezeigt.');
       }
     } finally {
       this.isLoading.set(false)
@@ -522,7 +541,7 @@ export class DirectMessagesComponent {
   }
 
   async getMessagesFromSelectedUSER(author_id: string, participant_uuid: string | null) {
-    const messages: any = await this.userService.getMessagesFromSelectedUser(author_id, participant_uuid)
+    const messages = await this.userService.getMessagesFromSelectedUser(author_id, participant_uuid)
     const messages2 = messages ?? []
     this.directChat.userChat.set(messages2 ?? [] as Message[])
     await this.directChat.pullAllThreadMessages(messages2[0]?.chat_room_id)
@@ -530,7 +549,7 @@ export class DirectMessagesComponent {
 
 
 
-  async getSelectedMEMBERS(uuid: any | null) {
+  async getSelectedMEMBERS(uuid: string | null) {
     const membersWithAvatar = await this.userService.getSelectedMembers(uuid)
     this.members.set(membersWithAvatar as any)
     return membersWithAvatar
@@ -545,14 +564,14 @@ export class DirectMessagesComponent {
       if (symbol?.memberOrChannelSymbol === '@') {
         this.sendMessageToSelectedUser()
       } else if (symbol?.memberOrChannelSymbol === '#') {
-        this.sendMessageToSelectedCHANNEL(symbol?.channel)
+        this.sendMessageToSelectedCHANNEL(symbol?.channel as Channel)
       }
     }
     if (this.mode() === 'main' && !this.devSpaceSwitch()) {
       if (this.selectedUser()) {
         this.sendMessageToSelectedUser()
       } else if (this.selectedChannel()) {
-        this.sendMessageToSelectedCHANNEL(symbol?.channel)
+        this.sendMessageToSelectedCHANNEL(symbol?.channel as Channel)
       } else {
       }
     } else if (this.mode() === 'thread') {
@@ -560,8 +579,8 @@ export class DirectMessagesComponent {
     }
   }
 
-  selectedUserChange = output<string | null>();
-  selectedChannelChange = output<string | null>();
+  selectedUserChange = output<Members | null>();
+  selectedChannelChange = output<Channel | null>();
   devSpcaeChange = output<boolean>()
 
   getMessageAndSwitchToMemberOrChannel() {
@@ -573,11 +592,11 @@ export class DirectMessagesComponent {
     let memberOrChannelSymbol = inputNeutral.value.slice(0, 1)
     let choiseFromInput = inputNeutral.value.slice(1, inputNeutral.value.length)
     if (memberOrChannelSymbol === '@') {
-      let member: any = this.allMembers().find(member => member.username === choiseFromInput)
-      this.selectedUserChange.emit(member)
+      let member = this.allMembers().find(member => member.username === choiseFromInput)
+      this.selectedUserChange.emit(member ?? null)
     } else if (memberOrChannelSymbol === '#') {
-      let channelResult: any = this.userService.channelTable().find(channel => channel.name === choiseFromInput)
-      this.selectedChannelChange.emit(channelResult)
+      let channelResult = this.userService.channelTable().find(channel => channel.name === choiseFromInput)
+      this.selectedChannelChange.emit(channelResult ?? null)
       channel = channelResult
     }
     return { memberOrChannelSymbol, channel }
@@ -598,7 +617,7 @@ export class DirectMessagesComponent {
     this.directChat.pushThreadMessageToSupabase(message as any)
   }
 
-  async sendMessageToSelectedCHANNEL(channelManual: any | null) {
+  async sendMessageToSelectedCHANNEL(channelManual: Channel | null) {
     const channel = this.selectedChannel();
     const data = this.userService.sendMessageToSelectedChannel(channel ?? channelManual);
 
@@ -621,7 +640,7 @@ export class DirectMessagesComponent {
 
 
   async checkIfUserRoomEXISTS() {
-    const participant: any = this.selectedUser();
+    const participant = this.selectedUser();
     const privateRooms = await this.userService.checkIfUserRoomExists(participant)
     return privateRooms
   }
@@ -635,7 +654,7 @@ export class DirectMessagesComponent {
   async createPrivateRoomAndSendMessage(messageText: string) {
     const currentUser = await this.supabase.auth.getUser()
     const user = this.selectedUser()
-    this.userService.createPrivateRoomAndSendMessage(messageText, user)
+    this.userService.createPrivateRoomAndSendMessage(messageText, user as User)
   }
   // eventuell auslagern in einen service==========================================================
   subscribeToChanges() {
@@ -647,7 +666,7 @@ export class DirectMessagesComponent {
         (payload) => {
           this.showMessagesFromSelectedChannelOrUser()
           this.directChat.pullThreadMessagesForReplies()
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
         }
       )
       .on(
@@ -655,7 +674,7 @@ export class DirectMessagesComponent {
         { event: '*', schema: 'public', table: 'message_reactions' },
         (payload) => {
           this.getAllReactions()
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
         }
       )
       .on(
@@ -664,18 +683,17 @@ export class DirectMessagesComponent {
         (payload) => {
           // console.log('Change received!', payload)
           const profile = payload.new as Partial<ChannelMember> & { uuid: string };
-          this.members.update((state: any) => {
+          this.members.update((state) => {
             if (!state) return state
-            if (state.find((member: any) => member.user_id === profile.uuid)) {
-              return state.map((member: any) => {
+            if (state.find((member) => member.user_id === profile.uuid)) {
+              return state.map((member) => {
                 if (member.user_id === profile.uuid) {
                   return { ...member, ...profile }
                 }
                 return member
               })
-            } else {
-              return [...state, profile]
             }
+            return state
           }
           )
         }
@@ -700,7 +718,7 @@ export class DirectMessagesComponent {
     let inputNeutral = document.getElementById('neutralInput') as HTMLTextAreaElement;
     if (!input && !inputNeutral) return
     if (input.textLength > 0) {
-      let position: any = input.selectionStart ?? 0
+      let position = input.selectionStart ?? 0
       let before = input.value.slice(0, position)
       const coords = getCaretCoordinates(input, position)
       const match = /([@#])([\w]*)$/.exec(before);
@@ -712,7 +730,7 @@ export class DirectMessagesComponent {
       }
 
     } else if (inputNeutral.value.length > 0) {
-      let position: any = inputNeutral.selectionStart ?? 0
+      let position = inputNeutral.selectionStart ?? 0
       let before = inputNeutral.value.slice(0, position)
       const coords = getCaretCoordinates(inputNeutral, position)
       const match = /([@#])([\w]*)$/.exec(before);
@@ -725,7 +743,7 @@ export class DirectMessagesComponent {
     }
   }
 
-  openEditMessageDialog(message: any, event: MouseEvent) {
+  openEditMessageDialog(event: MouseEvent) {
     const editMessageDiv = document.querySelectorAll('.editMessage') as NodeListOf<HTMLDivElement>;
     if (!editMessageDiv.length) return;
     const target = event.target as HTMLElement;
@@ -741,10 +759,10 @@ export class DirectMessagesComponent {
 
   }
 
-  editMessage(message: any, event: MouseEvent) {
+  editMessage(message: string, event: MouseEvent) {
     const eventTarget = event.target as HTMLElement;
     const messageRow = eventTarget.closest('.messageWrapper') as HTMLElement;
-    const editMessageBox: any = messageRow.querySelector('.editMessageBox') as HTMLDivElement;
+    const editMessageBox = messageRow.querySelector('.editMessageBox') as HTMLDivElement;
     editMessageBox.style.display = 'flex';
     const editinput = document.getElementById('editMessageInput') as HTMLInputElement;
     editinput.value = message
@@ -773,8 +791,8 @@ export class DirectMessagesComponent {
     const eventTarget = event.target as HTMLElement;
     const messageRow = eventTarget.closest('.messageWrapper') as HTMLElement;
     if (!messageRow) return;
-    const editMessageBox: any = messageRow.querySelector('.editMessageBox') as HTMLDivElement;
-    const profileOverviewBox: any = messageRow.querySelector('.ProfileNameMessageReactionBox') as HTMLDivElement;
+    const editMessageBox = messageRow.querySelector('.editMessageBox') as HTMLDivElement;
+    const profileOverviewBox = messageRow.querySelector('.ProfileNameMessageReactionBox') as HTMLDivElement;
     const actionBox = messageRow.querySelector('.actionBox') as HTMLDivElement;
     if (!editMessageBox || !actionBox || !profileOverviewBox) return;
     profileOverviewBox.style.transition = 'opacity 0.3s ease-in-out';
@@ -793,8 +811,8 @@ export class DirectMessagesComponent {
     input.focus();
   }
   threadsAsDialogOrNot = output<boolean>()
-  threadsMobileOpen: any = output()
-  threadId: any = output<string>()
+  threadsMobileOpen = output<boolean>()
+  threadId = output<string>()
   startThreadSessionWithSpecificMessagge(messageUUID: string) {
     this.directChat.selectedThreadId.set(messageUUID)
     this.directChat.pullThreadMessagesForReplies()

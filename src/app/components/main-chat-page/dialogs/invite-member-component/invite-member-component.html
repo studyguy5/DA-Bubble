@@ -22,7 +22,7 @@
             @for(item of selectedUsers; track item.uuid){
         
             <div class="selectedUser">
-                <img [src]="item.avatar_url">
+                <img referrerpolicy="no-referrer" [src]="item.avatar_url">
                 <p>{{item.username}}</p>
                 <img src="./icons/blackCloseIcon.svg" (click)="removeUser(item)">
             </div>
@@ -34,7 +34,7 @@
             @for(item of this.filteredUsers; track item.uuid){
     
             <div (click)="selectUser(item)"  class="searchResult">
-                <img [src]="item.avatar_url">
+                <img referrerpolicy="no-referrer" [src]="item.avatar_url">
                 <p>{{item.username}}</p>
     
             </div>
@@ -46,5 +46,8 @@
     </div>
     <div class="buttonAria">
         <button id="inviteButton" (click)="createChannelAndInviteMembers()" [disabled]="!this.selected">Erstellen</button>
+    </div>
+    <div [class.visible]="this.feedback" class="userFeedback">
+        <p>created a new Channel</p>
     </div>
 </section>

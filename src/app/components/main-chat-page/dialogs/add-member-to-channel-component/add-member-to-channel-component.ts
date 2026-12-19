@@ -4,12 +4,15 @@ import { FormControl } from '@angular/forms';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { ChangeDetectorRef } from '@angular/core';
+import { Channel, Members, User } from '../../../../interfaces/interfaces';
 
 
 export interface AddMemberToChannelDialogData {
   title: string,
-  channel: any
+  channel: Channel
 }
+type MemberSearchResult = Pick<User, 'uuid' | 'username' | 'avatar_url'>;
+
 @Component({
   selector: 'app-add-member-to-channel-component',
   imports: [],
@@ -19,15 +22,15 @@ export interface AddMemberToChannelDialogData {
 export class AddMemberToChannelComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   memberList = new FormControl();
-
+  
   constructor(@Inject(DIALOG_DATA) public data: AddMemberToChannelDialogData, @Inject(DialogRef) public dialogRef: DialogRef<AddMemberToChannelComponent>
     , private cd: ChangeDetectorRef) {
     this.data = data
 
   }
   open: boolean = false
-  searchInput: any
-  filterResult: any
+  searchInput: string = ''
+  filterResult: MemberSearchResult[] = []
   closeDialog() {
     this.dialogRef.close();
   }
@@ -51,17 +54,16 @@ export class AddMemberToChannelComponent {
       return [];
     }
 
-    this.searchInput = input;
+    this.searchInput = input.value;
     // console.log(this.searchInput.value);
     const data = await this.memberListHelperFunction()
-    this.filterResult = data?.filter((item: any) => {
-      return item.username.toLowerCase().includes(this.searchInput.value.toLowerCase())
-    })
+    const term = input.value.toLowerCase();
+    this.filterResult = (data ?? []).filter((item) => item.username.toLowerCase().includes(term))
     // debugger;
-    if (this.filterResult?.length > 0 && this.searchInput.value.length > 0) {
+    if (this.filterResult.length > 0 && this.searchInput.valueOf().length > 0) {
       this.open = true;
       // this.cd.detectChanges()
-    } else if(this.searchInput.value.length == 0) {
+    } else if(this.searchInput.valueOf().length == 0) {
       this.open = false
       this.cd.detectChanges()
     }
@@ -70,24 +72,23 @@ export class AddMemberToChannelComponent {
     return this.filterResult && this.open
   }
 
-  top: any;
-  left: any;
+  
 
-  removeUser(user: any) {
+  removeUser(user: Members) {
     let index = this.members.indexOf(user);
     this.members.splice(index, 1);
     this.memberfit = false
   }
 
-  members: any = []
+  members: Members[] = []
   memberfit: boolean = false
-  selectMemberToAdd(member: any) {
+  selectMemberToAdd(member: MemberSearchResult) {
     // console.log(member);
     let input = document.querySelector('.memberInputField') as HTMLInputElement
     // input.style.display = 'none'
     let memberList = document.querySelector('.MemberDropdownList') as HTMLInputElement
     this.open = false
-    this.members.push(member)
+    this.members.push(member as Members)
 
     let choosenMemberName = document.querySelectorAll('.selectedMembers') as NodeListOf<HTMLDivElement>;
     if (choosenMemberName.length > 0) {
@@ -149,11 +150,11 @@ export class AddMemberToChannelComponent {
     const choosenMember = document.querySelector('.selectedMember') as HTMLInputElement
     const memberList = await this.memberListHelperFunction()
     const memberUsername = choosenMember.innerText.trim()
-    let name = memberList?.find((item: any) => item.username == memberUsername)
+    let name = memberList?.find((item) => item.username == memberUsername)
     if (!name) return
     let uuid = name.uuid
     if (!choosenMember) return
-    console.log(memberUsername)
+    // console.log(memberUsername)
     // debugger;
     const { data, error } = await this.supabase
       .from('chat_room_members')
@@ -163,7 +164,7 @@ export class AddMemberToChannelComponent {
         role: 'member'
       });
     if (!data || error) return
-    console.log('inserted Data', data)
+    // console.log('inserted Data', data)
   }
 
 }

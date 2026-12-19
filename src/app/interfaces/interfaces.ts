@@ -5,6 +5,7 @@ export interface User {
     activity_status: boolean;
     avatar_url: string;
     gender: string;
+    email: string;
 }
 
 export interface Message {
@@ -16,6 +17,14 @@ export interface Message {
     parent_message_id: string | null;
 }
 
+export interface DialogMember extends ProfileInfos {
+  uuid: string;
+  ownInfos: ProfileInfos[];
+//   email: string;
+}
+export interface MessageWithRoomType extends Message {
+    chat_rooms: Pick<Channel, 'message_type'>;
+}
 // export interface ThreadMessage {
 //     uuid: string;
 //     chat_room_id: string;
@@ -24,8 +33,9 @@ export interface Message {
 //     created_at: string;
 // }
 
+export type CurrentUserProfile = Pick<User, 'uuid' | 'username' | 'avatar_url' | 'activity_status'>;
 export interface ChatRoomMember {
-    user_id: any;
+    user_id: string;
     uuid: string;
     chat_room_id: string;
 }
@@ -34,6 +44,7 @@ export interface Members {
     username: string;
     uuid: string;
     activity_status: boolean;
+    avatar_url: string;
 }
 
 export interface Channel {
@@ -62,4 +73,5 @@ export interface Emoji {
 user_id: string;
   emoji: string;
   message_id: string
+  unicode: string
 }

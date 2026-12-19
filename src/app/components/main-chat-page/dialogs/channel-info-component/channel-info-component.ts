@@ -4,7 +4,7 @@ import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { Inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Data } from '@angular/router';
-import { Channel } from '../../../../interfaces/interfaces';
+import { Channel, Members } from '../../../../interfaces/interfaces';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { effect } from '@angular/core';
@@ -13,7 +13,7 @@ import { ProfileOverviewComponent } from '../profile-overview-component/profile-
 export interface ChannelInfoDialogData {
   title: string;
   channel: Channel;
-  member: any;
+  member: Members;
   onLeft: Function
 }
 @Component({
@@ -29,8 +29,8 @@ export class ChannelInfoComponent {
   constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>,@Inject(Dialog) private dialog: Dialog,) {
     this.channel.set(data.channel);
     this.membersWithAvatarForDialog.set(data.member)
-    console.log('data:', data);
-    console.log('channel Member in channel Info:', data.member);
+    // console.log('data:', data);
+    // console.log('channel Member in channel Info:', data.member);
     effect(() => {
       this.channel()
     });
@@ -44,11 +44,11 @@ export class ChannelInfoComponent {
 
   editChannelName() {
     // debugger;
-    let channelNameInfo: any = document.querySelector('.channelNameInfo');
-    let channelNameInfop: any = document.querySelector('.channelNameInfo p');
-    let NameInput: any = document.querySelector('.nameInput')
-    let editHeaderButton: any = document.querySelector('.nameEditHeader button');
-    let editModeHeadline: any = document.querySelector('.editModeHeadline')
+    let channelNameInfo: HTMLElement | null = document.querySelector('.channelNameInfo');
+    let channelNameInfop: HTMLElement | null = document.querySelector('.channelNameInfo p');
+    let NameInput: HTMLElement | null = document.querySelector('.nameInput')
+    let editHeaderButton: HTMLElement | null = document.querySelector('.nameEditHeader button');
+    let editModeHeadline: HTMLElement | null = document.querySelector('.editModeHeadline')
     if (editHeaderButton && editHeaderButton.innerHTML == 'Bearbeiten') {
       this.setValuesIntoInput()
       if (channelNameInfop) {
@@ -92,7 +92,7 @@ export class ChannelInfoComponent {
 
   async patchChannelName() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
-    console.log('Name', update)
+    // console.log('Name', update)
     const updateChannelName = await this.supabase
       .from('chat_rooms')
       .update({
@@ -101,7 +101,7 @@ export class ChannelInfoComponent {
       }
       )
       .eq('uuid', this.channel()?.uuid)
-    console.log('updateChannelName', updateChannelName)
+    // console.log('updateChannelName', updateChannelName)
     // this.dialogRef.close()
 
   }
@@ -110,7 +110,7 @@ export class ChannelInfoComponent {
   async leaveChannel() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
     const userObject = await this.supabase.auth.getUser()
-    console.log('user id', userObject.data.user?.id)
+    // console.log('user id', userObject.data.user?.id)
     const leaveChannel = await this.supabase
       .from('chat_room_members')
       .delete()
@@ -134,12 +134,12 @@ export class ChannelInfoComponent {
   }
 
   editChannelDescription() {
-    let descriptionEditHeaderButton: any = document.querySelector('.descriptionEditHeader button');
-    let descriptionEditHeader: any = document.querySelector('.descriptionEditHeader');
-    let descriptionEditHeaderh2: any = document.querySelector('.descriptionEditHeader h2');
-    let descriptionInput: any = document.querySelector('.descriptionInput');
-    let normal: any = document.querySelector('.channelDescriptionInfoNormalMode');
-    let hr: any = document.querySelector('.channelDescriptionInfoNormalMode hr');
+    let descriptionEditHeaderButton: HTMLElement | null = document.querySelector('.descriptionEditHeader button');
+    let descriptionEditHeader: HTMLElement | null = document.querySelector('.descriptionEditHeader');
+    let descriptionEditHeaderh2: HTMLElement | null = document.querySelector('.descriptionEditHeader h2');
+    let descriptionInput: HTMLElement | null = document.querySelector('.descriptionInput');
+    let normal: HTMLElement | null = document.querySelector('.channelDescriptionInfoNormalMode');
+    let hr: HTMLElement | null = document.querySelector('.channelDescriptionInfoNormalMode hr');
     if (descriptionEditHeaderButton && descriptionEditHeaderButton.innerHTML == 'Bearbeiten') {
 
       this.setValuesIntoInput()
@@ -198,7 +198,7 @@ export class ChannelInfoComponent {
   async patchChannelDescription() {
     // debugger;
     const update = this.channelInfoGroup.get('channelInfoDescription')?.value
-    console.log('Description', update)
+    // console.log('Description', update)
     const updateChannelDescription = await this.supabase
       .from('chat_rooms')
       .update({
@@ -207,7 +207,7 @@ export class ChannelInfoComponent {
       }
       )
       .eq('uuid', this.channel()?.uuid)
-    console.log('updateChannelDescription', updateChannelDescription)
+    // console.log('updateChannelDescription', updateChannelDescription)
     // this.dialogRef.close()
 
   }
@@ -217,8 +217,8 @@ export class ChannelInfoComponent {
   }
 
   setValuesIntoInput() {
-    console.log('Name:', this.channel()?.name);
-    console.log('Description:', this.channel()?.description);
+    // console.log('Name:', this.channel()?.name);
+    // console.log('Description:', this.channel()?.description);
     this.channelInfoGroup.patchValue({
       channelInfoName: this.channel()?.name,
       channelInfoDescription: this.channel()?.description,

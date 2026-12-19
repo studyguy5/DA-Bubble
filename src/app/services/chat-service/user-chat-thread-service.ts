@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { computed, signal } from '@angular/core';
-import { Message } from '../../interfaces/interfaces';
+import { Message, MessageWithRoomType, ProfileInfos } from '../../interfaces/interfaces';
 // import { createClient } from '@supabase/supabase-js';
 // import { environment } from '../../../../src/environment/environment_prod';
 import { supabaseClient } from '../supabase.client';
@@ -29,7 +29,7 @@ export class UserChatThreadService {
         'postgres_changes',
         { event: '*', schema: 'public', table: 'profiles' },
         (payload) => {
-          this.userChat.update((state: any) => {
+          this.userChat.update((state) => {
             return { ...state, ...payload.new }
           })
           
@@ -43,7 +43,7 @@ export class UserChatThreadService {
         },
         (payload) => {
           
-          console.log('Change received!', payload)
+          // console.log('Change received!', payload)
         }
       )
       .on(

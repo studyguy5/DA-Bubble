@@ -19,7 +19,7 @@
                 
             
             <!-- <p></p> -->
-            <img [src]="(userService.currentUser()?.avatar_url)">
+            <img referrerpolicy="no-referrer" [src]="(userService.currentUser()?.avatar_url)">
             <img [src]="(userService.currentUser()?.activity_status === true ? this.status_online : this.status_offline)">
             <img src="./icons/settingsArrowDown.svg">
             <img src="/icons/arrowDownLila.svg">
@@ -30,7 +30,7 @@
         (selectedUser)="getChoiceFromSelectionComponent($any($event))" (devSpaceChannel)="openOrCloseDevSpace($any($event))"></app-channel-user-selection-component>
     
         <app-direct-messages-component mode="main" [class.threasactiveSlideToLeft]="openthreadsComponent()" (threadId)="checkSpaceForThreads($event)" (onSelectSlideToLeft)="selectSlideToLeft.set($event)" (onMobileChoosen)="mobileChoosen.set($event)" [class.mobileChoosen]="this.mobileChoosen()" [allMessagesForSearching]="$any(messagesForSearching())" (devSpcaeChange)="devSpaceChannel.set(false)" (selectedChannelChange)="selectedChannel.set($any($event))" (selectedUserChange)="selectedUser.set($any($event))" [selectedChannel]="$any(selectedChannel())" [devSpaceSwitch]="devSpaceChannel()"
-        [selectedUser]="$any(selectedUser())" (threadsAsDialogOrNot)="checkSpaceForThreads(threadId)" (openthreadsComponent)="openthreadsComponent.set($event)" [selectUserFromDialog]="selectUserFromDialog.bind(this)" style="flex: 1; display:flex"></app-direct-messages-component>
+        [selectedUser]="$any(selectedUser())" (threadsAsDialogOrNot)="checkSpaceForThreads($any(threadId()))" (openthreadsComponent)="openthreadsComponent.set($event)" [selectUserFromDialog]="selectUserFromDialog.bind(this)" style="flex: 1; display:flex"></app-direct-messages-component>
        
         <app-direct-messages-component mode="thread" [class.mobileOpen]="openthreadsComponent()" (threadsMobileOpen)="onOpenMobileThreadsComponent($event)"
         [threadsComponent]="threadsComponent()" [selectedChannel]="$any(selectedChannel())" [selectedUser]="$any(selectedUser())" 

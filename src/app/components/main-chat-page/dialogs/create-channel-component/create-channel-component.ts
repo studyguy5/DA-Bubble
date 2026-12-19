@@ -17,7 +17,7 @@ interface CreateChannelDialogData {
 })
 export class CreateChannelComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
-  overlay: any;
+  
   constructor(@Inject(DIALOG_DATA) public data: CreateChannelDialogData,@Inject(DialogRef) private readonly dialogRef: DialogRef<CreateChannelComponent>, 
   @Inject(Dialog) private readonly ref: Dialog) {
     

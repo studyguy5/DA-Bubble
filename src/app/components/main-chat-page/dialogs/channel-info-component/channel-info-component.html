@@ -45,7 +45,7 @@
                 <div class="memberList">
                     @for(member of membersWithAvatarForDialog(); track member.id){
                         <div class="member">
-                            <img [src]="member.avatar_url" alt="Avatar">
+                            <img referrerpolicy="no-referrer" [src]="member.avatar_url" alt="Avatar">
                             <p (click)="openProfileOverViewDialog(member)">{{member.username}}</p>
                         </div>
                     }

@@ -6,7 +6,7 @@ import { DirectMessagesComponent } from '../direct-messages-component/direct-mes
 
 import { ProfileLogoutMiniComponent } from '../dialogs/profile-logout-mini-component/profile-logout-mini-component';
 // import { User } from '@supabase/supabase-js';
-import { Channel, User } from '../../../interfaces/interfaces';
+import { Channel, Message, User } from '../../../interfaces/interfaces';
 import { UserService } from '../../../services/user-service/user-service';
 import { UserChatThreadService } from '../../../services/chat-service/user-chat-thread-service';
 import { ChangeDetectorRef } from '@angular/core';
@@ -80,12 +80,11 @@ export class MainChatpageComponent {
 
   async ngOnInit() {
     // debugger;
-
+    this.userService.currenTUser();
     let currentUser = await this.userService.getCurrentSignedInUser();
     // console.log('current user', currentUser)
-    this.userService.currentUser.set(currentUser);
+    this.userService.currentUser.set(currentUser ?? null);
     this.changeDetectorRef.detectChanges();
-    // console.log('current user', this.userService.currentUser())
   }
 
   openOrCloseDevSpace(choise: boolean) {
@@ -102,7 +101,7 @@ export class MainChatpageComponent {
   }
 
 
-  checkSpaceForThreads(id: any) {
+  checkSpaceForThreads(id: string) {
     // let id = this.threadId()
     if (document.querySelector('app-channel-user-selection-component')?.clientWidth !== 0) {
       this.directChat.selectedThreadId.set(id!)
@@ -155,7 +154,7 @@ export class MainChatpageComponent {
     // this.mobileChoosen.set(true)
     this.onMobileChoosen(true)
     this.onSelectSlideToLeft(true)
-    console.log('mobile choosen signal empfangen', this.mobileChoosen());
+    // console.log('mobile choosen signal empfangen', this.mobileChoosen());
   }
 
   onMobileChoosen(choosen: boolean) {
@@ -190,9 +189,9 @@ export class MainChatpageComponent {
   }
 
 
-  selectUserFromDialog(user: any) {
-    console.log('incoming user', user)
-    if (!this.channelUserSelection as any) return
+  selectUserFromDialog(user: User) {
+    // console.log('incoming user', user)
+    if (!this.channelUserSelection) return
     this.channelUserSelection.selectUserAndEmitToParentComponent(user, event);
   }
 
@@ -226,12 +225,12 @@ export class MainChatpageComponent {
   }
 
   async searchForTextMessagesInChannelsAndPrivateMessages() {
-    let input: any = document.querySelector('#devSearch')
-    if (input.value.trim() === '' || input.value === undefined || input.value === null || input.value === ' ') return
+    let input: HTMLInputElement | null = document.querySelector('#devSearch')
+    if (input?.value.trim() === '' || input?.value === undefined || input.value === null || input.value === ' ') return
     if (input.value.trim().length > 2) {
-      console.log('input.value', input.value)
+      // console.log('input.value', input.value)
       const allMessages = await this.userChatThreadService.getAllMessagesForSearchingPuropose();
-      allMessages?.forEach((message: any) => {
+      allMessages?.forEach((message: Message) => {
         if (message.content.toLowerCase().includes(input.value.trim().toLowerCase())) {
           this.directChat.userChat.set([...this.messagesForSearching(), message])
         }

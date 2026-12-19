@@ -16,13 +16,13 @@
     
                 <hr>
             </div>
-            <div [class.foreignMessage]="message.author_id !== this.ownMessage"
+            <div [class.foreignMessage]="message.author_id !== userService.ownMessage()"
                 class="messageReactionsAndProfileWrapperSearchMode" (click)="redirectToChannelOrPrivateRoom(message)">
     
                 <div class="ProfileNameMessageReactionBox">
-                    <div [class.foreignMessage]="message.author_id !== this.ownMessage" class="nameAndTimeBox">
+                    <div [class.foreignMessage]="message.author_id !== userService.ownMessage()" class="nameAndTimeBox">
     
-                        <p [class.visible]="message.author_id === this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id === userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
                         <p class="profileName">
                             {{(this.userService.userTable().find(member => member.uuid ==
@@ -31,11 +31,11 @@
                             (this.userService.userTable().find(member => member.uuid == message.author_id)?.username) ===
                             'null' ?
                             'User' : 'User'}}</p>
-                        <p [class.visible]="message.author_id !== this.ownMessage" class="time">{{message.created_at |
+                        <p [class.visible]="message.author_id !== userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
     
                     </div>
-                    <p [class.foreignMessage]="message.author_id !== this.ownMessage" class="content">
+                    <p [class.foreignMessage]="message.author_id !== userService.ownMessage()" class="content">
                         {{message.content}}</p>
                     <div class="threadMessageCount">
                         @let count = $any(message).replies?.[0]?.count ?? 0;
@@ -51,7 +51,7 @@
     
                 </div>
                 <div class="AvatarBox">
-                    <img
+                    <img referrerpolicy="no-referrer"
                         [src]="(this.userService.userTable().find(member => member.id == message.author_id)?.avatar_url) ? 
                                     (this.userService.userTable().find(member => member.id == message.author_id)?.avatar_url) : this.DEFAULT_MALE_AVATAR">
                 </div>
@@ -76,7 +76,7 @@
         <div class="searchResultsMobileWrapper">
         @for (member of searchedMembers; track member.uuid) {
             <div class="member" (click)="selectUserAndEmitToParentComponent(member, $event)">
-                <img
+                <img referrerpolicy="no-referrer"
                     class="avatarImg"
                     [src]="member.avatar_url === 'null'
                         ? (member.gender === 'female' ? DEFAULT_FEMALE_AVATAR : DEFAULT_MALE_AVATAR)
@@ -124,7 +124,7 @@
             <img (click)="openDialog()" src="./icons/plusIconLila.svg">
         </div>
     </div>
-    <div [class.withoutDelay]="this.wasOpenBefore" [class.channelListVisible]="this.collapsingListIsOpen"
+    <div [class.withoutDelay]="wasOpenBefore()" [class.channelListVisible]="this.collapsingListIsOpen"
         class="channelKollapsingList">
         <div class="actualChannelsToChoose">
             @for(channel of userService.channelTable(); track channel.uuid){
@@ -148,19 +148,19 @@
         <img src="./icons/peopleIcon_lila.svg">
         <h2>Direct Messages</h2>
     </div>
-    <div [class.withoutDelay]="this.wasOpenBefore" [class.memberListVisible]="this.memberListVisible"
+    <div [class.withoutDelay]="wasOpenBefore()" [class.memberListVisible]="this.memberListVisible"
         class="memberListForDirectMessages">
         @if(userService.userTable().length > 0){
         @for(user of userService.userTable(); track $index){
         @if(user.gender === 'male'){
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
-            <img [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url">
+            <img referrerpolicy="no-referrer" [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url">
             <p>{{user.username === 'null' ? 'User' : user.username}}</p>
             <p>{{user.activity_status}}</p>
         </div>
         }@else{
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
-            <img class="avatarImg" [src]="user.avatar_url === 'null' ? this.DEFAULT_FEMALE_AVATAR : user.avatar_url">
+            <img referrerpolicy="no-referrer" class="avatarImg" [src]="user.avatar_url === 'null' ? this.DEFAULT_FEMALE_AVATAR : user.avatar_url">
             <img class="activity_status"
                 [src]="user.activity_status === true ? this.status_online : this.status_offline">
             <p>{{user.username === 'null' ? 'User' : user.username}}</p>

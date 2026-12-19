@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { Dialog } from '@angular/cdk/dialog';
 import { UserService } from '../../../../services/user-service/user-service';
-import { ProfileInfos } from '../../../../interfaces/interfaces';
+import { DialogMember, ProfileInfos } from '../../../../interfaces/interfaces';
 import { signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -18,17 +18,13 @@ import { SelectAvatarComponent } from '../../../login-register-pages/select-avat
   styleUrl: './own-profile-overview-component.scss',
 })
 export class OwnProfileOverviewComponent {
-  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
-  // readonly profileInfos = signal<ProfileInfos[]>([]);
-  // collectedInfos: any
+  
   readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
-  constructor(@Inject(Dialog) private dialog: Dialog, private userService: UserService, @Inject(DIALOG_DATA) public data: any) {
-    this.OwnProfileInfos = data.ownInfos[0]
-    // console.log('this.data in own profile', this.OwnProfileInfos)
-    // this.getOwnProfileInfos()
-
+  constructor(@Inject(Dialog) private dialog: Dialog, private userService: UserService, @Inject(DIALOG_DATA) public data: DialogMember | undefined) {
+  this.OwnProfileInfos = data?.ownInfos[0]
   }
-  OwnProfileInfos: any
+
+  OwnProfileInfos: ProfileInfos | undefined = undefined
   readonly status_online = '/icons/status_online.svg';
   readonly status_offline = '/icons/status_offline.svg';
   
@@ -44,7 +40,7 @@ export class OwnProfileOverviewComponent {
     if(this.editMode){
 
       const username = this.data?.username ?? '';
-      console.log('username', username)
+      // console.log('username', username)
       this.fullName.setValue(username === null || 'null' ? 'User' : username)
     }
 

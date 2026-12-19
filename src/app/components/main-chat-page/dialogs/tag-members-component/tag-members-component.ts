@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { Inject } from '@angular/core';
-import { signal } from '@angular/core';
+import { signal, Signal } from '@angular/core';
 import { DialogRef } from '@angular/cdk/dialog';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from './../../../../../environment/environment_prod';
@@ -19,10 +19,10 @@ interface ProfileMember {
 
 interface MemberOverviewDialogData {
   title: string;
-  channel: any;
+  channel: Channel | null;
   inputValue: string
   members: ProfileMember[]
-  allchannel: any
+  allchannel: Channel[]
   symbol: string
 }
 
@@ -44,40 +44,39 @@ inputValue = signal('');
   constructor(@Inject(DIALOG_DATA) public channelData: MemberOverviewDialogData, @Inject(DialogRef) public dialogRef: DialogRef<TagMembersComponent>) {
     this.memberWithAvatar.set(channelData.members)
     // this.allMembers.set(channelData.members)
-    console.log('Data from direct message', this.channelData.symbol)
+    // console.log('Data from direct message', this.channelData.symbol)
     this.checkSymbol()
   } 
-  filterResult: any
 
   checkSymbol() {
     // debugger
     if(this.channelData.symbol === '#') {
       this.setChannels()
-      console.log('channels are setted')
+      // console.log('channels are setted')
     }
   }
 
-    filteredChannels: any = computed(() => {
+    filteredChannels: Signal<Channel[]> = computed<Channel[]>(() => {
       const search = this.inputValue().toLowerCase().trim();
-      console.log('channel for Filtering', search);
+      // console.log('channel for Filtering', search);
       const channels = this.allchannels();
       
       if (!search) {
         return channels;
       }
   
-      return channels.filter((channel: any) =>
+      return channels.filter((channel: Channel) =>
         channel.name.toLowerCase().includes(search)
       )
     })
 
-    filteredMembers: any = computed(() => {
+    filteredMembers: Signal<ProfileMember[]> = computed(() => {
       const search = this.inputValue().toLowerCase().trim();
       if(search !== null){
-        console.log('search is not null', search)
+        // console.log('search is not null', search)
       }
     const members = this.memberWithAvatar();
-    console.log('allMembers =====================', this.memberWithAvatar());
+    // console.log('allMembers =====================', this.memberWithAvatar());
 
     if (!search) {
       return members;
@@ -91,7 +90,7 @@ inputValue = signal('');
   setChannels() {
     if(!this.channelData.allchannel) return
     this.allchannels.set(this.channelData.allchannel)
-    console.log('channels are setted 445')
+    // console.log('channels are setted 445')
   }
 
   closeDialog() {
@@ -102,7 +101,7 @@ inputValue = signal('');
     this.inputValue.set(value);
   }
 
-  memberOrChannelFromDialogToInput(memberOrChannel: any) {
+  memberOrChannelFromDialogToInput(memberOrChannel: string) {
     let input = document.getElementById('messageInput') as HTMLTextAreaElement;
     let inputNeutral = document.getElementById('neutralInput') as HTMLTextAreaElement;
     if (!input && !inputNeutral) return
