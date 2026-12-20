@@ -61,8 +61,8 @@ export class MainChatpageComponent {
       });
   }
 
-  readonly status_online = '/icons/status_online.svg';
-  readonly status_offline = '/icons/status_offline.svg';
+  readonly status_online = './icons/status_online.svg';
+  readonly status_offline = './icons/status_offline.svg';
   fillTreadsSignal() {
     this.threadsComponent.set('threadsComponent');
   }

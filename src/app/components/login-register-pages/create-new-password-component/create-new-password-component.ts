@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
+import { supabaseClient } from '../../../services/supabase.client';
 
 @Component({
   selector: 'app-create-new-password-component',
@@ -11,7 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
   styleUrl: './create-new-password-component.scss',
 })
 export class CreateNewPasswordComponent {
-supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+supabase = supabaseClient
 passwordfilled = false
   
 constructor() {

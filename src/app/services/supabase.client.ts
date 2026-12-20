@@ -5,5 +5,11 @@ import { environment } from '../../environment/environment';
 
 export const supabaseClient = createClient(
   environment.supabaseUrl,
-  environment.supabasePublishKey
+  environment.supabasePublishKey,
+  {
+    auth: {
+      flowType: 'pkce',
+      detectSessionInUrl: true,
+    },
+  }
 );

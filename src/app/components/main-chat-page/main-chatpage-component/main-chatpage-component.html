@@ -22,7 +22,7 @@
             <img referrerpolicy="no-referrer" [src]="(userService.currentUser()?.avatar_url)">
             <img [src]="(userService.currentUser()?.activity_status === true ? this.status_online : this.status_offline)">
             <img src="./icons/settingsArrowDown.svg">
-            <img src="/icons/arrowDownLila.svg">
+            <img src="./icons/arrowDownLila.svg">
         </div>
     </div>
     <div class="mainChatArea" [style.--step]="openthreadsComponent() ? 2 : (mobileChoosen() ? 1 : 0)">

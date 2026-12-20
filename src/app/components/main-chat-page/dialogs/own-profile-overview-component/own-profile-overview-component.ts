@@ -19,14 +19,14 @@ import { SelectAvatarComponent } from '../../../login-register-pages/select-avat
 })
 export class OwnProfileOverviewComponent {
   
-  readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
+  readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
   constructor(@Inject(Dialog) private dialog: Dialog, private userService: UserService, @Inject(DIALOG_DATA) public data: DialogMember | undefined) {
   this.OwnProfileInfos = data?.ownInfos[0]
   }
 
   OwnProfileInfos: ProfileInfos | undefined = undefined
-  readonly status_online = '/icons/status_online.svg';
-  readonly status_offline = '/icons/status_offline.svg';
+  readonly status_online = './icons/status_online.svg';
+  readonly status_offline = './icons/status_offline.svg';
   
 
   closeDialog() {

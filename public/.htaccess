@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /angular-projects/
+
+# Existierende Dateien/Ordner (JS, CSS, Bilder) normal ausliefern
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Alles andere an Angular weitergeben
+RewriteRule ^ index.html [L]

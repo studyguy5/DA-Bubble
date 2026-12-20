@@ -1,10 +1,12 @@
-import { Component, signal, WritableSignal } from '@angular/core';
+import { Component, OnDestroy, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { Router, ActivatedRoute } from '@angular/router';
 import { supabaseClient } from '../../../services/supabase.client';
+import { AuthChangeEvent, Session } from '@supabase/supabase-js';
+
 
 @Component({
   selector: 'app-login-mask-component',
@@ -12,16 +14,22 @@ import { supabaseClient } from '../../../services/supabase.client';
   templateUrl: './login-mask-component.html',
   styleUrl: './login-mask-component.scss',
 })
-export class LoginMaskComponent {
+export class LoginMaskComponent implements OnDestroy {
   supabase = supabaseClient
   loginGroup = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
   });
-
+private authListener;
 
   constructor(private readonly router: Router) {
+    this.authListener = this.supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session) this.router.navigate(['home']);
+    }).data.subscription;
+  }
 
+  ngOnDestroy(): void {
+    this.authListener?.unsubscribe();
   }
 
   resetFeedback() {
@@ -94,7 +102,7 @@ async signInWithGoogle() {
  const error = await this.supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: 'http://localhost:4200/home',
+      redirectTo: document.baseURI,
     }
   })
   if (error){

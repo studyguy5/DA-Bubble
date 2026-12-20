@@ -5,6 +5,7 @@ import { createClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { signal } from '@angular/core';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
+import { supabaseClient } from '../../../services/supabase.client';
 
 
 @Component({
@@ -14,7 +15,7 @@ import { Dialog, DialogRef } from '@angular/cdk/dialog';
   styleUrl: './select-avatar-component.scss',
 })
 export class SelectAvatarComponent {
-supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+supabase = supabaseClient
 path: string
 userFeedback = signal(false)
 userFeedbackEdit = signal(false)

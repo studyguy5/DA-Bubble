@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { ReactiveFormsModule } from '@angular/forms';
 import { signal } from '@angular/core';
+import { supabaseClient } from '../../../services/supabase.client';
 
 
 @Component({
@@ -15,7 +16,7 @@ import { signal } from '@angular/core';
 export class ResetPasswordWithEmailComponent {
 disableButton = true
 input:any
-supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+supabase = supabaseClient
 userFeedback = signal(false)
   constructor() {
 

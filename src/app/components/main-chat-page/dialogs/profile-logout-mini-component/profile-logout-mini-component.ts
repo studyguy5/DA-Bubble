@@ -7,6 +7,7 @@ import { createClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { signal } from '@angular/core';
 import { ProfileInfos } from '../../../../interfaces/interfaces';
+import { supabaseClient } from '../../../../services/supabase.client';
 
 @Component({
   selector: 'app-profile-logout-mini-component',
@@ -20,7 +21,7 @@ export class ProfileLogoutMiniComponent {
     // this.userService = userService
   } 
 
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
   readonly profileInfos = signal<ProfileInfos[]>([]);
   collectedInfos:ProfileInfos[] = []
   ownData: ProfileInfos[] = []

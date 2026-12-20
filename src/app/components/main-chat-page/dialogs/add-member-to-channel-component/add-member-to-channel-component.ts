@@ -5,6 +5,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { ChangeDetectorRef } from '@angular/core';
 import { Channel, Members, User } from '../../../../interfaces/interfaces';
+import { supabaseClient } from '../../../../services/supabase.client';
 
 
 export interface AddMemberToChannelDialogData {
@@ -20,7 +21,7 @@ type MemberSearchResult = Pick<User, 'uuid' | 'username' | 'avatar_url'>;
   styleUrl: './add-member-to-channel-component.scss',
 })
 export class AddMemberToChannelComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
   memberList = new FormControl();
   
   constructor(@Inject(DIALOG_DATA) public data: AddMemberToChannelDialogData, @Inject(DialogRef) public dialogRef: DialogRef<AddMemberToChannelComponent>

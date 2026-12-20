@@ -75,6 +75,11 @@ export class UserChatThreadService {
   }
 
   async pullThreadMessagesForReplies() {
+    const threadId = this.selectedThreadId();
+  if (!threadId) {
+    this.replies.set([]);
+    return;
+  }
     const { data, error } = await this.supabase
       .from('messages')
       .select('uuid, chat_room_id, author_id, content, created_at, parent_message_id')
@@ -88,6 +93,8 @@ export class UserChatThreadService {
       // console.log('Messages fetched successfully:', data);
     }
   }
+
+  
 
   async pullAllThreadMessages(chat_room_id?: string) {
     if (!chat_room_id) {

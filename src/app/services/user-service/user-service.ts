@@ -254,8 +254,8 @@ export class UserService {
       .select('*')
       .in('uuid', this.chat_room_id)
       .eq('message_type', 'private') // in chat_rooms die private chat_rooms finden
-    if (roomIdError) {}
-    return
+    if (roomIdError || !chatRoom) return
+    return chatRoom.map(room => room.uuid)
   }
 
   async getTheMessagesFromSelectedPrivateRoom(chatRoom: string[]) {

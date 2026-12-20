@@ -25,4 +25,19 @@ export class EditMessageService {
       // console.log('Message updated successfully:', data);
     }
   }
+
+
+  async deleteMessage(messageId: string) {
+    const { data, error } = await this.supabase
+      .from('messages')
+      .delete()
+      .eq('uuid', messageId)
+      .select('uuid, chat_room_id, author_id, content, created_at, parent_message_id')
+      .single();
+    if (error) {
+      console.error('Error deleting message:', error);
+    } else {
+      // console.log('Message deleted successfully:', data);
+    }
+  }
 }

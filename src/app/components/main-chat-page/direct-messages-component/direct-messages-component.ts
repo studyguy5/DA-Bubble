@@ -41,7 +41,7 @@ interface ProfileMember {
 export class DirectMessagesComponent {
 
   private dialogRef = inject(DialogRef, { optional: true });
-  readonly DEFAULT_MALE_AVATAR = '/images/male_Avatar1.svg';
+  readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
 
   @Input() selectUserFromDialog: (user: User) => void = () => { };
   @ViewChild('addMemberDiv', { static: false }) anchorDiv!: ElementRef;
@@ -754,6 +754,12 @@ export class DirectMessagesComponent {
       alert('Message cannot be empty');
       return;}
     this.editMessageService.pushEditedMessage(messageId, input.value.trim())
+    this.showMessagesFromSelectedChannelOrUser()
+    this.closeEditMessageBox(event)
+  }
+
+  deleteMessage(messageId: string, event: MouseEvent){
+    this.editMessageService.deleteMessage(messageId)
     this.showMessagesFromSelectedChannelOrUser()
     this.closeEditMessageBox(event)
   }

@@ -5,6 +5,7 @@ import { environment } from '../../../../../environment/environment_prod';
 import { UserService } from '../../../../services/user-service/user-service';
 import { Dialog } from '@angular/cdk/dialog';
 import { ChannelMember, Members, User } from '../../../../interfaces/interfaces';
+import { supabaseClient } from '../../../../services/supabase.client';
 
 interface InviteMemberDialogData {
   title: string;
@@ -18,7 +19,7 @@ interface InviteMemberDialogData {
   styleUrl: './invite-member-component.scss',
 })
 export class InviteMemberComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
   data: InviteMemberDialogData;
   active = false;
   inputActive = true;

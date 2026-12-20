@@ -7,6 +7,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from './../../../../../environment/environment_prod';
 import { computed } from '@angular/core';
 import { UserService } from '../../../../services/user-service/user-service';
+import { supabaseClient } from '../../../../services/supabase.client';
 
 import { I } from '@angular/cdk/keycodes';
 import { Channel } from '../../../../interfaces/interfaces';
@@ -35,7 +36,7 @@ interface MemberOverviewDialogData {
   styleUrl: './tag-members-component.scss',
 })
 export class TagMembersComponent {
-supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+supabase = supabaseClient
 memberWithAvatar = signal<ProfileMember[]>([])
 // allMembers = signal<ProfileMember[]>([])
 allchannels = signal<Channel[]>([])

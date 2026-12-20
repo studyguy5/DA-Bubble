@@ -5,6 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../environment/environment_prod';
 import { InviteMemberComponent } from '../../dialogs/invite-member-component/invite-member-component';
+import { supabaseClient } from '../../../../services/supabase.client';
 
 interface CreateChannelDialogData {
   title: string;
@@ -16,7 +17,7 @@ interface CreateChannelDialogData {
   styleUrl: './create-channel-component.scss',
 })
 export class CreateChannelComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+ supabase = supabaseClient
   
   constructor(@Inject(DIALOG_DATA) public data: CreateChannelDialogData,@Inject(DialogRef) private readonly dialogRef: DialogRef<CreateChannelComponent>, 
   @Inject(Dialog) private readonly ref: Dialog) {

@@ -282,7 +282,7 @@
                         </svg>
 
                         <div class="deleteSaveButtons">
-                            <button class="editMessageCancel">Löschen</button>
+                            <button (click)="deleteMessage(message.uuid, $event)" class="editMessageCancel">Löschen</button>
                             <button (click)="pusheditedMessageAndPush(message.uuid, $event)"
                                 class="editMessageSave">Speichern</button>
                         </div>
@@ -448,7 +448,7 @@
                         </svg>
 
                         <div class="deleteSaveButtons">
-                            <button class="editMessageCancel">Löschen</button>
+                            <button (click)="deleteMessage(message.uuid, $event)" class="editMessageCancel">Löschen</button>
                             <button (click)="pusheditedMessageAndPush(message.uuid, $event)"
                                 class="editMessageSave">Speichern</button>
                         </div>

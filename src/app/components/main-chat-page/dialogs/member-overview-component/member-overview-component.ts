@@ -10,13 +10,7 @@ import { ViewChild } from '@angular/core';
 import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
 import { Overlay } from '@angular/cdk/overlay';
 import { UserService } from '../../../../services/user-service/user-service';
-
-
-// export interface MemberOverviewDialogData {
-//   user_id: string;
-//   chat_room_id: string;
-//   avatar_url: string;
-// }
+import { supabaseClient } from '../../../../services/supabase.client';
 
 interface MemberOverviewDialogData {
   title: string;
@@ -38,7 +32,7 @@ interface ProfileMember {
   styleUrl: './member-overview-component.scss',
 })
 export class MemberOverviewComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
   @ViewChild('addMemberAnchor', { static: false }) addMemberAnchor!: ElementRef;
   members = signal<ProfileMember[]>([])
   memberWithAvatar = signal<ProfileMember[]>([])
@@ -61,8 +55,8 @@ export class MemberOverviewComponent {
   )
 );
 
-  readonly status_online = '/icons/status_online.svg';
-  readonly status_offline = '/icons/status_offline.svg';
+  readonly status_online = './icons/status_online.svg';
+  readonly status_offline = './icons/status_offline.svg';
   owner = signal<ProfileMember | null>(null)
   getOwner() {
     let currentUser = this.supabase.auth.getSession()

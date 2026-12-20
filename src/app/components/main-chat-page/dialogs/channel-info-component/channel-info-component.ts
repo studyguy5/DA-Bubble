@@ -10,6 +10,7 @@ import { environment } from '../../../../../environment/environment_prod';
 import { effect } from '@angular/core';
 import { AddMemberToChannelComponent } from '../add-member-to-channel-component/add-member-to-channel-component';
 import { ProfileOverviewComponent } from '../profile-overview-component/profile-overview-component';
+import { supabaseClient } from '../../../../services/supabase.client';
 export interface ChannelInfoDialogData {
   title: string;
   channel: Channel;
@@ -23,7 +24,7 @@ export interface ChannelInfoDialogData {
   styleUrl: './channel-info-component.scss',
 })
 export class ChannelInfoComponent {
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
   channel = signal<Channel | null>(null);
   membersWithAvatarForDialog = signal<any>(null);
   constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>,@Inject(Dialog) private dialog: Dialog,) {

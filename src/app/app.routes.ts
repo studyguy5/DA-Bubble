@@ -15,6 +15,7 @@ export const routes: Routes = [
         path: '',
         component: LoginRegisterPageComponent,
         children: [
+            { path: '', redirectTo: 'login', pathMatch: 'full' },
             {
                 path: 'login',
                 component: LoginMaskComponent
