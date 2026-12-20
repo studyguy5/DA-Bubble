@@ -17,8 +17,7 @@
                 <hr>
             </div>
             <div [class.foreignMessage]="message.author_id !== userService.ownMessage()"
-                class="messageReactionsAndProfileWrapperSearchMode" (click)="redirectToChannelOrPrivateRoom(message)">
-    
+                class="messageReactionsAndProfileWrapperSearchMode" (click)="redirectToChannelOrPrivateRoom(message)">    
                 <div class="ProfileNameMessageReactionBox">
                     <div [class.foreignMessage]="message.author_id !== userService.ownMessage()" class="nameAndTimeBox">
     
@@ -48,7 +47,6 @@
                         }
     
                     </div>
-    
                 </div>
                 <div class="AvatarBox">
                     <img referrerpolicy="no-referrer"
@@ -60,18 +58,6 @@
         </div>
         }
     </div>
-    <!-- <div class="mobileCommonSearchBarResults">
-            <div class="mobileCommonSearchBarResultsHeader">
-                <p>Results</p>
-            </div>
-            <div class="mobileCommonSearchBarResultsContent">
-                @for(message of allMessagesForSearchingMobile(); track message){
-                <div class="mobileCommonSearchBarResultsContentItem">
-                    <p>{{message}}</p>
-                </div>
-                }
-            </div>
-        </div> -->
     }@else if(searchedMembers){
         <div class="searchResultsMobileWrapper">
         @for (member of searchedMembers; track member.uuid) {
@@ -169,7 +155,6 @@
         }
         }
         }
-
     </div>
     }
     <div (click)="openDevSpace(true)" class="editsquareMobile">

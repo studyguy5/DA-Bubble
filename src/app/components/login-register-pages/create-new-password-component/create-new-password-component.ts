@@ -13,7 +13,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 export class CreateNewPasswordComponent {
 supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
 passwordfilled = false
-  constructor() {
+  
+constructor() {
 
   }
 
@@ -22,8 +23,9 @@ passwordfilled = false
     passwordConfirm: new FormControl('', [Validators.required, Validators.minLength(8)]),
   })
   passwordChanged = false
-  startPasswordRecovery() {
-    
+
+
+  startPasswordRecovery() { 
     const data = this.supabase.auth.onAuthStateChange(async (event) => {
       if (event === 'PASSWORD_RECOVERY') {
         const { error } = await this.supabase.auth.updateUser({ password: 'new-password' });
@@ -49,12 +51,4 @@ passwordfilled = false
       this.passwordfilled = false
     }
   }
-
-  // FeedbackTrigger() {
-  //   this.passwordChanged = !this.passwordChanged
-  //   setTimeout(() => {
-  //     this.passwordChanged = !this.passwordChanged
-  //     console.log('reset')
-  //   }, 2500);
-  // }
 }

@@ -27,16 +27,13 @@ export class MainChatpageComponent {
   dm = viewChild(DirectMessagesComponent)
   @ViewChild(ChannelUserSelectionComponent) channelUserSelection!: ChannelUserSelectionComponent;
   @ViewChild('profileLogoutMiniMenu', { static: false }) profileLogoutMiniMenu!: Element;
-
   public directChat = inject(UserChatThreadService)
-
   userService = inject(UserService);
 
   selectedUser = signal<User | null>(null);
   selectedChannel = signal<Channel | null>(null);
   mobileChoosen = signal(false)
   selectSlideToLeft = signal(false)
-
 
   threadsComponent = signal<string | null>(null);
   openthreadsComponent = signal<boolean>(false);
@@ -48,12 +45,10 @@ export class MainChatpageComponent {
     private userChatThreadService: UserChatThreadService,
     private breakpointObserver: BreakpointObserver
   ) {
-
     this.document = document;
     this.addBodyClassForMain();
     this.fillTreadsSignal();
     effect(() => {
-      // console.log('threadsComponent signal value from parent', this.openthreadsComponent())
       this.userService.currentUser()
     })
 
@@ -70,7 +65,6 @@ export class MainChatpageComponent {
   readonly status_offline = '/icons/status_offline.svg';
   fillTreadsSignal() {
     this.threadsComponent.set('threadsComponent');
-    // console.log('threadsComponent signal value from parent', this.threadsComponent())
   }
 
   addBodyClassForMain() {
@@ -79,10 +73,8 @@ export class MainChatpageComponent {
   }
 
   async ngOnInit() {
-    // debugger;
     this.userService.currenTUser();
     let currentUser = await this.userService.getCurrentSignedInUser();
-    // console.log('current user', currentUser)
     this.userService.currentUser.set(currentUser ?? null);
     this.changeDetectorRef.detectChanges();
   }
@@ -96,41 +88,41 @@ export class MainChatpageComponent {
       this.directChat.userChat.set([]);
     } else {
       this.devSpaceChannel.set(choise);
-      // console.log('choise', choise)
     }
   }
 
 
   checkSpaceForThreads(id: string) {
-    // let id = this.threadId()
     if (document.querySelector('app-channel-user-selection-component')?.clientWidth !== 0) {
       this.directChat.selectedThreadId.set(id!)
       this.directChat.pullThreadMessagesForReplies()
       const dialogRef = this.dialog.open(DirectMessagesComponent,
-        {
-          width: '600px',
+        { width: '600px',
           height: '80vh',
           panelClass: 'thread-dialog',
           data: {
-            chat: this.directChat.replies()
-          },
+            chat: this.directChat.replies()},
           id: 'thread-dialog',
           hasBackdrop: true,
           autoFocus: true,
           positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically()
         })
-      dialogRef.componentRef?.setInput('mode', 'thread');
-      dialogRef.componentRef?.setInput('threadsComponent', 'threadsComponent');
-      dialogRef.componentRef?.setInput('selectedChannel', this.selectedChannel());
-      dialogRef.componentRef?.setInput('selectedUser', this.selectedUser());
+      this.pushNeededReferences(dialogRef)
     } else {
       this.threadsComponent.set('threadsComponent');
       this.openthreadsComponent.set(true)
     }
   }
 
-  unselectMemberAndChannel() {
+  pushNeededReferences(dialogRef: DialogRef<unknown, DirectMessagesComponent>) {
+    dialogRef.componentRef?.setInput('mode', 'thread');
+    dialogRef.componentRef?.setInput('threadsComponent', 'threadsComponent');
+    dialogRef.componentRef?.setInput('selectedChannel', this.selectedChannel());
+    dialogRef.componentRef?.setInput('selectedUser', this.selectedUser());
+  }
 
+
+  unselectMemberAndChannel() {
     let allMembers = document.querySelectorAll('.member') as NodeListOf<HTMLDivElement>;
     let allChannels = document.querySelectorAll('.channel') as NodeListOf<HTMLDivElement>;
     if (allChannels) {
@@ -151,10 +143,8 @@ export class MainChatpageComponent {
   getChoiceFromSelectionComponent(selectedUser: User) {
     this.selectedUser.set(selectedUser);
     this.selectedChannel.set(null);
-    // this.mobileChoosen.set(true)
     this.onMobileChoosen(true)
     this.onSelectSlideToLeft(true)
-    // console.log('mobile choosen signal empfangen', this.mobileChoosen());
   }
 
   onMobileChoosen(choosen: boolean) {
@@ -165,12 +155,6 @@ export class MainChatpageComponent {
     this.selectSlideToLeft.set(choosen)
   }
 
-  // selectSlideToLeft(choosen: boolean) {
-  //   this.onSelectSlideToLeft.emit(choosen)
-  //   this.onMobileChoosen.emit(choosen)
-  // }
-
-
 
   slideBackToSelectWindow() {
     let choosen = false;
@@ -178,9 +162,11 @@ export class MainChatpageComponent {
     this.selectSlideToLeft.set(choosen)
   }
 
+
   onOpenMobileThreadsComponent(open: boolean) {
     this.openthreadsComponent.set(open)
   }
+
 
   getChoiceFromChannelSelectionComponent(selectedChannel: Channel) {
     this.selectedChannel.set(selectedChannel);
@@ -190,7 +176,6 @@ export class MainChatpageComponent {
 
 
   selectUserFromDialog(user: User) {
-    // console.log('incoming user', user)
     if (!this.channelUserSelection) return
     this.channelUserSelection.selectUserAndEmitToParentComponent(user, event);
   }
@@ -198,49 +183,43 @@ export class MainChatpageComponent {
 
   openProfileLogoutMiniMenu() {
     let isMobile = window.innerWidth <= 350;
-    let dynamicOffset = isMobile  ? -250 : -270;
+    let dynamicOffset = isMobile ? -250 : -270;
     this.dialog.open(ProfileLogoutMiniComponent,
-      
       {
         positionStrategy: this.overlay.position()
-        .flexibleConnectedTo(this.profileLogoutMiniMenu)
-        .withPositions([{
-          originX: 'center',
-          originY: 'center',
-          overlayX: 'start',
-          overlayY: 'top',
-          offsetY: 30,
-          offsetX: dynamicOffset,
-            }]).withViewportMargin(35)
-            .withPush(false),
-          width: '282px',
-          minWidth: '282px',
-          height: '181px',
-          panelClass: 'profileLogoutMiniDialog',
-          data: {
-            title: 'profileLogoutMiniDialog'
-          },
-        }
-      )
+          .flexibleConnectedTo(this.profileLogoutMiniMenu)
+          .withPositions([{
+            originX: 'center',
+            originY: 'center',
+            overlayX: 'start',
+            overlayY: 'top',
+            offsetY: 30,
+            offsetX: dynamicOffset,
+          }]).withViewportMargin(35)
+          .withPush(false),
+        width: '282px',
+        minWidth: '282px',
+        height: '181px',
+        panelClass: 'profileLogoutMiniDialog',
+        data: {
+          title: 'profileLogoutMiniDialog'
+        },
+      }
+    )
   }
 
   async searchForTextMessagesInChannelsAndPrivateMessages() {
     let input: HTMLInputElement | null = document.querySelector('#devSearch')
     if (input?.value.trim() === '' || input?.value === undefined || input.value === null || input.value === ' ') return
     if (input.value.trim().length > 2) {
-      // console.log('input.value', input.value)
       const allMessages = await this.userChatThreadService.getAllMessagesForSearchingPuropose();
       allMessages?.forEach((message: Message) => {
         if (message.content.toLowerCase().includes(input.value.trim().toLowerCase())) {
           this.directChat.userChat.set([...this.messagesForSearching(), message])
         }
       })
-
     } else if (input.value.trim().length < 3) {
       this.dm()?.showMessagesFromSelectedChannelOrUser()
-
-
     }
-
   }
 }

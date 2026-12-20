@@ -17,10 +17,12 @@ export class EmojiPickerComponent {
   }
   
   
-  ngAfterViewInit() {
-    document.querySelector('emoji-picker')?.addEventListener('emoji-click', event => console.log(event.detail));
+  // ngAfterViewInit() {
+  //   document.querySelector('emoji-picker')?.addEventListener('emoji-click', event => 
+  //     // console.log(event.detail)
+  //   );
     
-  }
+  // }
   selectEmoji(event: CustomEvent) {
     let emojiDiv = (event as CustomEvent).detail
     // console.log(emojiDiv.innerText);

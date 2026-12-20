@@ -29,25 +29,16 @@ userFeedback = signal(false)
     return regex.test(value.trim()) && this.input.value.length > 5 ? this.disableButton = false : this.disableButton = true;
 }
 
-  
-
 
   resetPasswordGroup = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.minLength(8)]),
   })
 
   async catchEmailAndSendResetLink(email: { value: string }) {
-  //   const { data, error } = await this.supabase.auth.resetPasswordForEmail(email.value, {
-  //   redirectTo: 'http://localhost:4200/create-new-password',
-  // })
     this.userFeedback.set(true)
-    // console.log('this.userFeedback', this.userFeedback())
     setTimeout(() => {
       this.userFeedback.set(false)
-      // console.log('this.userFeedback', this.userFeedback())
     }, 3000);
   }
 
-  
-  // Schritt 2 (auf der update-password-Seite)
 }

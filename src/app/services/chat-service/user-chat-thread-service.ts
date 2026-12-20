@@ -90,6 +90,10 @@ export class UserChatThreadService {
   }
 
   async pullAllThreadMessages(chat_room_id?: string) {
+    if (!chat_room_id) {
+      this.allReplies.set([]);
+      return;
+    }
     const { data, error } = await this.supabase
       .from('messages')
       .select('uuid, chat_room_id, author_id, content, created_at, parent_message_id')

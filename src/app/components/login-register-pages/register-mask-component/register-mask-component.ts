@@ -17,11 +17,10 @@ export class RegisterMaskComponent {
   supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   registerGroup = new FormGroup({
     fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    email: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    email: new FormControl('', [Validators.required, Validators.minLength(8), Validators.email, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
     acceptTerms: new FormControl(false, [Validators.requiredTrue]),
   });
-  // private router = Inject(Router)
 
 
   constructor(private readonly router: Router) {
@@ -32,46 +31,21 @@ export class RegisterMaskComponent {
     const fullName = this.registerGroup.getRawValue().fullName || '';
     const email = this.registerGroup.getRawValue().email || '';
     const password = this.registerGroup.getRawValue().password || '';
-    // console.log('ausgeloggte UserDaten', fullName, email, password);
-    
     const { data, error } = await this.supabase.auth.signUp(
-      {
-        email: email,
-        password: password,
-        // options: {
-        //   emailRedirectTo: 'http://localhost:4200/verify-email',
-        // },
-      }
-
-    );
-    
+      { email: email, password: password,});
     if (error || !data) {
-      // console.log(error);
-      throw error
-    }
+      throw error}
     let user = data.user;
     if(!user) return
     const { error: profilError } = await this.supabase
       .from('profiles')
       .update(
-          {
-            username: fullName,
-          }
-        
-      )
+          { username: fullName })
       .eq('uuid', user.id)
-
     if (profilError) {
-      // console.log(profilError);
-      throw profilError
-    }
-
-
+      throw profilError}
     if (data) {
-      // console.log('successfully created account', data);
-      await this.router.navigateByUrl('selectAvatar');
-    }
-
+      await this.router.navigateByUrl('selectAvatar');}
   }
 
 
