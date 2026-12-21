@@ -59,7 +59,6 @@ export class InviteMemberComponent {
   createChannelAndInviteMembers() {
     let options = document.querySelectorAll('.inviteMemberOptions  input[type="radio"]:checked') as NodeListOf<HTMLInputElement>;
     if (options.length === 0) {
-      // console.log('No option selected');
       return;
     }
     if (options[0].value === 'welcomeChannel') {
@@ -89,8 +88,6 @@ export class InviteMemberComponent {
         this.user.set(await this.userService.getAllUsers());
       }
       this.filteredUsers = this.user()?.filter((user: User) => user.username.toLowerCase().includes(this.searchInput!.value.toLowerCase()));
-
-      // console.log('filteredUsers', this.filteredUsers)
       this.open.set(true);
     }
   }
@@ -107,9 +104,7 @@ export class InviteMemberComponent {
       })
       .select()
       .single()
-    // console.log('channel', channel)
     if (!channel.data || channel.error) {
-      // console.log('channel.data', channel.data, 'channel.error', channel.error)
       return
     }
     let specificMembers = this.selectedUsers.map((user) => ({
@@ -124,17 +119,13 @@ export class InviteMemberComponent {
       .from('chat_room_members')
       .insert(specificMembers) // hier werden die mitlgieder in die neue Tabelle eingefügt, damit sie mitlgied des neuen Channels werden
       .select()
-
-    // console.log('data', data, 'error', error)
     if (!data || error) {
-      // console.log('data', data, 'error', error)
       return
     }
     if (!error) this.dialog.closeAll();
   }
 
   async pushDataIntoSupabase() {
-    // console.log('channelName', this.data.channelName, 'channelDescription', this.data.channelDescription)
     const channel = await this.supabase
       .from('chat_rooms')
       .insert({
@@ -146,20 +137,15 @@ export class InviteMemberComponent {
       })
       .select()
       .single()
-    // console.log('channel', channel)
     if (!channel.data || channel.error) {
-      // console.log('channel.data', channel.data, 'channel.error', channel.error)
       return
     }
-
-    //holt alle Mitglieder der Welcome-Channel, um sie dann unten zu benutzen
     const { data: memberData, error: memberError } = await this.supabase
       .from('chat_rooms')
       .select('name, uuid, chat_room_members!inner(chat_room_id, user_id, role)')
       .eq('name', 'Welcome-Channel')
       .single()
     if (!memberData || memberError) {
-      // console.log('memberData', memberData, 'memberError', memberError)
       return
     }
 
@@ -173,16 +159,11 @@ export class InviteMemberComponent {
       chat_room_id: channel.data.uuid,
 
     }))
-    // console.log('members', members)
-    // console.log('ownId', this.data.userId)
     const { data, error } = await this.supabase
       .from('chat_room_members')
       .insert(members) // hier werden die mitlgieder in die neue Tabelle eingefügt, damit sie mitlgied des neuen Channels werden
       .select()
-
-    // console.log('data', data, 'error', error)
     if (!data || error) {
-      // console.log('data', data, 'error', error)
       return
     }
     if (!error){
@@ -196,9 +177,6 @@ export class InviteMemberComponent {
 
   selectedUsers: User[] = [];
   selectUser(user: User) {
-    // debugger;
-    // console.log('user ausgewählt', user)
-
     this.searchInput!.value = '';
     this.searchInput?.focus();
     this.isSelected = true;

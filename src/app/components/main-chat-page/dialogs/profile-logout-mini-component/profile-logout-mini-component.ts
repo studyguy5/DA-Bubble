@@ -47,12 +47,9 @@ export class ProfileLogoutMiniComponent {
     async getOwnProfileInfos() {
       const { data, error } = await this.supabase.auth.getUser()
       if (!data || error) return
-  
-      // console.log('this.profileInfos', this.profileInfos)
       const allProfiles = (await this.userService.getAllUsers()) ?? []
       this.collectedInfos = allProfiles?.filter((profile) => profile.uuid === data.user.id)
       this.profileInfos.set(this.collectedInfos)
-      // console.log('profileInfos', this.profileInfos())
       return this.profileInfos ?? []
     }
 

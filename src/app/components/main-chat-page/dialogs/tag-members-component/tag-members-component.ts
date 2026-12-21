@@ -38,34 +38,25 @@ interface MemberOverviewDialogData {
 export class TagMembersComponent {
 supabase = supabaseClient
 memberWithAvatar = signal<ProfileMember[]>([])
-// allMembers = signal<ProfileMember[]>([])
 allchannels = signal<Channel[]>([])
-inputValue = signal('');
-// filteredMembers = signal<ProfileMember[]>([])
+inputValue = signal('')
   constructor(@Inject(DIALOG_DATA) public channelData: MemberOverviewDialogData, @Inject(DialogRef) public dialogRef: DialogRef<TagMembersComponent>) {
     this.memberWithAvatar.set(channelData.members)
-    // this.allMembers.set(channelData.members)
-    // console.log('Data from direct message', this.channelData.symbol)
     this.checkSymbol()
   } 
 
   checkSymbol() {
-    // debugger
     if(this.channelData.symbol === '#') {
       this.setChannels()
-      // console.log('channels are setted')
     }
   }
 
     filteredChannels: Signal<Channel[]> = computed<Channel[]>(() => {
       const search = this.inputValue().toLowerCase().trim();
-      // console.log('channel for Filtering', search);
       const channels = this.allchannels();
-      
       if (!search) {
         return channels;
       }
-  
       return channels.filter((channel: Channel) =>
         channel.name.toLowerCase().includes(search)
       )
@@ -74,15 +65,11 @@ inputValue = signal('');
     filteredMembers: Signal<ProfileMember[]> = computed(() => {
       const search = this.inputValue().toLowerCase().trim();
       if(search !== null){
-        // console.log('search is not null', search)
       }
     const members = this.memberWithAvatar();
-    // console.log('allMembers =====================', this.memberWithAvatar());
-
     if (!search) {
       return members;
     }
-
     return members.filter(member =>
       member.username.toLowerCase().includes(search)
     )
@@ -91,7 +78,6 @@ inputValue = signal('');
   setChannels() {
     if(!this.channelData.allchannel) return
     this.allchannels.set(this.channelData.allchannel)
-    // console.log('channels are setted 445')
   }
 
   closeDialog() {

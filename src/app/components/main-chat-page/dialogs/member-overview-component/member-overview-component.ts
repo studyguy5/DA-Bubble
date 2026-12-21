@@ -44,7 +44,6 @@ export class MemberOverviewComponent {
   this.memberWithAvatar.set(this.channelData.members)
   this.getOwner()
   effect(() => {
-    // console.log('members =====??????', this.channelData.members)
     
   })
   }
@@ -61,9 +60,7 @@ export class MemberOverviewComponent {
   getOwner() {
     let currentUser = this.supabase.auth.getSession()
     currentUser.then((data) => {
-      // console.log('currentUser', data.data?.session?.user?.id)
       this.owner.set(this.channelData.members.find((member) => member.uuid == data.data?.session?.user?.id) ?? null)
-      // console.log('owner', this.owner)
     })
   }
   
@@ -73,32 +70,11 @@ export class MemberOverviewComponent {
   }
   rightProfile: ProfileMember | undefined
   async openProfileOverviewDialog(member_uuid: string) {
-      // const channel = this.selectedChannel();
-      // if (!channel) {
-      //   console.warn('Kein Channel ausgewählt – Dialog wird nicht geöffnet.');
-      //   return;
-      // }
-      // debugger;
       let memberData = this.memberWithAvatar()
       this.rightProfile = memberData.find((item) => 
       item.uuid == member_uuid
       )
-      // console.log('memberData', memberData)
       this.dialog.open(ProfileOverviewComponent,
-        // {
-        //   positionStrategy: this.overlay.position()
-        //     .flexibleConnectedTo(this.anchorDiv)
-        //     .withPositions([{
-        //       originX: 'center',
-        //       originY: 'center',
-        //       overlayX: 'end',
-        //       overlayY: 'bottom',
-        //       offsetY: 0,
-        //       offsetX: 20
-        //     }])
-        //     // .withFlexibleDimensions(true)
-        //     // .withViewportMargin(0)
-        //     .withPush(true),
         {
           width: '500px',
           minHeight: '405px',
@@ -117,11 +93,6 @@ export class MemberOverviewComponent {
     }
 
     openAddMemberToChannelDialog() {
-    // //  const channel = this.selectedChannel();
-    //       if (!channel) {
-    //         return;
-    //       }
-    // console.log('this diolog is open')
           this.dialog.open(AddMemberToChannelComponent,
       
             {

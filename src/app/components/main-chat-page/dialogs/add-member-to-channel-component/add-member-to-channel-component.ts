@@ -56,20 +56,15 @@ export class AddMemberToChannelComponent {
     }
 
     this.searchInput = input.value;
-    // console.log(this.searchInput.value);
     const data = await this.memberListHelperFunction()
     const term = input.value.toLowerCase();
     this.filterResult = (data ?? []).filter((item) => item.username.toLowerCase().includes(term))
-    // debugger;
     if (this.filterResult.length > 0 && this.searchInput.valueOf().length > 0) {
       this.open = true;
-      // this.cd.detectChanges()
     } else if(this.searchInput.valueOf().length == 0) {
       this.open = false
       this.cd.detectChanges()
     }
-    // this.cd.detectChanges()
-    // console.log('memberList', this.filterResult);
     return this.filterResult && this.open
   }
 
@@ -84,20 +79,15 @@ export class AddMemberToChannelComponent {
   members: Members[] = []
   memberfit: boolean = false
   selectMemberToAdd(member: MemberSearchResult) {
-    // console.log(member);
     let input = document.querySelector('.memberInputField') as HTMLInputElement
-    // input.style.display = 'none'
     let memberList = document.querySelector('.MemberDropdownList') as HTMLInputElement
     this.open = false
     this.members.push(member as Members)
-
     let choosenMemberName = document.querySelectorAll('.selectedMembers') as NodeListOf<HTMLDivElement>;
     if (choosenMemberName.length > 0) {
       this.memberfit = true
     }
     let close = document.querySelector('.closeIcon') as HTMLInputElement
-    // if (!choosenMember) return
-
     if (close) {
       close.style.cursor = 'pointer'
       close.addEventListener('click', () => {
@@ -107,12 +97,10 @@ export class AddMemberToChannelComponent {
     input.value = ''
   }
   pushMemberToChannel() {
-    // debugger;
     this.addMemberToChannelInSupabase()
     this.unselectMemberToAdd()
   }
   unselectMemberToAdd() {
-    // debugger;
     let wrapper = document.querySelector('.inputWrapper') as HTMLInputElement
     wrapper.innerHTML = ``
     wrapper.innerHTML = /*html*/`<input class="memberInputField"  type="text" placeholder="Suche" formControl="memberList">`
@@ -155,8 +143,6 @@ export class AddMemberToChannelComponent {
     if (!name) return
     let uuid = name.uuid
     if (!choosenMember) return
-    // console.log(memberUsername)
-    // debugger;
     const { data, error } = await this.supabase
       .from('chat_room_members')
       .insert({
@@ -165,7 +151,6 @@ export class AddMemberToChannelComponent {
         role: 'member'
       });
     if (!data || error) return
-    // console.log('inserted Data', data)
   }
 
 }

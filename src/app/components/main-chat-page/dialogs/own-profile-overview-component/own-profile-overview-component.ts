@@ -38,9 +38,7 @@ export class OwnProfileOverviewComponent {
   showEditModeForUserName() {
     this.editMode = !this.editMode
     if(this.editMode){
-
       const username = this.data?.username ?? '';
-      // console.log('username', username)
       this.fullName.setValue(username === null || 'null' ? 'User' : username)
     }
 

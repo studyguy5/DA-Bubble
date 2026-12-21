@@ -35,7 +35,7 @@ export class UserReactionService {
        emoji
     })
     if(!data || error) {
-      // console.log('Reaction pushed to supabase')
+      throw error
     }
   }
 }

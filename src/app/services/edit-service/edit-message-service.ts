@@ -8,7 +8,6 @@ import { supabaseClient } from '../supabase.client';
 })
 export class EditMessageService {
   supabase = supabaseClient
-  // supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
   constructor() {
 
   }
@@ -18,12 +17,9 @@ export class EditMessageService {
       .from('messages')
       .update({ content: newContent })
       .eq('uuid', messageId);
-
     if (error) {
-      // console.error('Error updating message:', error);
-    } else {
-      // console.log('Message updated successfully:', data);
-    }
+    throw error;
+    } 
   }
 
 
@@ -36,8 +32,6 @@ export class EditMessageService {
       .single();
     if (error) {
       console.error('Error deleting message:', error);
-    } else {
-      // console.log('Message deleted successfully:', data);
-    }
+    } 
   }
 }

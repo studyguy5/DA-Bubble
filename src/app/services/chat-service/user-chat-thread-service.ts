@@ -32,7 +32,7 @@ export class UserChatThreadService {
           this.userChat.update((state) => {
             return { ...state, ...payload.new }
           })
-          
+
         }
       )
       .on(
@@ -42,14 +42,21 @@ export class UserChatThreadService {
           filter: `message_type=eq.channel`
         },
         (payload) => {
-          
-          // console.log('Change received!', payload)
+
         }
       )
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'chat_room_members' },
-        () => this.userChat()
+        (payload) => {
+          void this.pullThreadMessagesForReplies();
+          const chatRoomId =
+            (payload.new as { chat_room_id?: string } | undefined)?.chat_room_id ??
+            (payload.old as { chat_room_id?: string } | undefined)?.chat_room_id;
+          if (chatRoomId) {
+            void this.pullAllThreadMessages(chatRoomId);
+          }
+        }
       )
       .subscribe()
   }
@@ -69,32 +76,28 @@ export class UserChatThreadService {
       .single();
     if (error) {
       console.error('Error inserting message:', error);
-    } else {
-      // console.log('Message inserted successfully:', data);
     }
   }
 
   async pullThreadMessagesForReplies() {
     const threadId = this.selectedThreadId();
-  if (!threadId) {
-    this.replies.set([]);
-    return;
-  }
+    if (!threadId) {
+      this.replies.set([]);
+      return;
+    }
     const { data, error } = await this.supabase
       .from('messages')
       .select('uuid, chat_room_id, author_id, content, created_at, parent_message_id')
       .eq('parent_message_id', this.selectedThreadId())
-      // .is('parent_message_id', null)
       .order('created_at', { ascending: true });
     if (error) {
       console.error('Error fetching messages:', error);
     } else {
       this.replies.set(data)
-      // console.log('Messages fetched successfully:', data);
     }
   }
 
-  
+
 
   async pullAllThreadMessages(chat_room_id?: string) {
     if (!chat_room_id) {
@@ -108,12 +111,9 @@ export class UserChatThreadService {
       // .not('parent_message_id', 'is', null)
       // .is('parent_message_id', null)
       .order('created_at', { ascending: true });
-    if (error) {
-      // console.error('Error fetching messages:', error);
-    } else {
+    if (!error) {
       this.allReplies.set(data)
-      // console.log('allReplies fetched successfully:', data);
-    }
+    } 
   }
 
   async getAllMessagesForSearchingPuropose() {
@@ -133,11 +133,8 @@ export class UserChatThreadService {
       .order('created_at', { ascending: true });
 
     if (error || error2) {
-      // console.error('Error fetching messages:', error ?? error2);
       return [];
     }
-
-    // console.log('Messages fetched successfully:', data, data2);
     return [...(data ?? []), ...(data2 ?? [])];
   }
 }

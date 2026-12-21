@@ -32,7 +32,6 @@ export class ProfileOverviewComponent {
   readonly status_online = './icons/status_online.svg';
   readonly status_offline = './icons/status_offline.svg';
 showData() {
-  // console.log('incoming Data Dialog ===================', this.data)
   this.switchMessageButton()
 }
 
@@ -49,7 +48,6 @@ this.data.channel.find((user: Members) => user.uuid == this.data.member)?.activi
 closeDialog(){
   // Nur diesen Dialog schließen, wenn der Aufrufer es verlangt (z.B. aus dem Channel-Info-Dialog)
   if (this.data?.closeOnlyThis) {
-    // console.log('close only this dialog')
     this.dialogRef.close()
     return
   }

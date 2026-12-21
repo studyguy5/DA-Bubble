@@ -12,21 +12,13 @@ import { Emoji } from '../../../../interfaces/interfaces';
 })
 export class EmojiPickerComponent {
 
-  // emoji = output();
   constructor(private dialogRef: DialogRef<EmojiPickerComponent>) {
   }
   
   
-  // ngAfterViewInit() {
-  //   document.querySelector('emoji-picker')?.addEventListener('emoji-click', event => 
-  //     // console.log(event.detail)
-  //   );
-    
-  // }
+  
   selectEmoji(event: CustomEvent) {
     let emojiDiv = (event as CustomEvent).detail
-    // console.log(emojiDiv.innerText);
-    // this.emoji.emit(emojiDiv.innerText as any)
     this.dialogRef.close(event.detail.emoji);
   }
 }

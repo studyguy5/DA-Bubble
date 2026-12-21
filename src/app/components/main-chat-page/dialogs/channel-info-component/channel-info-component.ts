@@ -30,8 +30,6 @@ export class ChannelInfoComponent {
   constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>,@Inject(Dialog) private dialog: Dialog,) {
     this.channel.set(data.channel);
     this.membersWithAvatarForDialog.set(data.member)
-    // console.log('data:', data);
-    // console.log('channel Member in channel Info:', data.member);
     effect(() => {
       this.channel()
     });
@@ -93,7 +91,6 @@ export class ChannelInfoComponent {
 
   async patchChannelName() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
-    // console.log('Name', update)
     const updateChannelName = await this.supabase
       .from('chat_rooms')
       .update({
@@ -102,16 +99,12 @@ export class ChannelInfoComponent {
       }
       )
       .eq('uuid', this.channel()?.uuid)
-    // console.log('updateChannelName', updateChannelName)
-    // this.dialogRef.close()
-
   }
 
-  // testen, ob ich den Channel verlassen kann
+
   async leaveChannel() {
     const update = this.channelInfoGroup.get('channelInfoName')?.value
     const userObject = await this.supabase.auth.getUser()
-    // console.log('user id', userObject.data.user?.id)
     const leaveChannel = await this.supabase
       .from('chat_room_members')
       .delete()
@@ -197,9 +190,7 @@ export class ChannelInfoComponent {
   }
 
   async patchChannelDescription() {
-    // debugger;
     const update = this.channelInfoGroup.get('channelInfoDescription')?.value
-    // console.log('Description', update)
     const updateChannelDescription = await this.supabase
       .from('chat_rooms')
       .update({
@@ -208,9 +199,6 @@ export class ChannelInfoComponent {
       }
       )
       .eq('uuid', this.channel()?.uuid)
-    // console.log('updateChannelDescription', updateChannelDescription)
-    // this.dialogRef.close()
-
   }
 
   closeDialog() {
@@ -218,8 +206,6 @@ export class ChannelInfoComponent {
   }
 
   setValuesIntoInput() {
-    // console.log('Name:', this.channel()?.name);
-    // console.log('Description:', this.channel()?.description);
     this.channelInfoGroup.patchValue({
       channelInfoName: this.channel()?.name,
       channelInfoDescription: this.channel()?.description,

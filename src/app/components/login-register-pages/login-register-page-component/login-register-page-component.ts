@@ -52,7 +52,6 @@ export class LoginRegisterPageComponent {
   checkUrl() {
     let url = this.router.url
     let pfad = url.split('/')[1]
-    // console.log(pfad)
     if (pfad?.includes('selectAvatar') || pfad?.includes('register') ||
     pfad?.includes('impressum') || pfad?.includes('legalnotice') || pfad?.includes('reset-password-with-email')
     || pfad?.includes('create-new-password')
