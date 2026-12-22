@@ -36,6 +36,7 @@ export class MemberOverviewComponent {
   @ViewChild('addMemberAnchor', { static: false }) addMemberAnchor!: ElementRef;
   members = signal<ProfileMember[]>([])
   memberWithAvatar = signal<ProfileMember[]>([])
+  readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
   // @ViewChild(ChannelUserSelectionComponent) channelUserSelection!: ChannelUserSelectionComponent;
   constructor(@Inject(DIALOG_DATA) public channelData: MemberOverviewDialogData, 
   @Inject(DialogRef) public dialogRef: DialogRef<MemberOverviewComponent>, @Inject(Dialog) private dialog: Dialog, @Inject(Overlay) public overlay: Overlay

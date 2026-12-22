@@ -34,7 +34,8 @@ export class UserReactionService {
       message_id: message_uuid,
        emoji
     })
-    if(!data || error) {
+    .select()
+    if(error) {
       throw error
     }
   }

@@ -232,62 +232,49 @@ body.mainUserPage{
         font-family: 'Nunito_regular';
         font-weight:700;
         font-size: 32px;
-        >img:not(:nth-child(2), :nth-child(3), :nth-child(4)){
-            width: 50px;
-            height: 50px;
-        }
-        >img:nth-child(2){
-            width: 50px;
-            height: 50px;
-            border-radius: 50px;
-        }
-        >img:nth-child(3){
-            position:absolute;
-            top:45px;
-            right:50px;
-            width:15px;
-            height:15px;
-        }
-        >img:nth-child(4){
-            display:block;
-            width:28px;
-            height:26px;
-        }
-        >img:nth-child(5){
-            display:none;
-            width:28px;
-            height:26px;
-        }
-        >p{
+        >.profileName{
             font-weight:bold;
             font-size:20px;
             @media(max-width:600px){
                 display:none;
             }
-    }
-    @media(max-width:600px){
-        >img:nth-child(3){
+        }
+        >.profileAvatar{
+            width: 50px;
+            height: 50px;
+        }
+        >.profileStatus{
             position:absolute;
-            top:35px;
-            left:35px;
+            top:45px;
+            right:50px;
             width:15px;
             height:15px;
+            @media(max-width:600px){
+                right:auto;
+                left:35px;
+            }
         }
-    }
-    &:hover{
-        cursor: pointer;
-        color:blue;
-        transition: 0.3s ease-in-out;
-        >img:nth-child(5){
-            display:block;
-            margin-top:-2px;
+        >.profileArrow{
+            width:30px;
+            height:30px;
         }
-        >img:nth-child(4){
+        >.profileArrowHover{
             display:none;
+            width:30px;
+            height:30px;
+        }
+        &:hover{
+            cursor: pointer;
+            color:blue;
+            transition: 0.3s ease-in-out;
+            >.profileArrow{
+                display:none;
+            }
+            >.profileArrowHover{
+                display:block;
+            }
         }
     }
-    
-}
 }
 
 .mainChatArea{
@@ -341,6 +328,10 @@ app-direct-messages-component[mode="thread"] {
   overflow: hidden;
   opacity: 0;
   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
+  @media(min-height:1255px){
+      height: clamp(300px, 90vh, 95vh);
+      max-height: 95vh;
+  }
 }
 
 
@@ -348,10 +339,5 @@ app-direct-messages-component.threadsComponentActive {
   flex: 0 0 500px;      /* offen: feste Basis (der normale threads-component ist offen*/
   width: 500px;
   opacity: 1;
-  @media(min-height:1255px){
-      height: clamp(300px, 90vh, 95vh);
-      flex:1;
-      max-height: 95vh;
-  }
 }
 

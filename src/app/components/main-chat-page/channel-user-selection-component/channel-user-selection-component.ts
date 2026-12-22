@@ -57,6 +57,8 @@ export class ChannelUserSelectionComponent {
   }
 
   async selectFirstChannelAtStart() {
+    const { data: { user} } = await this.userService.supabase.auth.getUser();
+    if(!user) return
     let welcomeChannelId = await this.userService.getWelcomeChannelId()
     await this.userService.getAllChannels()
     let channel = this.userService.channelTable()[0]

@@ -22,6 +22,7 @@ export interface ProfileOverviewDialogData {
 
 export class ProfileOverviewComponent {
 
+  readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
   constructor(@Inject(Dialog) private dialog: Dialog, @Inject(DialogRef) private dialogRef: DialogRef<ProfileOverviewComponent>, 
   @Inject(DIALOG_DATA) public data: ProfileOverviewDialogData, private userService: UserService) {
   

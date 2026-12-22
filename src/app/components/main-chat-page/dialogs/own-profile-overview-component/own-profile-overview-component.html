@@ -6,13 +6,13 @@
     <div class="OwnprofileOverviewContent">
         @if(this.OwnProfileInfos !== null){
         <div class="avatarImageWrapper">
-            <img referrerpolicy="no-referrer" [src]="this.OwnProfileInfos?.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : this.OwnProfileInfos?.avatar_url">
+            <img referrerpolicy="no-referrer" [src]="this.OwnProfileInfos?.avatar_url && this.OwnProfileInfos?.avatar_url !== 'null' ? this.OwnProfileInfos?.avatar_url : DEFAULT_MALE_AVATAR">
             <img (click)="openAvatarSelect()" class="AvatarEditMode" src="./icons/edit_square.svg">
         </div>
         <div class="OwnUserNameAndEditMode">
             <div [class.invisible]="this.editMode" class="standard">
-                <p class="realUsername">{{this.OwnProfileInfos?.username === 'null' ? 'User' :
-                    this.OwnProfileInfos?.username}}</p>
+                <p class="realUsername">{{this.OwnProfileInfos?.username && this.OwnProfileInfos?.username
+                     !== 'null' ? this.OwnProfileInfos?.username : 'Guest'}}</p>
                 <button (click)="showEditModeForUserName()" class="editButton"> Bearbeiten</button>
             </div>
             <div [class.visible]="this.editMode" class="editView">

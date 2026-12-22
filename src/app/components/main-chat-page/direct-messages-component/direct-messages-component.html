@@ -11,7 +11,7 @@
             @if(selectedUser(); as user){
             <!-- <img (click)="selectSlideToLeft(false)" class="mobileBackButton" src="./icons/backButton_black.svg"> -->
             <img referrerpolicy="no-referrer" class="avatar" [src]="user.avatar_url === 'null'? this.DEFAULT_MALE_AVATAR : user.avatar_url">
-            <h2 (click)="openInfoDialog()">{{user.username === 'null' ? 'User' : user.username}}</h2>
+            <h2 (click)="openInfoDialog()">{{user.username && user.username !== 'null' ? user.username : 'Guest'}}</h2>
 
             }@else if(selectedChannel(); as channel){
 
@@ -66,7 +66,7 @@
 
     @if(mode() === 'thread'){
     <div class="threadsMessageWrapper" [class.visible]="threadsComponent()">
-        @if(this.directChat.selectedThreadMessage() && !selectedChannel(); as threadMessage){
+        @if(this.directChat.selectedThreadMessage(); as threadMessage){
         <div class="messageWrapper">
             <div class="topLineAndTimestamp">
                 <hr>
@@ -98,13 +98,7 @@
                         </div>
                         <p [class.visible]="directChat.selectedThreadMessage()?.author_id === this.userService.ownMessage()"
                             class="time">{{directChat.selectedThreadMessage()?.created_at | date: 'HH:mm'}}</p>
-                        <p class="profileName">{{(allMembers().find(member => member.uuid ==
-                            directChat.selectedThreadMessage()?.author_id)?.username) !== 'null' ?
-                            (allMembers().find(member => member.uuid ==
-                            directChat.selectedThreadMessage()?.author_id)?.username) :
-                            (allMembers().find(member => member.uuid ==
-                            directChat.selectedThreadMessage()?.author_id)?.username) === 'null' ?
-                            'User' : 'User'}}</p>
+                        <p class="profileName">{{ authorName(directChat.selectedThreadMessage()?.author_id) }}</p>
                         <p [class.visible]="directChat.selectedThreadMessage()?.author_id !== this.userService.ownMessage()"
                             class="time">{{directChat.selectedThreadMessage()?.created_at | date: 'HH:mm'}}</p>
                     </div>
@@ -187,13 +181,7 @@
                         </div>
                         <p [class.visible]="threadmessage?.author_id === this.userService.ownMessage()" class="time">
                             {{threadmessage?.created_at | date: 'HH:mm'}}</p>
-                        <p class="profileName">{{(allMembers().find(member => member.uuid ==
-                            threadmessage?.author_id)?.username) !== 'null' ?
-                            (allMembers().find(member => member.uuid ==
-                            threadmessage?.author_id)?.username) :
-                            (allMembers().find(member => member.uuid ==
-                            threadmessage?.author_id)?.username) === 'null' ?
-                            'User' : 'User'}}</p>
+                        <p class="profileName">{{ authorName(threadmessage?.author_id) }}</p>
                         <p [class.visible]="threadmessage?.author_id !== this.userService.ownMessage()" class="time">
                             {{threadmessage?.created_at | date: 'HH:mm'}}</p>
                     </div>
@@ -340,12 +328,7 @@
                         </div>
                         <p [class.visible]="message.author_id === this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
-                        <p (click)="openProfileOverview(message.author_id)" class="profileName">
-                            {{(allMembers().find(member => member.uuid ==
-                            message.author_id)?.username) !== 'null' ?
-                            (allMembers().find(member => member.uuid == message.author_id)?.username) :
-                            (allMembers().find(member => member.uuid == message.author_id)?.username) === 'null' ?
-                            'User' : 'User'}}</p>
+                        <p (click)="openProfileOverview(message.author_id)" class="profileName">{{ authorName(message.author_id) }}</p>
                         <p [class.visible]="message.author_id !== this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
                     </div>
@@ -506,12 +489,7 @@
                         </div>
                         <p [class.visible]="message.author_id === this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
-                        <p (click)="openProfileOverview(message.author_id)" class="profileName">
-                            {{(allMembers().find(member => member.uuid ==
-                            message.author_id)?.username) !== 'null' ?
-                            (allMembers().find(member => member.uuid == message.author_id)?.username) :
-                            (allMembers().find(member => member.uuid == message.author_id)?.username) === 'null' ?
-                            'User' : 'User'}}</p>
+                        <p (click)="openProfileOverview(message.author_id)" class="profileName">{{ authorName(message.author_id) }}</p>
                         <p [class.visible]="message.author_id !== this.userService.ownMessage()" class="time">{{message.created_at |
                             date: 'HH:mm'}}</p>
                     </div>
@@ -587,10 +565,10 @@
             @if(selectedUser(); as user){ <div class="welcomeMessageWrapper">
             <div class="ImageAndName">
                 <img referrerpolicy="no-referrer" [src]="user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_MALE_AVATAR">
-                <p>{{user.username !== 'null' ? user.username : 'User'}}</p>
+                <p>{{user.username !== 'null' ? user.username : 'Guest'}}</p>
             </div>
             <p>Diese Unterhaltung findet nur zwischen dir und <b>@{{user.username !== 'null' ? user.username :
-                    'User'}}</b> statt</p>
+                    'Guest'}}</b> statt</p>
     </div>
     }
     }

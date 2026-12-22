@@ -37,7 +37,7 @@
                 <h3>Erstellt von:</h3>
                 @if(channel()?.created_by){
                     
-                    {{channel()?.created_by}}
+                    {{membersWithAvatarForDialog().find(member => member.uuid === channel()?.created_by)?.username || channel()?.created_by}}
                 }
             </div>
             <div class="channelMembersInfo">

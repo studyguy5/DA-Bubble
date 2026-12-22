@@ -60,7 +60,7 @@ export class MainChatpageComponent {
         }
       });
   }
-
+readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
   readonly status_online = './icons/status_online.svg';
   readonly status_offline = './icons/status_offline.svg';
   fillTreadsSignal() {

@@ -11,18 +11,11 @@
             <img src="./icons/search-Icon.svg">
         </div>
         <div #profileLogoutMiniMenu (click)="openProfileLogoutMiniMenu()" class="profileAndSettings">
-            @if(userService.currentUser() && userService.currentUser() != null) {
-               <p>{{userService.currentUser()?.username}}</p>
-            }@else {
-                {{'Guest'}}
-            }
-                
-            
-            <!-- <p></p> -->
-            <img referrerpolicy="no-referrer" [src]="(userService.currentUser()?.avatar_url)">
-            <img [src]="(userService.currentUser()?.activity_status === true ? this.status_online : this.status_offline)">
-            <img src="./icons/settingsArrowDown.svg">
-            <img src="./icons/arrowDownLila.svg">
+            <p class="profileName">{{ userService.currentUser()?.username || 'Guest' }}</p>
+            <img class="profileAvatar" referrerpolicy="no-referrer" [src]="userService.currentUser()?.avatar_url && userService.currentUser()?.avatar_url !== 'null' ? userService.currentUser()?.avatar_url : DEFAULT_MALE_AVATAR">
+            <img class="profileStatus" [src]="(userService.currentUser()?.activity_status === true ? this.status_online : this.status_offline)">
+            <img class="profileArrow" src="./icons/settingsArrowDown.svg">
+            <img class="profileArrowHover" src="./icons/arrowDownLila.svg">
         </div>
     </div>
     <div class="mainChatArea" [style.--step]="openthreadsComponent() ? 2 : (mobileChoosen() ? 1 : 0)">

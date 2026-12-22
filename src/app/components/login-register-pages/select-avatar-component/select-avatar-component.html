@@ -1,7 +1,7 @@
 <div class="avatarMask">
     <div class="avatarInnerMask">
         <div class="avatarHeader">
-            <div class="arrowBox">
+            <div (click)="closeDialog()" class="arrowBox">
                 <img src="./icons/goBackArrow.svg">
                 <img src="./icons/backButtonLila.svg">
             </div>
@@ -9,7 +9,7 @@
         </div>
         <div class="choosenAvatarBox">
             <img referrerpolicy="no-referrer" src="./images/avatarDefault.svg">
-            <p>Dein Name</p>
+            <p>{{ ownData?.username || 'User' }}</p>
         </div>
         <div class="avatarHeadlineAndBox">
             <p class="avatarsHeadline">Aus der Liste wählen</p>

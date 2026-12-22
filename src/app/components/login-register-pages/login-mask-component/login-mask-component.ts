@@ -87,7 +87,7 @@ preFillData() {
 
   async continueAsGuest() {
   try {
-    this.signInAsGuest()
+    await this.signInAsGuest()
     const { data: session, error: sessionError } = await this.supabase.auth.getSession()
     if (sessionError || !session) {
       throw sessionError

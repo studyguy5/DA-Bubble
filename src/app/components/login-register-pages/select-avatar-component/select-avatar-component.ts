@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { createClient, User } from '@supabase/supabase-js';
 import { environment } from '../../../../environment/environment_prod';
 import { signal } from '@angular/core';
-import { Dialog, DialogRef } from '@angular/cdk/dialog';
+import { Dialog, DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { supabaseClient } from '../../../services/supabase.client';
 
 
@@ -20,9 +20,12 @@ path: string
 userFeedback = signal(false)
 userFeedbackEdit = signal(false)
 private dialog: Dialog = inject(Dialog)
-
-  constructor( private route: ActivatedRoute, private router: Router) { 
-    this.path = "./images/avatarDefault.svg"; 
+private dialogRef = inject(DialogRef, { optional: true })
+ownData: any | null = null
+  constructor( private route: ActivatedRoute, private router: Router,@Inject(DIALOG_DATA) public data: any) { 
+    this.path = "./images/avatarDefault.svg";
+     this.ownData = data
+     console.log(data)
   }
 
 
@@ -46,6 +49,14 @@ private dialog: Dialog = inject(Dialog)
       console.log('error', error)
       return}
     this.redirectToHome(user)
+  }
+
+  closeDialog() {
+    if (this.dialogRef) {
+      this.dialogRef.close()                // als Dialog aus dem Profil geöffnet
+    } else {
+      this.router.navigate(['/register'])   // als Seite in der Registrierung
+    }
   }
 
   redirectToHome(user: User){

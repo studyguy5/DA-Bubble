@@ -67,7 +67,7 @@
 
 .ChannelInfoForm {
     display:grid;
-    overflow-y:scroll;
+    overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(68, 77, 242, 1) rgba(255, 255, 255, 0.8);
     height:calc(100% - 60px);
@@ -83,17 +83,13 @@
 
         >.channelNameheaderandSaveLineNormalMode {
             width: 100%;
-            // display:none;
             justify-content: space-between;
-
-
         }
 
         >.channelDescriptionheaderandSaveLine {
             width: 100%;
             display: none;
             justify-content: space-between;
-            // align-items: center;
         }
 
     }

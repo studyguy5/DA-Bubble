@@ -8,14 +8,23 @@
 
         @for(member of memberList(); track member.uuid){
         <div (click)="openProfileOverviewDialog(member.uuid)" class="memberOverviewItem" #memberOverviewItem>
-            <img referrerpolicy="no-referrer" [src]="member.avatar_url">
+            <img referrerpolicy="no-referrer"
+                [src]="member.avatar_url && member.avatar_url !== 'null' ? member.avatar_url : this.DEFAULT_MALE_AVATAR">
             <img [src]="member.activity_status === true ? this.status_online : this.status_offline">
-            <p>{{member.username === owner()?.username ? member.username + ' (Du)' : member.username}}</p>
+            <p>
+                @if (member.uuid === owner()?.uuid) {
+                {{ member.username && member.username !== 'null' ? member.username : 'Guest' }} (Du)
+                } @else if (member.username && member.username !== 'null') {
+                {{ member.username }}
+                } @else {
+                Guest
+                }
+            </p>
         </div>
         }
-        <div (click)="openAddMemberToChannelDialog()" class="addMemberPoint" #addMemberAnchor>
-            <img src="./icons/addMemberToChannelIcon.svg">
-            <p>Mitglieder hinzufügen</p>
-        </div>
-        }
-    </div>
+    }
+</div>
+<div (click)="openAddMemberToChannelDialog()" class="addMemberPoint" #addMemberAnchor>
+    <img src="./icons/addMemberToChannelIcon.svg">
+    <p>Mitglieder hinzufügen</p>
+</div>

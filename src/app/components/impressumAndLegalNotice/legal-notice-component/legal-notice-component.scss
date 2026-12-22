@@ -1,3 +1,8 @@
+.legalHeader{
+    >.goBackArrow{
+        cursor:pointer;
+    }
+}
 .mainSection {
     max-width: 1312px;
     width: 100%;
@@ -21,11 +26,6 @@
     }
     @media(max-width:600px),(max-height:750px){
         max-height: 500px;
-    }
-    >.legalHeader{
-        >.goBackArrow{
-            cursor:pointer;
-        }
     }
     >.legalnoticeHeader {
         h2 {

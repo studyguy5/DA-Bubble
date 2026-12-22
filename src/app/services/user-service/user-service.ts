@@ -294,12 +294,9 @@ export class UserService {
     return membersWithAvatar
   }
 
-  async sendMessageToSelectedChannel(channel: Channel | null) {
+  async sendMessageToSelectedChannel(channel: Channel | null, message: string) {
     const user = await this.supabase.auth.getUser();
-    if (!channel) return 
-      let input = document.getElementById('messageInput') as HTMLTextAreaElement;
-      if (!input) return
-      let message = input.value
+    if (!channel || !user) return 
       if (!message) return
       const { data, error } = await this.supabase
         .from('messages')
@@ -307,7 +304,6 @@ export class UserService {
           chat_room_id: channel.uuid,
           author_id: user.data.user?.id,
           content: message.trim(),})
-      input.value = ''
       if (!data || error) return
   }
 
@@ -382,6 +378,7 @@ export class UserService {
 
   async inviteUserToWelcomeChannel(channel_id: string) {
     const user = await this.supabase.auth.getUser()
+    if(!user) return
     const { data, error } = await this.supabase
       .from('chat_room_members')
       .insert({

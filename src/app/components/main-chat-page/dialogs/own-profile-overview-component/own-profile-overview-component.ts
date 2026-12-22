@@ -52,6 +52,10 @@ export class OwnProfileOverviewComponent {
     width: '606px',
     maxWidth: '90vw',
     panelClass: 'avatarSelectDialog',
+    data: {
+      closeOnlyThis: true,
+      ownInfos: this.OwnProfileInfos
+    }
   });
 }
 

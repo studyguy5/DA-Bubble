@@ -140,16 +140,15 @@
         @for(user of userService.userTable(); track $index){
         @if(user.gender === 'male'){
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
-            <img referrerpolicy="no-referrer" [src]="user.avatar_url === 'null' ? this.DEFAULT_MALE_AVATAR : user.avatar_url">
-            <p>{{user.username === 'null' ? 'User' : user.username}}</p>
+            <img referrerpolicy="no-referrer" [src]="user.avatar_url && user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_MALE_AVATAR">
+            <p>{{user.username && user.username !== 'null' ? user.username : 'User'}}</p>
             <p>{{user.activity_status}}</p>
         </div>
         }@else{
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
-            <img referrerpolicy="no-referrer" class="avatarImg" [src]="user.avatar_url === 'null' ? this.DEFAULT_FEMALE_AVATAR : user.avatar_url">
-            <img class="activity_status"
-                [src]="user.activity_status === true ? this.status_online : this.status_offline">
-            <p>{{user.username === 'null' ? 'User' : user.username}}</p>
+            <img referrerpolicy="no-referrer" class="avatarImg" [src]="user.avatar_url && user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_FEMALE_AVATAR">
+            <p>{{user.username && user.username !== 'null' ? user.username : 'User'}}</p>
+            <img class="activity_status" [src]="user.activity_status === true ? this.status_online : this.status_offline">
 
         </div>
         }
