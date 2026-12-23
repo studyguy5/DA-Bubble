@@ -1,6 +1,54 @@
-# Dabubble
+#Bubble from Developer Akademie - What is this app cabable off?
 
-#To Deploy: npm build:deploy
+##This app is a clone like the chat App Slak!
+##You register, signUp and in an instant you're within the Welcome-Channel!
+<img width="1729" height="1283" alt="grafik" src="https://github.com/user-attachments/assets/16344897-e622-4286-8191-19bf93f9d272" />
+
+##After signing up, you get a all your friends on the left side, your main chat window in the center and threads for spezial communication on the right!
+<img width="1631" height="1156" alt="grafik" src="https://github.com/user-attachments/assets/07be5b6b-3531-4d6a-9420-6637c9722bcf" />
+
+
+##What special option do you get on Bubble?
+Well, I build basic option into it and also some special ones, like your able to invite Members into a channel, leave a channel!
+Your also able to edit messages, edit your profile Name and Image and of course signIn with Google :)
+
+##STack:
+##I build this app with the Angular framework from google, i use Supabse as BAAS (Backend as a Service) to handle the data and show Users all important information.
+
+#How to run this App?
+
+````bash clone the repo into your folder
+git clone https://github.com/studyguy5/DA-Bubble.git
+````
+
+````bash switch in the right folder, you just cloned the repo in
+cd DA-Bubble
+````
+
+````bash clean installation of all packages from node_modules and packeage.json
+npm ci
+````
+##What is happening?
+1) the fundamental requirenment is to have node.js installed! if not - you need to install it on your PC from nodejs.org
+2) after that, node.js reads package.json (wish List) and package.lock.json (Shopping List) and installs all the packages you need for the project in node_modules, which are created whenn you type npm ci (clean install)
+3) after that, you need to decide which way you want to setup the database or use just mine - the most commone case is to use my shema via migration file and create with it the same shema local on your network with docker
+
+##After that, you have three options to use the application
+1) use my database to chat, by creating an environment folder, take my public key and supabase URL and put it into environments.prod.ts, so you can read, write within my shema according to RSL Policys
+2) create youre own Database from scratch or I give you my clone by
+   ````
+   npx supabase link  & npx supabase db pull
+   ````
+but you need docker for this in order to clone my database shema, if you wnat it exactly like mine, after that your able to choose between a local instanz and a cloud instance, but with exactly my shema
+3) you using only my live Version of the app, that would be 
+````(not ready yet)
+https://leonhardsiegele.at/projects/dabubble
+````
+
+
+# Deploy Dabubble
+
+#To Deploy: npm run build:deploy
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
 
 ## Development server
@@ -8,7 +56,7 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm run build:deploy
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
