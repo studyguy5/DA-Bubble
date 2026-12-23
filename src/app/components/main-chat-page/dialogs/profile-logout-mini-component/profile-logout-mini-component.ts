@@ -26,18 +26,19 @@ export class ProfileLogoutMiniComponent {
   collectedInfos:ProfileInfos[] = []
   ownData: ProfileInfos[] = []
 
-  logout(){
-   this.userService.logoutService()
+  async logout(){
+  await this.updateStatusToLoggedOut()
+  await this.userService.logoutService()
    this.router.navigate(['login'])
    this.dialog.closeAll()
-   this.updateStatusToLoggedOut()
   }
   async ngOnInit(): Promise<void> {
       await this.getOwnProfileInfos();
     }
 
     async updateStatusToLoggedOut(){
-      const  user = await this.supabase.auth.getUser()
+      const  user = await this.supabase.auth.getUser() ?? []
+      if(user.data.user === null) return
       const thisUser = user.data.user
       const {data, error} = await this.supabase
       .from('profiles')

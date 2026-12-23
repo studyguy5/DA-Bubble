@@ -65,6 +65,7 @@ export class ChannelUserSelectionComponent {
     const member: boolean | undefined = await this.userService.getCurrentSignedInUserIDAndCheckMembership()
     if (!member) {
       await this.userService.inviteUserToWelcomeChannel(welcomeChannelId?.uuid)
+      await this.userService.getAllChannels()
       this.selectChannelFirstTime(welcomeChannelId as any)
     } else {
       this.selectChannelFirstTime(channel as any)

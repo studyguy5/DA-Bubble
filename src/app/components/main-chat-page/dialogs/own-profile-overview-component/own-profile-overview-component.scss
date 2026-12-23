@@ -5,6 +5,10 @@
     padding: 40px 40px;
     box-sizing: border-box;
 
+    @media(max-height:650px) {
+        padding: 30px;
+    }
+
     >button {
         align-self: center;
         margin-top: 45px;
@@ -26,6 +30,10 @@
         box-sizing: border-box;
         height: 40px;
         margin-bottom: 38px;
+
+        @media(max-height:650px) {
+            margin-bottom: 20px;
+        }
 
         >p {
             font-family: 'Nunito_600';
@@ -67,6 +75,12 @@
                     width: clamp(100px, 23vw, 200px);
                     height: clamp(100px, 23vw, 200px);
                 }
+
+                @media(max-height:650px) {
+                    width:70px;
+                    height:70px;
+
+                }
             }
 
             >.AvatarEditMode {
@@ -80,6 +94,10 @@
                 &:hover {
                     background-color: grey;
                     border-radius: 10px;
+                }
+                @media(max-height:650px) {
+                    width:20px;
+                    height:20px;
                 }
             }
         }
@@ -170,6 +188,9 @@
             margin-top: 0px;
             margin-bottom: 45px;
             gap: 15px;
+            @media(max-height:650px){
+                margin-bottom: 20px;
+            }
 
             >p {
                 display: flex;
@@ -197,10 +218,12 @@
             display: none;
             justify-content: space-between;
             width: 306px;
-            @media(max-width:600px),(max-height:1000px){
-                gap:10px;
-                width:260px;
+
+            @media(max-width:600px), (max-height:1000px) {
+                gap: 10px;
+                width: 260px;
             }
+
             // margin-top:38px;
             >button {
                 width: 141px;
@@ -210,10 +233,12 @@
                 border-radius: 25px;
                 border: none;
                 cursor: pointer;
-                @media(max-width:600px),(max-height:1000px){
-                
-                width:120px;
-            }
+
+                @media(max-width:600px), (max-height:1000px) {
+
+                    width: 120px;
+                }
+
                 &:first-child {
                     background-color: white;
                     border: 1px solid rgba(68, 77, 242, 1);

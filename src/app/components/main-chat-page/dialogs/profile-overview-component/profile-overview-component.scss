@@ -5,6 +5,10 @@
     
     padding: 40px;
     box-sizing: border-box;
+
+    @media(max-height: 650px){
+        padding: 30px;
+    }
     
     >.sendMessageButton{
         display: none;
@@ -34,9 +38,6 @@
         box-sizing: border-box;
         height:40px;
         margin-bottom: 45px;
-        @media(max-width:600px),(max-height: 1000px){
-                    margin-bottom: 22px;
-                }
         >p{
             font-family: 'Nunito_regular';
             margin:0px;
@@ -52,6 +53,12 @@
                 border-radius: 25px;
             }
         }
+        @media(max-width:600px),(max-height: 1000px){
+                    margin-bottom: 22px;
+                }
+                @media(max-height: 650px){
+                    margin-bottom: 10px;
+                }
     }
 
     >.profileOverviewContent{
@@ -69,6 +76,10 @@
                 width:clamp(100px,23vw,200px);
                 height:clamp(100px,23vw,200px);
             }
+            @media(max-height: 650px){
+                width:70px;
+                height:70px;
+            }
         }
         >.UserNameAndstatus{
             gap:15px;
@@ -81,6 +92,10 @@
             font-family: 'Nunito_regular';
              @media(max-width: 600px),(max-height: 1000px){
                 margin: 1.275em 0px;
+            }
+            @media(max-height: 650px){
+                margin: 10px 0px;
+                gap:5px;
             }
             >.statuswrapper{
                 display:flex;
@@ -118,6 +133,9 @@
                 font-style: 600;
                 font-weight: bold;
                 font-family: 'Nunito_600';
+                @media(max-height:650px){
+                    margin: 12px 0px 12px 50px;
+                }
             }
             >.EmailHeader{
                 display:flex;
@@ -134,6 +152,7 @@
 
                 }
             }
+
         }
     }
 }

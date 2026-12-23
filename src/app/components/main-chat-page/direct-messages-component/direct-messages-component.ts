@@ -265,6 +265,7 @@ export class DirectMessagesComponent {
     this.membersWithAvatarForDialog.set(avatarUrl as any)
     this.dialog.open(ChannelInfoComponent,
       {
+        autoFocus: 'dialog',
         width: '872px',
         height: '616px',
         panelClass: 'createChannelDialog',

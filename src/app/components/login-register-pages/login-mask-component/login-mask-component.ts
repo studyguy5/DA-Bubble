@@ -17,8 +17,8 @@ import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 export class LoginMaskComponent implements OnDestroy {
   supabase = supabaseClient
   loginGroup = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
-    password: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    email: new FormControl('', [Validators.required, Validators.minLength(6), Validators.email, Validators.pattern(/\.(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i)]),
+    password: new FormControl('', [Validators.required, Validators.minLength(8), Validators.maxLength(20)]),
   });
 private authListener;
 

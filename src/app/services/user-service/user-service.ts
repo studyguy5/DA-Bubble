@@ -98,7 +98,7 @@ export class UserService {
 
 
   logoutService() {
-    this.supabase.auth.signOut()
+    return this.supabase.auth.signOut()
   }
 
   async getAllUsers() {

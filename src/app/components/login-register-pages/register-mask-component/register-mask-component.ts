@@ -5,6 +5,7 @@ import { RouterLink } from "@angular/router";
 import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../../../../src/environment/environment_prod';
 import { Router, ActivatedRoute } from '@angular/router';
+import { supabaseClient } from '../../../services/supabase.client';
 
 @Component({
   selector: 'app-register-mask-component',
@@ -14,10 +15,11 @@ import { Router, ActivatedRoute } from '@angular/router';
 })
 export class RegisterMaskComponent {
 
-  supabase = createClient(environment.supabaseUrl, environment.supabasePublishKey)
+  supabase = supabaseClient
+
   registerGroup = new FormGroup({
     fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
-    email: new FormControl('', [Validators.required, Validators.minLength(8), Validators.email, Validators.email, Validators.pattern(/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/)]),
+    email: new FormControl('', [Validators.required, Validators.minLength(6), Validators.email, Validators.email, Validators.pattern(/\.(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i)]),
     password: new FormControl('', [Validators.required, Validators.minLength(8)]),
     acceptTerms: new FormControl(false, [Validators.requiredTrue]),
   });

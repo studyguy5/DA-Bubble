@@ -43,10 +43,10 @@
             <div class="channelMembersInfo">
                 <h2>Mitglieder</h2>
                 <div class="memberList">
-                    @for(member of membersWithAvatarForDialog(); track member.id){
+                    @for(member of membersWithAvatarForDialog(); track $index){
                         <div class="member">
-                            <img referrerpolicy="no-referrer" [src]="member.avatar_url" alt="Avatar">
-                            <p (click)="openProfileOverViewDialog(member)">{{member.username}}</p>
+                            <img referrerpolicy="no-referrer" [src]="member.avatar_url && member.avatar_url !== null ? member.avatar_url : DEFAULT_MALE_AVATAR" alt="Avatar">
+                            <p (click)="openProfileOverViewDialog(member)">{{member.username && member.username !== null ? member.username : 'Guest'}}</p>
                         </div>
                     }
                     <div (click)="openAddMemberDialog()" class="member addMember">

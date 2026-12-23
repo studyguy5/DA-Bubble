@@ -46,12 +46,13 @@
                         @for(member of membersArray.slice(0, maxAvatars); track $index){
                         <img referrerpolicy="no-referrer" [src]="member.avatar_url ? member.avatar_url : this.DEFAULT_MALE_AVATAR">
                         }
-                        @if(membersArray.length > maxAvatars){
-                        <span class="moreMembers">+{{ membersArray.length - maxAvatars }}</span>
-                        }
                     </div>
-                <div class="memberCount">
-                    <p>{{members()?.length}}</p>
+                    <div class="memberCount">
+                        @if(membersArray.length > maxAvatars){
+                            <span class="moreMembers">&nbsp;+{{ membersArray.length - maxAvatars }}</span>
+                        }@else {
+                            <p>{{members()?.length}}</p>
+                        }
                 </div>
             </div>
             }

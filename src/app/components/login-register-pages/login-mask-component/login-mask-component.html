@@ -11,8 +11,10 @@
                 @if(loginGroup.controls.email.touched && loginGroup.controls.email.invalid){
                     @if(loginGroup.controls.email.hasError('required')){
                     <p>Please fill in your Email</p>
-                }@else if (loginGroup.controls.email.hasError('email')) {
-                    <p>Email is wrong</p>
+                }@else if (loginGroup.controls.email.hasError('minlength')) {
+                    <p>Email is too short</p>
+                }@else {
+                    <p>Please enter a valid email address</p>
                 }
                 }
             </div>
@@ -25,7 +27,9 @@
                     @if(loginGroup.controls.password.hasError('required')){
                     <p>Please fill in your password</p>
                 }@else if (loginGroup.controls.password.hasError('minlength')) {
-                    <p>password is wrong</p>
+                    <p>password is too short</p>
+                }@else if(loginGroup.controls.password.hasError('maxlength')){
+                    <p>password is too long</p>
                 }
             }
             @if(this.wrongCredentials()){

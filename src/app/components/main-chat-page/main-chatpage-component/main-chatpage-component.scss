@@ -250,7 +250,7 @@ body.mainUserPage{
             width:15px;
             height:15px;
             @media(max-width:600px){
-                right:auto;
+                top:35px;
                 left:35px;
             }
         }
@@ -291,17 +291,12 @@ body.mainUserPage{
     @media(max-width: 900px){
         // padding:0px 0px;
     }
-    @media(min-width:300px) and (max-width: 600px),(max-height:900px){
+    @media(min-width:300px) and (max-width: 600px){
         padding:0px 0px;
-        // 10px margin-top + 69px Header + 20px gap der .topLayerChatbox = 99px, dazu 1px Reserve
-        // height: calc(100vh - 100px);
-        // 10px margin-top + 69px Header + 10px gap = 89px, +1px Reserve
+        
         height: calc(100dvh - 90px); // dvh = ohne die Browser-Adressleiste auf dem Handy mitzurechnen
     }
-    // @media (max-width: 430px) {
-    //     padding: 0px 15px;
-       
-    // }
+    
 }
 
 .cdk-overlay-popover:has(.profileLogoutMiniDialog) {

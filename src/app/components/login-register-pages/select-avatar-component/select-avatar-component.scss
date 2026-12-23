@@ -8,15 +8,18 @@
     background-color: rgba(255, 255, 255, 1);
     filter: blur(0px 10px);
     box-sizing: border-box;
+    @media(max-height:890px){
+        min-height: 550px;
+    }
     @media (max-width: 640px) {
-        min-height: 560px;
-        max-height: 560px;
+        min-height: 510px;
+        max-height: 510px;
     }
     @media (max-width: 480px) {
         min-width: 410px;
         max-width: 410px;
-        min-height: 460px;
-        max-height: 460px;
+        min-height: 440px;
+        max-height: 440px;
     }
     @media (max-width: 440px) {
         min-width: 350px;
@@ -43,13 +46,16 @@
     min-width: 600px;
     min-height: 660px;
     font-family: 'Nunito_regular';
+    @media(max-height:890px){
+        min-height: 550px;
+    }
     @media (max-width: 640px) {
         min-width: 450px;
-        min-height: 560px;
+        min-height: 510px;
     }
     @media (max-width: 480px) {
         min-width: 420px;
-        min-height: 420px;
+        min-height: 440px;
     }
     @media (max-width: 440px) {
         min-width: 350px;
@@ -61,6 +67,7 @@
         min-height: 320px;
         max-height: 320px;
     }
+
     >p:first-child {
         margin-top: 35px;
         margin-bottom: 30px;
@@ -180,6 +187,9 @@
                 margin-top: 30px;
                 margin-bottom: 40px;
             }
+            @media (max-height: 890px) {
+                margin: 30px 0px 36px 0px;
+            }
         }
         @media (max-width: 480px) {
             >p {
@@ -218,7 +228,7 @@
             font-size: 20px;
         }
     }
-
+    
     >.choosenAvatarBox {
         >img {
             width: 168px;
@@ -228,6 +238,16 @@
             font-size: 32px;
             margin: 32px 0px 8px 0px;
         }
+        @media (max-height: 890px) {
+            img{
+                width: 128px;
+                height: 128px;
+            }
+            p{
+                font-size: 24px;
+                margin: 24px 0px 8px 0px;
+            }
+            }
         @media (max-width: 640px) {
             >img {
                 width: 128px;
@@ -240,8 +260,8 @@
         }
         @media (max-width: 480px) {
             >img {
-                width: 100px;
-                height: 100px;
+                width: 80px;
+                height: 80px;
             }
             >p{
                 font-size: 20px;
@@ -477,5 +497,10 @@
             margin-bottom: 15px;
         
         }
+
+        @media (max-height: 890px) {
+                margin-top: 30px;
+                margin-bottom: 15px;
+            }
 
 }

@@ -52,6 +52,32 @@ main {
         min-width: 250px;
         padding: 40px 38px;
     }
+    @media(max-height:525px){
+        padding: 30px 28px;
+        >.impressumHeader {
+            margin-left: -5px;
+            margin-bottom:5px;
+        }
+
+        >.impressumMainInfo {
+            h2:first-child {
+                font-size: 25px;
+                margin-bottom:5px;
+            }
+
+            margin-bottom:10px;
+        }
+
+        >.impressumFooter {
+            h2:nth-child(1) {
+                font-size: 18px;
+                margin-bottom:5px;
+            }
+            >p{
+                margin: 10px 0px;
+            }
+        }
+    }
 
     >.impressumHeader {
         display: flex;

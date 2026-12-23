@@ -23,7 +23,7 @@ type MemberSearchResult = Pick<User, 'uuid' | 'username' | 'avatar_url'>;
 export class AddMemberToChannelComponent {
   supabase = supabaseClient
   memberList = new FormControl();
-  
+
   constructor(@Inject(DIALOG_DATA) public data: AddMemberToChannelDialogData, @Inject(DialogRef) public dialogRef: DialogRef<AddMemberToChannelComponent>
     , private cd: ChangeDetectorRef) {
     this.data = data
@@ -58,17 +58,14 @@ export class AddMemberToChannelComponent {
     this.searchInput = input.value;
     const data = await this.memberListHelperFunction()
     const term = input.value.toLowerCase();
-    this.filterResult = (data ?? []).filter((item) => item.username.toLowerCase().includes(term))
-    if (this.filterResult.length > 0 && this.searchInput.valueOf().length > 0) {
-      this.open = true;
-    } else if(this.searchInput.valueOf().length == 0) {
-      this.open = false
-      this.cd.detectChanges()
-    }
-    return this.filterResult && this.open
+    console.log(data)
+    this.filterResult = (data ?? []).filter((item) => (item.username ?? 'Guest').toLowerCase().includes(term))
+    this.open = term.length > 0 && this.filterResult.length > 0
+    this.cd.detectChanges()
+    return this.open && this.filterResult
   }
 
-  
+
 
   removeUser(user: Members) {
     let index = this.members.indexOf(user);

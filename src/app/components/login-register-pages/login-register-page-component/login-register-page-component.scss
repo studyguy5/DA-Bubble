@@ -3,9 +3,11 @@
     display: flex;
     // justify-content: center;
     // align-items: center;
+
     top: 0;
     left: 0;
     width: 100%;
+    // max-width:1920px;
     height: 100%;
     z-index: 999;
     animation: zA 1.5s ease forwards 3.5s;
@@ -50,7 +52,9 @@ body.loginRegisterPage {
     display: flex;
     justify-content: space-between;
     padding: 0 20px;
-    margin-top: 75px;
+    // margin-top: 75px;
+    margin: 75px auto 0 auto;
+    max-width: 1920px;
     max-height: 80px;
 
     @media (max-height: 1080px) {
@@ -66,6 +70,11 @@ body.loginRegisterPage {
         margin-top: 10px;
     }
 
+    @media (max-height: 680px) {
+        max-height: 70px;
+        margin-top: 5px;
+    }
+
     >.logAndWordWrapper {
         --edge: 40px;
         --start-scale: 1;
@@ -76,7 +85,7 @@ body.loginRegisterPage {
         gap: 10px;
         opacity: 1;
         z-index: 9999;
-        translate: calc(45vw - 50%) calc(50vh - 50%);
+        translate: calc(min(50vw, 960px) - 50% - 20px - 100px * var(--start-scale)) calc(50vh - 50%);
         scale: var(--start-scale);
         animation: flyToCorner 1.5s ease forwards 3.5s, opacity 4s ease forwards 5s;
 
@@ -100,6 +109,11 @@ body.loginRegisterPage {
             cursor: pointer;
             animation: startAnimation 1.2s ease forwards 0.8s;
             z-index: 2;
+
+            @media (max-height: 650px) {
+                width: 140px;
+                height: 110px;
+            }
         }
 
         >.wordDiv {
@@ -110,14 +124,14 @@ body.loginRegisterPage {
             align-items: center;
 
             @media (max-width: 500px) {
-                    // font-size: 60px;
-                    // margin-bottom: 5px;
-                   max-width: 70%; 
-                }
+                max-width: 70%;
+            }
+
             >.trademark {
+                --font-size: 100px;
                 overflow: hidden;
                 width: 100%;
-                font-size: 100px;
+                font-size: var(--font-size);
                 color: white;
                 margin: 0px 0px 20px 0px;
                 align-self: center;
@@ -129,21 +143,31 @@ body.loginRegisterPage {
                 font-family: 'Nunito_regular';
 
                 @media (max-width:560px) {
-                    font-size: 60px;
+                    --font-size: 80px;
+                    font-size: var(--font-size);
                     margin-bottom: 5px;
                 }
+
                 @media (max-width: 500px) {
-                    font-size: 60px;
+                    --font-size: 60px;
+                    font-size: var(--font-size);
                     margin-bottom: 5px;
                     // width: 70%;
                 }
 
+                
                 @keyframes WordflyToCorner {
                     to {
-                        font-size: 80px;
+                        font-size:80px;
+                        font-size: var(--font-size);
                         color: black;
                         // scale: var(--end-scale);
                     }
+                }
+                @media (max-height: 650px) {
+                   --font-size: 60px;
+                   font-size: var(--font-size);
+                
                 }
 
                 @keyframes wordslide {
@@ -161,7 +185,7 @@ body.loginRegisterPage {
 
     @keyframes flyToCorner {
         from {
-            translate: calc(45vw - 50%) calc(50vh - 50%);
+            translate: calc(min(50vw, 960px) - 50% - 20px - 100px * var(--start-scale)) calc(50vh - 50%);
             scale: var(--start-scale);
         }
 
@@ -187,6 +211,7 @@ body.loginRegisterPage {
             margin-left: -30px;
         }
     }
+
     @media (max-width: 760px) {
         .logAndWordWrapper {
             --start-scale: 0.5;
@@ -194,23 +219,25 @@ body.loginRegisterPage {
             margin-left: -60px;
         }
     }
+
     @media (max-width: 500px) {
         .logAndWordWrapper {
             --start-scale: 0.5;
             --end-scale: 0.25;
             margin-left: -60px;
         }
-        @keyframes flyToCorner {
-        from {
-            translate: calc(50vw - 50%) calc(50vh - 50%);
-            scale: var(--start-scale);
-        }
 
-        to {
-            translate: calc(-50px) calc(-40px);
-            scale: var(--end-scale, 0.5);
+        @keyframes flyToCorner {
+            from {
+                translate: calc(50vw - 50%) calc(50vh - 50%);
+                scale: var(--start-scale);
+            }
+
+            to {
+                translate: calc(-50px) calc(-40px);
+                scale: var(--end-scale, 0.5);
+            }
         }
-    }
     }
 
 
@@ -295,6 +322,11 @@ main {
 
     >p {
         margin: 10px 0px 0px 0px;
+
+        @media (max-height: 650px) {
+            margin-top: 0px;
+            font-size: 16px;
+        }
     }
 
     >.createAccountMobile {
@@ -319,6 +351,11 @@ main {
 
     @media (max-height: 740px) {
         margin-top: 5px;
+        font-size: 16px;
+    }
+
+    @media (max-height: 650px) {
+        margin-top: 2px;
         font-size: 16px;
     }
 }
@@ -353,10 +390,11 @@ main {
             color: rgba(68, 77, 242, 1);
             cursor: pointer;
         }
+
         @media (max-height:680px) {
-        padding: 5px 15px;
-        font-size: 16px;
-    }
+            padding: 5px 15px;
+            font-size: 16px;
+        }
     }
 
     @media (max-height: 1100px) {

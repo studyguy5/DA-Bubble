@@ -27,6 +27,8 @@ export class ChannelInfoComponent {
   supabase = supabaseClient
   channel = signal<Channel | null>(null);
   membersWithAvatarForDialog = signal<any>(null);
+
+  readonly DEFAULT_MALE_AVATAR = './images/male_Avatar1.svg';
   constructor(@Inject(DIALOG_DATA) public data: ChannelInfoDialogData, @Inject(DialogRef) public dialogRef: DialogRef<ChannelInfoComponent>,@Inject(Dialog) private dialog: Dialog,) {
     this.channel.set(data.channel);
     this.membersWithAvatarForDialog.set(data.member)

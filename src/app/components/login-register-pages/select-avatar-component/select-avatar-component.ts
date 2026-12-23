@@ -19,13 +19,13 @@ supabase = supabaseClient
 path: string
 userFeedback = signal(false)
 userFeedbackEdit = signal(false)
-private dialog: Dialog = inject(Dialog)
+private dialog: Dialog | null = inject(Dialog, { optional: true })
 private dialogRef = inject(DialogRef, { optional: true })
+private dialogData = inject(DIALOG_DATA, { optional: true })
 ownData: any | null = null
-  constructor( private route: ActivatedRoute, private router: Router,@Inject(DIALOG_DATA) public data: any) { 
+  constructor( private route: ActivatedRoute, private router: Router) { 
     this.path = "./images/avatarDefault.svg";
-     this.ownData = data
-     console.log(data)
+     this.ownData = this.dialogData
   }
 
 
@@ -71,7 +71,7 @@ ownData: any | null = null
       this.userFeedbackEdit.set(true)
       setTimeout(() => {
         this.userFeedbackEdit.set(false)
-        this.dialog.closeAll()
+        this.dialog?.closeAll()
       }, 3000);
     }
   }

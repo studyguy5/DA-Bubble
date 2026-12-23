@@ -359,6 +359,17 @@ form {
     height: 135px;
     
 }
+@media (max-height: 650px) {
+        height: 110px;
+        .emailWrapper, .passwordWrapper {
+            min-height: 35px;
+            padding: 10px 25px;
+            >input {
+                height: 15px;
+                font-size: 14px;
+            }
+        }
+    }
 
 
     >.EmailErrorArea {
@@ -440,13 +451,9 @@ form {
             &:disabled {
                 background-color: #b4b4b4;
                 color: #eeeeee;
-                cursor: not-allowed;
+                cursor: not-allowed !important;
                 opacity: 0.7;
             }
-
-            // &:not(:disabled):hover {
-            //     cursor: pointer;
-            // }
 
             &:hover {
                 transition: 0.3s;

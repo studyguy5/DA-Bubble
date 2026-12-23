@@ -15,12 +15,12 @@
                 <img src="./icons/people_Icon.svg">
                 <input type="text" placeholder="Name" formControlName="fullName">
             </div>
-             <div class="FullNameErrorArea">
+            <div class="FullNameErrorArea">
                 @if(registerGroup.controls.fullName.touched && registerGroup.controls.fullName.invalid){
-                    @if(registerGroup.controls.fullName.hasError('required')){
-                    <p>Please fill in your Full Name</p>
+                @if(registerGroup.controls.fullName.hasError('required')){
+                <p>Please fill in your Full Name</p>
                 }@else if (registerGroup.controls.fullName.hasError('minlength')) {
-                    <p>Full Name is too short</p>
+                <p>Full Name is too short</p>
                 }
                 }
             </div>
@@ -30,10 +30,12 @@
             </div>
             <div class="EmailErrorArea">
                 @if(registerGroup.controls.email.touched && registerGroup.controls.email.invalid){
-                    @if(registerGroup.controls.email.hasError('required')){
-                    <p>Please fill in your Email</p>
+                @if(registerGroup.controls.email.hasError('required')){
+                <p>Please fill in your Email</p>
                 }@else if (registerGroup.controls.email.hasError('minlength')) {
-                    <p>Email is too short</p>
+                <p>Email is too short</p>
+                }@else {
+                <p>Please enter a valid Email</p>
                 }
                 }
             </div>
@@ -43,17 +45,18 @@
             </div>
             <div class="PasswordErrorArea">
                 @if(registerGroup.controls.password.touched && registerGroup.controls.password.invalid){
-                    @if(registerGroup.controls.password.hasError('required')){
-                    <p>Please fill in your password</p>
+                @if(registerGroup.controls.password.hasError('required')){
+                <p>Please fill in your password</p>
                 }@else if (registerGroup.controls.password.hasError('minlength')) {
-                    <p>password is too short</p>
+                <p>password is too short</p>
                 }
                 }
             </div>
             <div class="dataSecurityCheckBox">
                 <input formControlName="acceptTerms" type="checkbox">
-                <p  class="forgotPassword" type="text">Ich stimme der <a (click)="goToLegalNotice()">Datenschutzerklärung </a>&nbsp;zu</p>
-    
+                <p class="forgotPassword" type="text">Ich stimme der <a
+                        (click)="goToLegalNotice()">Datenschutzerklärung </a>&nbsp;zu</p>
+
             </div>
         </form>
 

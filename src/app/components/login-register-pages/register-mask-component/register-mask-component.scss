@@ -8,10 +8,11 @@
     background-color: rgba(255, 255, 255, 1);
     filter: blur(0px 10px);
     box-sizing: border-box;
+
     @media (max-height: 720px) {
         max-height: 600px;
     }
-    
+
 }
 
 .registerInnerMask {
@@ -23,21 +24,30 @@
     box-sizing: border-box;
     min-width: 600px;
     max-height: 669px;
+
     @media (max-width: 640px) {
         min-width: 400px;
     }
+
     @media (max-width: 480px) {
         min-width: 300px;
     }
+
     @media (max-width: 380px) {
         max-width: 280px;
     }
+
+    @media (max-height: 780px) {
+        max-height: 580px;
+    }
+
     @media (max-height: 720px) {
         max-height: 600px;
     }
-    @media (max-height: 780px) {
-        max-height: 626px;
+    @media(max-height:650px){
+        padding:10px;
     }
+
     >.registerHeadlineButtonArea {
         >.headline {
             font-family: 'Nunito_regular';
@@ -48,6 +58,23 @@
                 color: rgba(68, 77, 242, 1);
                 font-size: 46px;
                 font-weight: 700;
+
+                @media (max-height: 780px) {
+                    margin: 10px 0px;
+                    font-size:40px;
+                }
+                @media (max-height: 720px) {
+                    margin: 10px 0px;
+                    font-size:35px;
+                }
+                @media (max-height: 650px) {
+                    margin: 10px 0px;
+                    font-size:30px;
+                }
+                @media (max-height: 610px) {
+                    margin: 8px 0px;
+                    font-size:25px;
+                }
             }
 
             >p:nth-child(2) {
@@ -55,464 +82,565 @@
                 color: rgba(0, 0, 0, 1);
                 font-size: 20px;
                 font-weight: 400;
+                @media (max-height: 720px) {
+                    margin-bottom: 10px;
+                }
+                @media (max-height: 610px) {
+                    margin: 8px 0px;
+                    font-size:18px;
+                }
             }
 
             @media (max-width: 640px) {
                 max-width: 350px;
+
                 >p:first-child {
                     font-size: 36px;
                 }
+
                 >p:nth-child(2) {
                     font-size: 16px;
                 }
             }
+
             @media (max-width: 480px) {
                 max-width: 300px;
+
                 >p:first-child {
                     font-size: 30px;
                 }
+
                 >p:nth-child(2) {
                     font-size: 14px;
                 }
-        }
-        @media (max-width: 380px) {
+            }
+
+            @media (max-width: 380px) {
                 max-width: 300px;
+
                 >p:first-child {
                     font-size: 27px;
                 }
+
                 >p:nth-child(2) {
                     font-size: 14px;
                 }
-        }
-        @media (max-height: 780px) {
-            >p:first-child {
-                margin-top: 25px;
-                margin-bottom: 25px;
-            }
-        }
-        @media (max-height: 720px) {
-            >p:first-child {
-                margin-top: 15px;
-                margin-bottom: 15px;
-            }
-        // margin:15px 0px 15px 0px;
-    }
-    }
-
-    @media (max-width: 640px) {
-        max-width: 470px;
-    }
-
-}
-
-
-form {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-    padding: 15px;
-    // gap: 40px;
-    width: 100%;
-    max-width: 500px;
-
-    >.nameWrapper {
-        display: flex;
-        background-color: rgba(236, 238, 254, 1);
-        border-radius: 100px;
-        min-width: 500px;
-        min-height: 60px;
-        box-sizing: border-box;
-        padding: 18px 32px;
-        gap: 10px;
-
-        >input {
-            width: 100%;
-            // height: 60px;
-            // padding: 18px 32px;
-            border: none;
-            box-sizing: border-box;
-            font-family: 'Nunito_regular';
-            background-color: rgba(236, 238, 254, 1);
-
-            &:focus {
-                outline: none;
             }
 
-            &::placeholder {
-                font-family: 'Nunito_regular';
+           
+
+            @media (max-height: 720px) {
+                >p:first-child {
+                    margin-top: 15px;
+                    margin-bottom: 15px;
+                }
+
+                // margin:15px 0px 15px 0px;
             }
-
-        }
-
-        &:hover {
-            outline: 1px solid black;
-            cursor: pointer;
         }
 
         @media (max-width: 640px) {
-            min-width: 400px;
+            max-width: 470px;
         }
-        @media (max-width: 480px) {
-            min-width: 300px;
-        }
-        @media (max-width: 380px) {
-            min-width: 260px;
-            padding: 10px 15px;
-            min-height: 40px;
-            
-        }
+
     }
 
-    >.emailWrapper {
+
+    form {
         display: flex;
-        background-color: rgba(236, 238, 254, 1);
-        border-radius: 100px;
-        min-width: 500px;
-        min-height: 60px;
-        box-sizing: border-box;
-        padding: 18px 32px;
-        gap: 10px;
-
-        >input {
-            width: 100%;
-            // height: 60px;
-            border: none;
-            box-sizing: border-box;
-            font-family: 'Nunito_regular';
-            background-color: rgba(236, 238, 254, 1);
-
-            &::placeholder {
-                font-family: 'Nunito_regular';
-            }
-
-            &:focus {
-                outline: none;
-            }
-
-        }
-
-        &:hover {
-            outline: 1px solid black;
-            cursor: pointer;
-        }
-
-        @media (max-width: 640px) {
-            min-width: 400px;
-        }
-        @media (max-width: 480px) {
-            min-width: 300px;
-        }
-        @media (max-width: 380px) {
-            min-width: 260px;
-            padding: 10px 15px;
-            min-height: 40px;
-            
-        }
-    }
-
-    >.passwordWrapper {
-        display: flex;
-        background-color: rgba(236, 238, 254, 1);
-        border-radius: 100px;
-        min-width: 500px;
-        min-height: 60px;
-        box-sizing: border-box;
-        padding: 18px 32px;
-        gap: 10px;
-
-        >input {
-            width: 100%;
-            // height: 60px;
-            border: none;
-            box-sizing: border-box;
-            font-family: 'Nunito_regular';
-            background-color: rgba(236, 238, 254, 1);
-
-            &::placeholder {
-                font-family: 'Nunito_regular';
-            }
-
-            &:focus {
-                outline: none;
-            }
-        }
-
-        &:hover {
-            outline: 1px solid black;
-            cursor: pointer;
-        }
-
-        @media (max-width: 640px) {
-            min-width: 400px;
-        }
-        @media (max-width: 480px) {
-            min-width: 300px;
-        }
-        @media (max-width: 380px) {
-            min-width: 260px;
-            padding: 10px 15px;
-            min-height: 40px;
-            
-        }
-    }
-
-    
-
-    >.FullNameErrorArea {
-        min-height: 30px;
-
-        >p {
-            min-height: 20px;
-            margin: 5px 0px 5px 0px;
-            color: red;
-        }
-    }
-
-    >.EmailErrorArea {
-        min-height: 30px;
-
-        >p {
-            min-height: 20px;
-            margin: 5px 0px 5px 0px;
-            color: red;
-        }
-    }
-
-    >.PasswordErrorArea {
-        min-height: 30px;
-
-        >p {
-            min-height: 20px;
-            margin: 5px 0px 5px 0px;
-            color: red;
-        }
-    }
-    @media (max-width: 640px) {
-        max-width: 400px;
-    }
-}
-
-.visibleWall {
-    display: flex;
-    height: 30px;
-    box-sizing: border-box;
-    text-align: center;
-    align-items: center;
-    padding: 15px;
-    gap: 15px;
-    width: 100%;
-    max-width: 500px;
-    margin-bottom: 43px;
-
-    >hr {
-        width: 100%;
-        height: 1px;
-        background-color: rgba(173, 176, 217, 1);
-    }
-
-    >p {
-        color: rgba(0, 0, 0, 1);
-        font-size: 20px;
-    }
-
-    >hr {
-        width: 100%;
-        height: 1px;
-        background-color: rgba(173, 176, 217, 1);
-    }
-}
-
-.registerAndChooseAvatarButton {
-    display: flex;
-    justify-content: end;
-    width: 87%;
-    margin-bottom: 22px;
-    gap: 30px;
-    height: 49px;
-    >button {
-        font-family: 'Nunito_regular';
-        font-size: 18px;
-        display: flex;
-        align-items: center;
+        flex-direction: column;
         text-align: center;
-        &:first-child {
-            background-color: rgba(68, 77, 242, 1);
-            color: white;
-            transition: 0.3s;
+        align-items: center;
+        padding: 15px;
+        // gap: 40px;
+        width: 100%;
+        max-width: 500px;
+
+        >.nameWrapper {
+            display: flex;
+            background-color: rgba(236, 238, 254, 1);
+            border-radius: 100px;
+            min-width: 500px;
+            min-height: 60px;
+            box-sizing: border-box;
+            padding: 18px 32px;
+            gap: 10px;
+
+            >input {
+                width: 100%;
+                // height: 60px;
+                // padding: 18px 32px;
+                border: none;
+                box-sizing: border-box;
+                font-family: 'Nunito_regular';
+                background-color: rgba(236, 238, 254, 1);
+
+                &:focus {
+                    outline: none;
+                }
+
+                &::placeholder {
+                    font-family: 'Nunito_regular';
+                }
+
+            }
 
             &:hover {
+                outline: 1px solid black;
+                cursor: pointer;
+            }
+
+            @media (max-width: 640px) {
+                min-width: 400px;
+            }
+
+            @media (max-width: 480px) {
+                min-width: 300px;
+            }
+
+            @media (max-width: 380px) {
+                min-width: 260px;
+                padding: 10px 15px;
+                min-height: 40px;
+
+            }
+            @media(max-height:760px){
+                padding: 10px 32px;
+                min-height: 40px;
+                >input{
+                    height:35px;
+                }
+            }
+
+            @media (max-height: 650px) {
+                    padding: 10px 32px;
+                    min-height: 30px;
+                    >input{
+                        height:25px;
+                    }
+                }
+        }
+
+        >.emailWrapper {
+            display: flex;
+            background-color: rgba(236, 238, 254, 1);
+            border-radius: 100px;
+            min-width: 500px;
+            min-height: 60px;
+            box-sizing: border-box;
+            padding: 18px 32px;
+            gap: 10px;
+
+            >input {
+                width: 100%;
+                // height: 60px;
+                border: none;
+                box-sizing: border-box;
+                font-family: 'Nunito_regular';
+                background-color: rgba(236, 238, 254, 1);
+
+                &::placeholder {
+                    font-family: 'Nunito_regular';
+                }
+
+                &:focus {
+                    outline: none;
+                }
+
+            }
+
+            &:hover {
+                outline: 1px solid black;
+                cursor: pointer;
+            }
+
+            @media (max-width: 640px) {
+                min-width: 400px;
+            }
+
+            @media (max-width: 480px) {
+                min-width: 300px;
+            }
+
+            @media (max-width: 380px) {
+                min-width: 260px;
+                padding: 10px 15px;
+                min-height: 40px;
+
+            }
+            @media(max-height:760px){
+                padding: 10px 32px;
+                min-height: 40px;
+                >input{
+                    height:35px;
+                }
+            }
+            @media (max-height: 650px) {
+                    padding: 10px 32px;
+                    min-height: 30px;
+                    >input{
+                        height:25px;
+                    }
+                }
+        }
+
+        >.passwordWrapper {
+            display: flex;
+            background-color: rgba(236, 238, 254, 1);
+            border-radius: 100px;
+            min-width: 500px;
+            min-height: 60px;
+            box-sizing: border-box;
+            padding: 18px 32px;
+            gap: 10px;
+
+            >input {
+                width: 100%;
+                // height: 60px;
+                border: none;
+                box-sizing: border-box;
+                font-family: 'Nunito_regular';
+                background-color: rgba(236, 238, 254, 1);
+
+                &::placeholder {
+                    font-family: 'Nunito_regular';
+                }
+
+                &:focus {
+                    outline: none;
+                }
+            }
+
+            &:hover {
+                outline: 1px solid black;
+                cursor: pointer;
+            }
+
+            @media (max-width: 640px) {
+                min-width: 400px;
+            }
+
+            @media (max-width: 480px) {
+                min-width: 300px;
+            }
+
+            @media (max-width: 380px) {
+                min-width: 260px;
+                padding: 10px 15px;
+                min-height: 40px;
+
+            }
+
+            @media(max-height:760px){
+                padding: 10px 32px;
+                min-height: 40px;
+                >input{
+                    height:35px;
+                }
+            }
+
+            @media (max-height: 650px) {
+                    padding: 10px 32px;
+                    min-height: 30px;
+                    >input{
+                        height:25px;
+                    }
+                }
+        }
+
+
+
+        >.FullNameErrorArea {
+            min-height: 30px;
+
+            >p {
+                min-height: 20px;
+                margin: 5px 0px 5px 0px;
+                color: red;
+            }
+        }
+
+        >.EmailErrorArea {
+            min-height: 30px;
+
+            >p {
+                min-height: 20px;
+                margin: 5px 0px 5px 0px;
+                color: red;
+            }
+        }
+
+        >.PasswordErrorArea {
+            min-height: 30px;
+
+            >p {
+                min-height: 20px;
+                margin: 5px 0px 5px 0px;
+                color: red;
+            }
+        }
+
+        @media (max-width: 640px) {
+            max-width: 400px;
+        }
+
+        @media (max-height: 610px) {
+                    padding:10px;
+                }
+    }
+
+    .visibleWall {
+        display: flex;
+        height: 30px;
+        box-sizing: border-box;
+        text-align: center;
+        align-items: center;
+        padding: 15px;
+        gap: 15px;
+        width: 100%;
+        max-width: 500px;
+        margin-bottom: 43px;
+
+        >hr {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(173, 176, 217, 1);
+        }
+
+        >p {
+            color: rgba(0, 0, 0, 1);
+            font-size: 20px;
+        }
+
+        >hr {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(173, 176, 217, 1);
+        }
+    }
+
+    .registerAndChooseAvatarButton {
+        display: flex;
+        justify-content: end;
+        width: 87%;
+        margin-bottom: 22px;
+        gap: 30px;
+        height: 49px;
+
+        >button {
+            font-family: 'Nunito_regular';
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+
+            &:first-child {
+                background-color: rgba(68, 77, 242, 1);
+                color: white;
                 transition: 0.3s;
-                background-color: rgba(68, 77, 242, 0.7);
+
+                &:hover {
+                    transition: 0.3s;
+                    background-color: rgba(68, 77, 242, 0.7);
+                    cursor: pointer;
+                }
+                &:disabled{
+                    background-color: #b4b4b4;
+                    color: #eeeeee;
+                    cursor: not-allowed;
+                    opacity: 0.7;
+                }
+            }
+
+            &:disabled {
+                background-color: #b4b4b4;
+                color: #eeeeee;
+                cursor: not-allowed;
+                opacity: 0.7;
+            }
+
+            padding: 12px 25px;
+            border-radius: 25px;
+
+            @media (max-height: 720px) {
+                max-height: 40px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media(max-height: 760px) {
+            width: 100%;
+            // justify-content: center;
+            margin-bottom: 0px !important;
+        }
+
+    }
+
+    .dataSecurityCheckBox {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 500px;
+        margin-bottom: 13px;
+
+        >.forgotPassword {
+            color: rgba(0, 0, 0, 1);
+            font-size: 20px;
+            font-family: 'Open Sans';
+
+            margin: 0px;
+
+            >a {
+                font-family: 'Figtree';
+                color: blue;
                 cursor: pointer;
             }
         }
 
-        &:disabled {
-            background-color: #b4b4b4;
-            color: #eeeeee;
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-        
-        padding: 12px 25px;
-        border-radius: 25px;
-        @media (max-height: 720px) {
-                max-height: 40px;
-                padding: 10px 20px;
+        @media (max-width: 640px) {
+            max-width: 400px;
+
+            >.forgotPassword {
+                font-size: 16px;
             }
+        }
+
+        @media (max-width: 480px) {
+            max-width: 250px;
+
+            >.forgotPassword {
+                font-size: 14px;
+            }
+        }
+        @media (max-height: 760px) {
+            margin-bottom: 0px !important;
+        }
     }
-    @media(max-height: 720px){
-        width: 100%;
-        // justify-content: center;
-        margin-bottom: 0px !important;
+
+    @media (max-height: 720px) {
+        .registerAndChooseAvatarButton {
+            width: 100%;
+            // justify-content: center;
+            margin-bottom: 10px;
+        }
     }
-}
 
-.dataSecurityCheckBox {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 500px;
-    margin-bottom: 13px;
 
-    >.forgotPassword {
-        color: rgba(0, 0, 0, 1);
-        font-size: 20px;
-        font-family: 'Open Sans';
+    .registerHeadlineButtonArea {
+        display: flex;
+        position: relative;
+    }
 
-        margin: 0px;
+    .arrowBox {
+        >img:first-child {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            left: -45px;
+            top: 45px;
+        }
 
-        >a {
-            font-family: 'Figtree';
-            color: blue;
+        >img:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            left: -45px;
+            top: 45px;
+            display: none;
+        }
+
+        &:hover {
             cursor: pointer;
+
+            >img:first-child {
+                display: none;
+            }
+
+            >img:nth-child(2) {
+                display: block;
+            }
         }
-    }
-    @media (max-width: 640px) {
-        max-width: 400px;
-        >.forgotPassword {
-            font-size: 16px;
+
+        @media(max-width: 480px) {
+            >img:first-child {
+                width: 30px;
+                height: 30px;
+                left: -15px;
+                top: 45px;
+            }
+
+            >img:nth-child(2) {
+                width: 30px;
+                height: 30px;
+                left: -15px;
+                top: 45px;
+            }
+
+            &:hover {
+                >img:first-child {
+                    display: none;
+                }
+
+                >img:nth-child(2) {
+                    display: block;
+                }
+            }
+
         }
-    }
-    @media (max-width: 480px) {
-        max-width: 250px;
-        >.forgotPassword {
-            font-size: 14px;
+
+        @media(max-width: 380px) {
+            >img:first-child {
+                width: 30px;
+                height: 30px;
+                left: -5px;
+                top: 25px;
+            }
+
+            >img:nth-child(2) {
+                width: 30px;
+                height: 30px;
+                left: -5px;
+                top: 25px;
+            }
+
+            &:hover {
+                >img:first-child {
+                    display: none;
+                }
+
+                >img:nth-child(2) {
+                    display: block;
+                }
+            }
+
+        }
+
+        @media(max-height: 720px) {
+            >img:first-child {
+                width: 30px;
+                height: 30px;
+                left: -5px;
+                top: 25px;
+            }
+
+            >img:nth-child(2) {
+                width: 30px;
+                height: 30px;
+                left: -5px;
+                top: 25px;
+            }
+
+            &:hover {
+                >img:first-child {
+                    display: none;
+                }
+
+                >img:nth-child(2) {
+                    display: block;
+                }
+            }
         }
     }
 }
-
-@media (max-height: 720px) {
-    .registerAndChooseAvatarButton {
-        width: 100%;
-        // justify-content: center;
-        margin-bottom: 10px;
-    }
-}
-
-
-.registerHeadlineButtonArea {
-    display: flex;
-    position: relative;
-}
-
-.arrowBox {
-    >img:first-child {
-        width: 40px;
-        height: 40px;
-        position: absolute;
-        left: -45px;
-        top: 45px;
-    }
-
-    >img:nth-child(2) {
-        width: 40px;
-        height: 40px;
-        position: absolute;
-        left: -45px;
-        top: 45px;
-        display: none;
-    }
-
-    &:hover {
-        cursor: pointer;
-
-        >img:first-child {
-            display: none;
-        }
-
-        >img:nth-child(2) {
-            display: block;
-        }
-    }
-    @media(max-width: 480px){
-         >img:first-child {
-            width: 30px;
-            height: 30px;
-            left: -15px;
-            top: 45px;
-        }>img:nth-child(2) {
-            width: 30px;
-            height: 30px;
-            left: -15px;
-            top: 45px;
-    }
-    &:hover {
-        >img:first-child {
-            display: none;
-        }
-
-        >img:nth-child(2) {
-            display: block;
-        }
-}
-
-}
-
-@media(max-width: 380px){
-         >img:first-child {
-            width: 30px;
-            height: 30px;
-            left: -5px;
-            top: 25px;
-        }>img:nth-child(2) {
-            width: 30px;
-            height: 30px;
-            left: -5px;
-            top: 25px;
-    }
-    &:hover {
-        >img:first-child {
-            display: none;
-        }
-
-        >img:nth-child(2) {
-            display: block;
-        }
-}
-
-}
-@media(max-height: 720px){
-         >img:first-child {
-            width: 30px;
-            height: 30px;
-            left: -5px;
-            top: 25px;
-        }>img:nth-child(2) {
-            width: 30px;
-            height: 30px;
-            left: -5px;
-            top: 25px;
-    }
-    &:hover {
-        >img:first-child {
-            display: none;
-        }
-
-        >img:nth-child(2) {
-            display: block;
-        }
-}}}}

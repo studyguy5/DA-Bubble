@@ -32,7 +32,7 @@ userFeedback = signal(false)
 
 
   resetPasswordGroup = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    email: new FormControl('', [Validators.required, Validators.minLength(8), Validators.email, Validators.pattern(/\.(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i)]),
   })
 
   async catchEmailAndSendResetLink(email: { value: string }) {
