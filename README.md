@@ -7,6 +7,8 @@
 ## After signing up, you get a all your friends on the left side, your main chat window in the center and threads for spezial communication on the right!
 <img width="1631" height="1156" alt="grafik" src="https://github.com/user-attachments/assets/07be5b6b-3531-4d6a-9420-6637c9722bcf" />
 
+## You get also threads to mmake a deep dive in a various topics, like it with different emoji's
+<img width="1589" height="1172" alt="grafik" src="https://github.com/user-attachments/assets/61cfd6bd-37ce-482f-afc9-69f28cb7bf7d" />
 
 ## What special option do you get on Bubble?
 Well, I build basic option into it and also some special ones, like your able to invite Members into a channel, leave a channel!
