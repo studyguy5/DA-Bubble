@@ -12,8 +12,8 @@
 Well, I build basic option into it and also some special ones, like your able to invite Members into a channel, leave a channel!
 Your also able to edit messages, edit your profile Name and Image and of course signIn with Google :)
 
-## STack:
-##I build this app with the Angular framework from google, i use Supabse as BAAS (Backend as a Service) to handle the data and show Users all important information.
+## Stack:
+## I build this app with the Angular framework from google, i use Supabse as BAAS (Backend as a Service) to handle the data and show Users all important information.
 
 # How to run this App?
 
@@ -28,7 +28,7 @@ cd DA-Bubble
 ````bash clean installation of all packages from node_modules and packeage.json
 npm ci
 ````
-## What is happening?
+## Next or additional steps to run the app!
 1) the fundamental requirenment is to have node.js installed! if not - you need to install it on your PC from nodejs.org
 2) after that, node.js reads package.json (wish List) and package.lock.json (Shopping List) and installs all the packages you need for the project in node_modules, which are created whenn you type npm ci (clean install)
 3) after that, you need to decide which way you want to setup the database or use just mine - the most commone case is to use my shema via migration file and create with it the same shema local on your network with docker
@@ -46,9 +46,27 @@ https://leonhardsiegele.at/projects/dabubble
 ````
 
 
-# Deploy Dabubble
+# Deploy additional Information
 
-# To Deploy: npm run build:deploy
+## Deployment
+
+The app is served from a subfolder (`/angular-projects/`), not from the root of the domain.
+
+```bash
+npm run build:deploy
+```
+
+Then upload the **contents** of `dist/dabubble/browser/` to the `angular-projects` folder on your server, including the hidden `.htaccess` file.
+
+To use a different folder, change the path in these three places:
+
+| File | Setting |
+|---|---|
+| `angular.json` | `baseHref` |
+| `package.json` | `--base-href` in `build:deploy` |
+| `public/.htaccess` | `RewriteBase` |
+
+If the app runs at the root of the domain, use `/` instead.
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
 
 ## Development server
