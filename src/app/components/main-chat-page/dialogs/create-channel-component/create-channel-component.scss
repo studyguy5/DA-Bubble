@@ -47,17 +47,29 @@
         box-sizing: border-box;
         gap:0px;
         padding-top:5px;
+        
         >input{
-            margin-bottom:20px;
+            margin-bottom:25px;
             width:100%;
             padding:14px 25px;
             border-radius: 25px;
             border: 1px solid rgba(173, 176, 217, 1);
             box-sizing: border-box;
         }
+        >input:not(:last-child){
+            margin-bottom:10px;
+        }
         >label{
             font-family: 'Nunito_600';
             margin-bottom:20px;
+        }
+        >.feedbackWrapper{
+            min-height:20px;
+            >.duplicate{
+                color:rgb(255, 0, 0);
+                font-size:16px;
+                margin:-15px 0 0px 20px;
+            }
         }
     }
     text-align: end;

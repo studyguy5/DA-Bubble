@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, signal } from '@angular/core';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { Dialog, DialogRef } from '@angular/cdk/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -38,6 +38,7 @@ export class CreateChannelComponent {
   }
 
   openInviteUserDialog() {
+    if(this.duplicate()) return
     const channelName = this.channelGroup.getRawValue().channelName || '';
     const channelDescription = this.channelGroup.getRawValue().channelDescription || '';
 
@@ -54,6 +55,21 @@ export class CreateChannelComponent {
         channelDescription: channelDescription
       },
     });
+  }
+
+  duplicate = signal(false);
+
+  async checkForDuplicates(name: string) {
+    const duplicateChannel = await this.supabase
+      .from('chat_rooms')
+      .select('*')
+      .eq('name', name)
+      
+    if (duplicateChannel.data?.length) {
+      this.duplicate.set(true)
+    }else{
+      this.duplicate.set(false)
+    }
   }
 
   

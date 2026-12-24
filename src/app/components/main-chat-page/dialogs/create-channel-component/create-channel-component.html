@@ -7,7 +7,12 @@
     <div class="createChannelForm">
         <form [formGroup]="channelGroup">
             <label for="">Channel-Name</label>
-            <input type="text" placeholder="# z.B. marketing" formControlName="channelName">
+            <input (input)="checkForDuplicates($any($event.target).value)" type="text" placeholder="# z.B. marketing" formControlName="channelName">
+            <div class="feedbackWrapper">
+                @if(duplicate()){
+                    <span class="duplicate">Please use a different Name (duplicates)</span>
+                }
+            </div>
             <label for="">Beschreibung (optional)</label>
             <input type="text" placeholder="z.B Appointment Coordination" formControlName="channelDescription">
         </form>

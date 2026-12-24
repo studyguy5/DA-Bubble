@@ -55,12 +55,13 @@ export class InviteMemberComponent {
     }
   }
 
-  feedback:any
-  createChannelAndInviteMembers() {
+  feedback: any
+  async createChannelAndInviteMembers() {
     let options = document.querySelectorAll('.inviteMemberOptions  input[type="radio"]:checked') as NodeListOf<HTMLInputElement>;
     if (options.length === 0) {
       return;
     }
+    
     if (options[0].value === 'welcomeChannel') {
       this.pushDataIntoSupabase();
       this.feedback = true
@@ -91,8 +92,10 @@ export class InviteMemberComponent {
       this.open.set(true);
     }
   }
+  
 
   async pushInvitedMembersOnly() {
+    
     const channel = await this.supabase
       .from('chat_rooms')
       .insert({
@@ -153,7 +156,7 @@ export class InviteMemberComponent {
     const ownId = session?.user.id;
     if (!ownId) return;
     // überführt alle einträge in ein neues Objekt und ersetzt die chat_room_id mit der id des neuen Channels
-     // Änderung der typisierung zu any, um die Typfehler zu vermeiden
+    // Änderung der typisierung zu any, um die Typfehler zu vermeiden
     let members = memberData.chat_room_members.filter((member) => member.user_id !== ownId).map((member) => ({
       ...member,
       chat_room_id: channel.data.uuid,
@@ -166,13 +169,13 @@ export class InviteMemberComponent {
     if (!data || error) {
       return
     }
-    if (!error){
+    if (!error) {
       this.feedback = true
       setTimeout(() => {
         this.dialog.closeAll();
         this.feedback = false;
       }, 2000)
-    } 
+    }
   }
 
   selectedUsers: User[] = [];

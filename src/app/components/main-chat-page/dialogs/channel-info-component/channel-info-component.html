@@ -17,7 +17,7 @@
                         <button (click)="editChannelName()">Bearbeiten</button>
                     </div>
                    <p>#&nbsp;{{channel()?.name}}</p>
-                    <input id="nameInput" class="nameInput" type="text" placeholder="#&nbsp;{{channel()?.name}}"formControlName="channelInfoName">
+                    <input id="nameInput" class="nameInput" type="text" placeholder="#&nbsp;{{channel()?.name}}" formControlName="channelInfoName">
                 </div>
             </div>
 
@@ -37,7 +37,7 @@
                 <h3>Erstellt von:</h3>
                 @if(channel()?.created_by){
                     
-                    {{membersWithAvatarForDialog().find(member => member.uuid === channel()?.created_by)?.username || channel()?.created_by}}
+                    {{membersWithAvatarForDialog().find(member => member.uuid === channel()?.created_by)?.username || 'Guest'}}
                 }
             </div>
             <div class="channelMembersInfo">
