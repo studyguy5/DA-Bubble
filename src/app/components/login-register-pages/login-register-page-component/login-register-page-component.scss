@@ -89,324 +89,333 @@ body.loginRegisterPage {
         scale: var(--start-scale);
         animation: flyToCorner 1.5s ease forwards 3.5s, opacity 4s ease forwards 5s;
 
+        
         @media (max-height: 890px) {
-            height: 150px;
-            width: 400px;
-            gap: 5px;
-            margin-top: 10px;
-        }
-
-        @media (max-width:560px) {
-            width: 300px;
-            height: 120px;
-        }
-
-
-        >img {
-            width: 186px;
-            height: 145px;
-            transform: translateX(250px);
-            cursor: pointer;
-            animation: startAnimation 1.2s ease forwards 0.8s;
-            z-index: 2;
-
-            @media (max-height: 650px) {
-                width: 140px;
-                height: 110px;
+                height: 150px;
+                width: 400px;
+                gap: 5px;
+                margin-top: 10px;
             }
-        }
 
-        >.wordDiv {
-            overflow: hidden;
-            min-width: 485px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-
+            @media (max-width:560px) {
+                width: 300px;
+                height: 120px;
+            }
             @media (max-width: 500px) {
-                max-width: 70%;
+                    --start-scale: 0.5;
+                    --end-scale: 0.25;
+                    margin-left: -60px;
             }
 
-            >.trademark {
-                --font-size: 100px;
-                overflow: hidden;
-                width: 100%;
-                font-size: var(--font-size);
-                color: white;
-                margin: 0px 0px 20px 0px;
-                align-self: center;
-                min-height: 75px;
-                font-weight: bold;
-                animation: wordslide 1s ease forwards 1.8s, WordflyToCorner 1.5s ease forwards 3.5s;
-                z-index: 1;
-                transform: translate(-550%);
-                font-family: 'Nunito_regular';
 
-                @media (max-width:560px) {
-                    --font-size: 80px;
-                    font-size: var(--font-size);
-                    margin-bottom: 5px;
+            >img {
+                width: 186px;
+                height: 145px;
+                transform: translateX(250px);
+                cursor: pointer;
+                animation: startAnimation 1.2s ease forwards 0.8s;
+                z-index: 2;
+
+                @media (max-height: 650px) {
+                    width: 140px;
+                    height: 110px;
                 }
+            }
+
+            >.wordDiv {
+                overflow: hidden;
+                min-width: 485px;
+                width: 100%;
+                display: flex;
+                align-items: center;
 
                 @media (max-width: 500px) {
-                    --font-size: 60px;
+                    min-width: 300px;
+                    
+                }
+
+                >.trademark {
+                    --font-size: 100px;
+                    overflow: hidden;
+                    width: 100%;
                     font-size: var(--font-size);
-                    margin-bottom: 5px;
-                    // width: 70%;
-                }
+                    color: white;
+                    margin: 0px 0px 20px 0px;
+                    align-self: center;
+                    min-height: 75px;
+                    font-weight: bold;
+                    animation: wordslide 1s ease forwards 1.8s, WordflyToCorner 1.5s ease forwards 3.5s;
+                    z-index: 1;
+                    transform: translate(-550%);
+                    font-family: 'Nunito_regular';
 
-                
-                @keyframes WordflyToCorner {
-                    to {
-                        font-size:80px;
+                    @media (max-width:560px) {
+                        --font-size: 80px;
                         font-size: var(--font-size);
-                        color: black;
-                        // scale: var(--end-scale);
-                    }
-                }
-                @media (max-height: 650px) {
-                   --font-size: 60px;
-                   font-size: var(--font-size);
-                
-                }
-
-                @keyframes wordslide {
-                    0% {
-                        transform: translateX(-550px);
+                        margin-bottom: 5px;
                     }
 
-                    100% {
-                        transform: translateX(10px);
+                    @media (max-width: 500px) {
+                        --font-size: 50px;
+                        font-size: var(--font-size);
+                        margin-bottom: 5px;
+                    
+                    }
+
+
+                    @keyframes WordflyToCorner {
+                        to {
+                            font-size: 80px;
+                            font-size: var(--font-size);
+                            color: black;
+                            // scale: var(--end-scale);
+                        }
+                    }
+
+                    @media (max-height: 650px) {
+                        --font-size: 60px;
+                        font-size: var(--font-size);
+
+                    }
+
+                    @keyframes wordslide {
+                        0% {
+                            transform: translateX(-550px);
+                        }
+
+                        100% {
+                            transform: translateX(10px);
+                        }
                     }
                 }
             }
-        }
-    }
-
-    @keyframes flyToCorner {
-        from {
-            translate: calc(min(50vw, 960px) - 50% - 20px - 100px * var(--start-scale)) calc(50vh - 50%);
-            scale: var(--start-scale);
-        }
-
-        to {
-            translate: calc(-50px) calc(-40px);
-            scale: var(--end-scale, 0.5);
-        }
-    }
-
-    /* Tablet und kleiner */
-    @media (max-width: 1100px) {
-        .logAndWordWrapper {
-            --start-scale: 0.8;
-            --end-scale: 0.4;
-        }
-    }
-
-    /* Smartphone */
-    @media (max-width: 600px) {
-        .logAndWordWrapper {
-            --start-scale: 0.6;
-            --end-scale: 0.3;
-            margin-left: -30px;
-        }
-    }
-
-    @media (max-width: 760px) {
-        .logAndWordWrapper {
-            --start-scale: 0.5;
-            --end-scale: 0.25;
-            margin-left: -60px;
-        }
-    }
-
-    @media (max-width: 500px) {
-        .logAndWordWrapper {
-            --start-scale: 0.5;
-            --end-scale: 0.25;
-            margin-left: -60px;
         }
 
         @keyframes flyToCorner {
-            from {
-                translate: calc(50vw - 50%) calc(50vh - 50%);
-                scale: var(--start-scale);
-            }
+            // from {
+            //     translate: calc(min(50vw, 960px) - 50% - 20px - 100px * var(--start-scale)) calc(50vh - 50%);
+            //     scale: var(--start-scale);
+            // }
 
             to {
                 translate: calc(-50px) calc(-40px);
                 scale: var(--end-scale, 0.5);
             }
         }
+
+        /* Tablet und kleiner */
+        @media (max-width: 1100px) {
+            .logAndWordWrapper {
+                --start-scale: 0.8;
+                --end-scale: 0.4;
+            }
+        }
+
+        /* Smartphone */
+        @media (max-width: 600px) {
+            .logAndWordWrapper {
+                --start-scale: 0.6;
+                --end-scale: 0.3;
+                margin-left: -30px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .logAndWordWrapper {
+                --start-scale: 0.5;
+                --end-scale: 0.25;
+                margin-left: -60px;
+                translate: calc(50vw - 50%) calc(50vh - 50%);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .logAndWordWrapper {
+                --start-scale: 0.5;
+                --end-scale: 0.25;
+                margin-left: -60px;
+            }
+
+            @keyframes flyToCorner {
+                from {
+                    translate: calc(50vw - 50% - 20px) calc(50vh - 50%);
+                    scale: var(--start-scale);
+                }
+
+                to {
+                    translate: calc(-50px) calc(-40px);
+                    scale: var(--end-scale, 0.5);
+                }
+            }
+        }
+
+
+
+        @keyframes startAnimation {
+            0% {
+                transform: translateX(250px);
+                scale: 1;
+            }
+
+            50% {
+                transform: translateX(250px);
+                scale: 1;
+            }
+
+            100% {
+                transform: translateX(0px);
+
+            }
+        }
     }
 
 
 
-    @keyframes startAnimation {
-        0% {
-            transform: translateX(250px);
-            scale: 1;
-        }
-
-        50% {
-            transform: translateX(250px);
-            scale: 1;
-        }
-
-        100% {
-            transform: translateX(0px);
-
-        }
-    }
-}
-
-
-
-main {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    // margin-top: 100px;
-    // position: relative;
-    align-items: center;
-    height: calc(100vh - 200px);
-
-    @media (max-height: 1080px) {
+    main {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        // margin-top: 100px;
+        // position: relative;
+        align-items: center;
         height: calc(100vh - 200px);
+
+        @media (max-height: 1080px) {
+            height: calc(100vh - 200px);
+        }
+
+        @media (max-height: 1000px) {
+            height: calc(98vh - 160px);
+        }
+
+        @media (max-height: 780px) {
+            height: calc(106vh - 180px);
+        }
+
+        @media (max-height: 740px) {
+            height: calc(105vh - 160px);
+        }
     }
 
-    @media (max-height: 1000px) {
-        height: calc(98vh - 160px);
-    }
-
-    @media (max-height: 780px) {
-        height: calc(106vh - 180px);
-    }
-
-    @media (max-height: 740px) {
-        height: calc(105vh - 160px);
-    }
-}
-
-.questionCreateAccount {
-    font-family: 'Nunito_regular';
-    font-size: 18px;
-
-    >.createAccount {
-        color: rgba(68, 77, 242, 0.7);
-        outline: 1px solid transparent;
-        text-decoration: none;
-        padding: 10px 15px;
-        border-radius: 25px;
-        transition: 0.2s ease-in-out;
+    .questionCreateAccount {
+        font-family: 'Nunito_regular';
         font-size: 18px;
 
-        &:hover {
+        >.createAccount {
+            color: rgba(68, 77, 242, 0.7);
+            outline: 1px solid transparent;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
             transition: 0.2s ease-in-out;
-            outline: 1px solid rgba(168, 166, 166, 0.719);
-            // transition: 0.3s;
-            color: rgba(68, 77, 242, 1);
-            cursor: pointer;
+            font-size: 18px;
+
+            &:hover {
+                transition: 0.2s ease-in-out;
+                outline: 1px solid rgba(168, 166, 166, 0.719);
+                // transition: 0.3s;
+                color: rgba(68, 77, 242, 1);
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 978px) {
+            display: none;
         }
     }
 
-    @media (max-width: 978px) {
-        display: none;
-    }
-}
-
-.questionCreateAccountMobile {
-    font-family: 'Nunito_regular';
-    font-size: 18px;
-    display: none;
-
-    >p {
-        margin: 10px 0px 0px 0px;
-
-        @media (max-height: 650px) {
-            margin-top: 0px;
-            font-size: 16px;
-        }
-    }
-
-    >.createAccountMobile {
-        color: blue;
-        font-weight: bold;
-        cursor: pointer;
-        margin-left: 5px;
+    .questionCreateAccountMobile {
         font-family: 'Nunito_regular';
+        font-size: 18px;
+        display: none;
+
+        >p {
+            margin: 10px 0px 0px 0px;
+
+            @media (max-height: 650px) {
+                margin-top: 0px;
+                font-size: 16px;
+            }
+        }
+
+        >.createAccountMobile {
+            color: blue;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 5px;
+            font-family: 'Nunito_regular';
+
+            @media (max-height: 740px) {
+                margin-top: 5px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 978px) {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
 
         @media (max-height: 740px) {
             margin-top: 5px;
             font-size: 16px;
         }
-    }
 
-    @media (max-width: 978px) {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-top: 10px;
-    }
-
-    @media (max-height: 740px) {
-        margin-top: 5px;
-        font-size: 16px;
-    }
-
-    @media (max-height: 650px) {
-        margin-top: 2px;
-        font-size: 16px;
-    }
-}
-
-.hideRegisterLink {
-    display: none !important;
-}
-
-.ImpressumDataLinks {
-    display: flex;
-    justify-content: center;
-    position: absolute;
-    bottom: 40px;
-    width: 100%;
-    gap: 16px;
-    font-family: 'Figtree';
-    font-size: 18px;
-
-    >a {
-        color: rgba(68, 77, 242, 0.7);
-        outline: 1px solid transparent;
-        text-decoration: none;
-        padding: 10px 15px;
-        border-radius: 25px;
-        transition: 0.2s ease-in-out;
-        font-size: 18px;
-
-        &:hover {
-            transition: 0.2s ease-in-out;
-            outline: 1px solid rgba(168, 166, 166, 0.719);
-            // transition: 0.3s;
-            color: rgba(68, 77, 242, 1);
-            cursor: pointer;
-        }
-
-        @media (max-height:680px) {
-            padding: 5px 15px;
+        @media (max-height: 650px) {
+            margin-top: 2px;
             font-size: 16px;
         }
     }
 
-    @media (max-height: 1100px) {
-        bottom: 20px;
+    .hideRegisterLink {
+        display: none !important;
     }
 
-    @media (max-height: 740px) {
-        bottom: 10px;
-    }
+    .ImpressumDataLinks {
+        display: flex;
+        justify-content: center;
+        position: absolute;
+        bottom: 40px;
+        width: 100%;
+        gap: 16px;
+        font-family: 'Figtree';
+        font-size: 18px;
 
-    @media (max-height:680px) {
-        bottom: 5px;
-        font-size: 16px;
+        >a {
+            color: rgba(68, 77, 242, 0.7);
+            outline: 1px solid transparent;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            transition: 0.2s ease-in-out;
+            font-size: 18px;
+
+            &:hover {
+                transition: 0.2s ease-in-out;
+                outline: 1px solid rgba(168, 166, 166, 0.719);
+                // transition: 0.3s;
+                color: rgba(68, 77, 242, 1);
+                cursor: pointer;
+            }
+
+            @media (max-height:680px) {
+                padding: 5px 15px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-height: 1100px) {
+            bottom: 20px;
+        }
+
+        @media (max-height: 740px) {
+            bottom: 10px;
+        }
+
+        @media (max-height:680px) {
+            bottom: 5px;
+            font-size: 16px;
+        }
     }
-}
