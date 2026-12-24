@@ -67,8 +67,8 @@ npm ci
    Then put the URL and anon key of your instance into `environment.ts` / `environment.prod.ts`.
 
 3. **Use the live version** of the app: <link>
-3) you using only my live Version of the app, that would be 
-````(not ready yet)
+3) you using only my live Version of the app, that would be (not ready yet) 
+````
 https://leonhardsiegele.at/projects/dabubble
 ````
 
