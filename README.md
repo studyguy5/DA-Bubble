@@ -53,7 +53,7 @@ npm ci
    - **Your own cloud instance:** create a project on supabase.com, then
   1) create you supabase cloud instance without any shema
   2) log in to your cloud instace from VS_Code with `supabse login`
-  3) `supabase link --project-ref <your-reference>`.co
+  3) `supabase link --project-ref <your-reference>`
   4) `supabase db push`
   5) public key and URL into your environemts.prod.ts
      
@@ -68,7 +68,7 @@ npm ci
    2. **Use the live version** of the app: https://dabubble-3237.developerakademie.net/angular-projects/index.html (only temporarly available)
 3) you using only my live Version of the app, that would be (not ready yet) 
 ````
-https://leonhardsiegele.at/projects/dabubble
+https://leonhardsiegele.at/project_DaBubble/index.html
 ````
 
 
