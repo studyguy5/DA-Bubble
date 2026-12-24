@@ -37,11 +37,36 @@ npm ci
 
 ## After that, you have three options to use the application
 1) use my database to chat, by creating an environment folder, take my public key and supabase URL and put it into environments.prod.ts, so you can read, write within my shema according to RSL Policys
-2) create youre own Database from scratch or I give you my clone by
-   ````
-   npx supabase link  & npx supabase db pull
-   ````
-but you need docker for this in order to clone my database shema, if you wnat it exactly like mine, after that your able to choose between a local instanz and a cloud instance, but with exactly my shema
+## After that, you have three options to use the application
+
+1. **Use my database**
+   Create an `environments` folder and add my Supabase URL and public (anon) key
+   to `environment.prod.ts`. You can then read and write within my schema,
+   limited by its RLS policies.
+
+2. **Use your own database with my schema**
+   The schema is included in this repo as migrations (`supabase/migrations/`).
+   Requires Docker and the Supabase CLI.
+
+   - **Local instance:**
+     ```bash
+     npx supabase start
+     npx supabase status
+     ```
+     Status shows you your own key from the instance, to use it in api calls
+     This starts a local Supabase stack and applies all migrations automatically.
+
+   - **Your own cloud instance:** create a project on supabase.com, then
+  1) create you supabase cloud instance without any shema
+  2) log in to your cloud instace from VS_Code with `supabse login`
+  3) `supabase link --project-ref <your-reference>`.co
+  4) `supabase db push`
+  5) public key and URL into your environemts.prod.ts
+     
+  In this case you use my shema without my instance and push it to your own cloud instance, then connect it via Project URL and public key
+   Then put the URL and anon key of your instance into `environment.ts` / `environment.prod.ts`.
+
+3. **Use the live version** of the app: <link>
 3) you using only my live Version of the app, that would be 
 ````(not ready yet)
 https://leonhardsiegele.at/projects/dabubble
