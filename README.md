@@ -59,8 +59,13 @@ npm ci
      
   In this case you use my shema without my instance and push it to your own cloud instance, then connect it via Project URL and public key
    Then put the URL and anon key of your instance into `environment.ts` / `environment.prod.ts`.
-
-2. **Use the live version** of the app: https://dabubble-3237.developerakademie.net/angular-projects/index.html (only temporarly available)
+   `export const environment = {
+      production: false,
+          supabaseUrl: 'http://127.0.0.1:54321.co',
+          supabasePublishKey: 'DEIN_PUBLISHABLE_KEY'
+      };
+`
+   2. **Use the live version** of the app: https://dabubble-3237.developerakademie.net/angular-projects/index.html (only temporarly available)
 3) you using only my live Version of the app, that would be (not ready yet) 
 ````
 https://leonhardsiegele.at/projects/dabubble
