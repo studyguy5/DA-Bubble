@@ -54,14 +54,14 @@ npm ci
   1) create you supabase cloud instance without any shema
   2) log in to your cloud instace from VS_Code with `supabse login`
   3) `supabase link --project-ref <your-reference>`
-  4) `supabase db push`
+  4) `npx supabase db push --remote --include-seed`
   5) public key and URL into your environemts.prod.ts
      
   In this case you use my shema without my instance and push it to your own cloud instance, then connect it via Project URL and public key
    Then put the URL and anon key of your instance into `environment.ts` / `environment.prod.ts`.
    `export const environment = {
       production: false,
-          supabaseUrl: 'http://127.0.0.1:54321.co',
+          supabaseUrl: 'http://127.0.0.1:54321',
           supabasePublishKey: 'DEIN_PUBLISHABLE_KEY'
       };
 `
@@ -100,8 +100,10 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-npm run build:deploy
+npm start
 ```
+
+This is a shortcut for `npx ng serve`.
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
@@ -121,10 +123,10 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+To create a production build for deployment, run:
 
 ```bash
-npm build:deploy
+npm run build:deploy
 ```
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
