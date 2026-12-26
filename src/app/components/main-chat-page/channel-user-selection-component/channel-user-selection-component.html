@@ -141,13 +141,13 @@
         @if(user.gender === 'male'){
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
             <img referrerpolicy="no-referrer" [src]="user.avatar_url && user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_MALE_AVATAR">
-            <p>{{user.username && user.username !== 'null' ? user.username : 'User'}}</p>
+            <p>{{user.username && user.username !== 'null' ? user.username : 'Guest'}}</p>
             <p>{{user.activity_status}}</p>
         </div>
         }@else{
         <div (click)="selectUserAndEmitToParentComponent(user, $event)" class="member">
             <img referrerpolicy="no-referrer" class="avatarImg" [src]="user.avatar_url && user.avatar_url !== 'null' ? user.avatar_url : this.DEFAULT_FEMALE_AVATAR">
-            <p>{{user.username && user.username !== 'null' ? user.username : 'User'}}</p>
+            <p>{{user.username && user.username !== 'null' ? user.username : 'Guest'}}</p>
             <img class="activity_status" [src]="user.activity_status === true ? this.status_online : this.status_offline">
 
         </div>

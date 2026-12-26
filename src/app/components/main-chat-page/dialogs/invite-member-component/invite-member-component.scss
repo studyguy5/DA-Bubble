@@ -3,8 +3,9 @@ section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    @media(max-width:600px){
-        padding:30px;
+
+    @media(max-width:600px) {
+        padding: 30px;
     }
 }
 
@@ -15,8 +16,9 @@ section {
     justify-content: space-between;
     width: 100%;
     margin-bottom: 20px;
-    @media(max-width:600px){
-        margin-bottom:10px;
+
+    @media(max-width:600px) {
+        margin-bottom: 10px;
     }
 
     >p {
@@ -35,12 +37,17 @@ section {
     }
 }
 
-.rectangleDiv{
-    display:flex;
-    width:100%;
-    margin-bottom:10px;
+.rectangleDiv {
+    display: none;
+    width: 100%;
+    margin-bottom: 10px;
     justify-content: center;
     align-items: center;
+
+    @media(max-width:600px) {
+        display: flex;
+        margin-bottom: 5px;
+    }
 }
 
 .inviteMemberOptions {
@@ -50,16 +57,53 @@ section {
     justify-self: left;
     width: 500px;
     height: 120px;
-    @media(max-width:600px){
-        width:100%;
+
+    @media(max-width:600px) {
+        width: 100%;
+    }
+
+    input[type="radio"] {
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        flex-shrink: 0;
+        border: 2px solid #444df2; // äußerer Kreis
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        cursor: pointer;
+
+        &::before {
+            // innerer Punkt
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #444df2;
+            transform: scale(0);
+            transition: transform 0.15s ease-in-out;
+        }
+
+        &:checked::before {
+            transform: scale(1);
+        }
+
+        &:focus-visible {
+            // sichtbar bei Tastaturbedienung
+            outline: 2px solid #444df2;
+            outline-offset: 2px;
+        }
     }
 
     >.firstOption {
         display: flex;
+        align-items: center;
         gap: 10px;
-        >p{
+
+        >p {
             font-family: 'Nunito_600';
-            font-size:18px;
+            font-size: 18px;
             word-break: normal;
             word-wrap: break-word;
         }
@@ -67,10 +111,12 @@ section {
 
     >.secondOption {
         display: flex;
+        align-items: center;
         gap: 10px;
-        >p{
+
+        >p {
             font-family: 'Nunito_600';
-            font-size:18px;
+            font-size: 18px;
         }
     }
 }
@@ -97,6 +143,7 @@ section {
         transition: 0.3s;
         font-family: 'Nunito_600';
         font-size: 18px;
+
         &:hover {
             transition: 0.3s;
             background-color: rgba(68, 77, 242, 0.7);
@@ -105,69 +152,86 @@ section {
     }
 }
 
-.userFeedback{
-        display:block;
-        position:fixed;
-        bottom: -150px;
-        text-align: center;
-        left: 50%;
-        width: 150px;
-        height:50px;
-        transform: translate(-50%, -50%);
-        padding: 5px 10px;
-        background-color:rgb(68, 77, 242);
-        color: white;
-        border-radius: 15px;
-        transition: 2s ease;
-        &.visible{
-            bottom:50%;
-        }
+.userFeedback {
+    display: flex;
+    flex-wrap:wrap;
+    place-content: center;
+    position: fixed;
+    bottom: -150px;
+    text-align: center;
+    left: 50%;
+    width: 200px;
+    height: 50px;
+    transform: translate(-50%, -50%);
+    padding: 5px 10px;
+    background-color: rgb(68, 77, 242);
+    color: white;
+    border-radius: 15px;
+    transition: 2s ease;
+    font-family: 'Nunito_600';
+    font-size: 18px;
+    >p{
+        margin:0px;
+        padding:0px;
     }
+    &.visible {
+        bottom: 50%;
+    }
+}
 
 .selectMembers.hidden {
     display: none;
 }
+
 .selectMembers {
     width: 630px;
     border: 1px solid rgba(173, 176, 217, 1);
     padding: 13px 15px;
     border-radius: 25px;
     box-sizing: border-box;
-    >.selectedMembersOverInputField{
+
+    >.selectedMembersOverInputField {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
+
         >.selectedUser {
-        display: flex;
-        justify-content:space-evenly;
-        align-items: center;
-        width:130px;
-        height: 34px;
-        border-radius: 100px;
-        border: 1px solid rgba(173, 176, 217, 1);
-        font-family: 'Nunito_600';
-        >img:not(:nth-child(2)){
-            width:32px;
-            height:32px;
-        }
-        >img:nth-child(3){
-            width:26px;
-            height:26px;
-            cursor: pointer;
-        }
-        >p{
-            margin:0px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            width: 130px;
+            height: 34px;
+            border-radius: 100px;
+            border: 1px solid rgba(173, 176, 217, 1);
+            font-family: 'Nunito_600';
+
+            >img:not(:nth-child(2)) {
+                width: 32px;
+                height: 32px;
+            }
+
+            >img:nth-child(3) {
+                width: 26px;
+                height: 26px;
+                cursor: pointer;
+            }
+
+            >p {
+                margin: 0px;
+            }
         }
     }
-}
+
     >.searchInput {
         width: 100%;
         border: none;
+
         &:focus {
             outline: none;
         }
     }
-    >.searchInput.combined{
+
+    >.searchInput.combined {
         margin-top: 10px;
     }
 
@@ -182,12 +246,14 @@ section {
         border-radius: 0px 25px 25px 25px;
         box-sizing: border-box;
         z-index: 2;
+
         &.open {
             display: block;
             background-color: white;
             // border: 2px solid rgb(112, 118, 201);
             border-radius: 25px;
         }
+
         >.searchResult {
             display: flex;
             justify-content: start;
@@ -200,17 +266,21 @@ section {
             box-sizing: border-box;
             margin: 5px;
             cursor: pointer;
-            >p{
+
+            >p {
                 font-family: 'Nunito_600';
             }
+
             z-index: 15;
             box-sizing: border-box;
             margin-top: 5px;
             cursor: pointer;
-            >p{
+
+            >p {
                 font-family: 'Nunito_600';
             }
-            &:hover{
+
+            &:hover {
                 background-color: rgba(173, 176, 217, 0.5);
             }
         }

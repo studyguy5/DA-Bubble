@@ -42,12 +42,17 @@ export class InviteMemberComponent {
   }
 
   selectOption(event: Event) {
+    let input = document.querySelector('.searchInput') as HTMLInputElement;
     if ((event.target as HTMLInputElement).value === 'specificMembers') {
+      input.value = '';
+      this.filteredUsers = []; 
       this.active = true;
       this.open.set(true);
       this.selected = true
       this.inputActive = true;
     } else {
+      input.value = '';
+      this.filteredUsers = []; 
       this.inputActive = false;
       this.active = false;
       this.open.set(false);
@@ -65,16 +70,10 @@ export class InviteMemberComponent {
     if (options[0].value === 'welcomeChannel') {
       this.pushDataIntoSupabase();
       this.feedback = true
-      setTimeout(() => {
-        this.feedback = false;
-      }, 2000);
     } else if (options[0].value === 'specificMembers') {
       // Handle specific members invitation
       this.pushInvitedMembersOnly();
       this.feedback = true
-      setTimeout(() => {
-        this.feedback = false;
-      }, 2000);
     }
   }
   user = signal<any>(null);
@@ -88,7 +87,7 @@ export class InviteMemberComponent {
       if (this.user() === null) {
         this.user.set(await this.userService.getAllUsers());
       }
-      this.filteredUsers = this.user()?.filter((user: User) => user.username.toLowerCase().includes(this.searchInput!.value.toLowerCase()));
+      this.filteredUsers = this.user()?.filter((user: User) => (user.username ?? 'User').toLowerCase().includes(this.searchInput!.value.toLowerCase()));
       this.open.set(true);
     }
   }
@@ -111,13 +110,12 @@ export class InviteMemberComponent {
       return
     }
     let specificMembers = this.selectedUsers.map((user) => ({
-
       user_id: user.uuid,
       role: 'member',
       chat_room_id: channel.data.uuid
     }))
 
-    debugger;
+    
     const { data, error } = await this.supabase
       .from('chat_room_members')
       .insert(specificMembers) // hier werden die mitlgieder in die neue Tabelle eingefügt, damit sie mitlgied des neuen Channels werden
@@ -125,7 +123,13 @@ export class InviteMemberComponent {
     if (!data || error) {
       return
     }
-    if (!error) this.dialog.closeAll();
+    if (!error) 
+      setTimeout(() => {
+        this.feedback = false;
+      }, 3300);
+      setTimeout(() => {
+        this.dialog.closeAll();
+      }, 3500);
   }
 
   async pushDataIntoSupabase() {
@@ -155,8 +159,6 @@ export class InviteMemberComponent {
     const { data: { session } } = await this.supabase.auth.getSession();
     const ownId = session?.user.id;
     if (!ownId) return;
-    // überführt alle einträge in ein neues Objekt und ersetzt die chat_room_id mit der id des neuen Channels
-    // Änderung der typisierung zu any, um die Typfehler zu vermeiden
     let members = memberData.chat_room_members.filter((member) => member.user_id !== ownId).map((member) => ({
       ...member,
       chat_room_id: channel.data.uuid,
@@ -170,11 +172,12 @@ export class InviteMemberComponent {
       return
     }
     if (!error) {
-      this.feedback = true
+      setTimeout(() => {
+        this.feedback = false;
+      }, 3300);
       setTimeout(() => {
         this.dialog.closeAll();
-        this.feedback = false;
-      }, 2000)
+      }, 3500);
     }
   }
 
@@ -183,7 +186,6 @@ export class InviteMemberComponent {
     this.searchInput!.value = '';
     this.searchInput?.focus();
     this.isSelected = true;
-    let searchBar = document.querySelector('.selectMembers') as HTMLInputElement;
     this.selectedUsers.push(user);
     this.inputActive = false;
 

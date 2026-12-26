@@ -38,7 +38,7 @@ body.mainUserPage{
         flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
         width: 0;
         min-width: 0;
-        height: clamp(500px, 90vh, 95vh);
+        height: clamp(500px, 100%, 100%);
         overflow: hidden;
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
@@ -47,7 +47,7 @@ body.mainUserPage{
         // flex: 0 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
         max-width: 366px;
         min-width: 0;
-        height: clamp(500px, 90vh, 95vh);
+        height: clamp(500px, 100%, 100%);
         // overflow: hidden;
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
@@ -59,7 +59,7 @@ body.mainUserPage{
         flex: 1 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
         width: 0;
         min-width: 0;
-        height: clamp(500px, 80vh, 1000px);
+        height: clamp(500px, 100%, 100%);
         overflow: hidden;
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
@@ -68,7 +68,7 @@ body.mainUserPage{
         // flex: 0 0 0;          /* offen: Basis 100%, schrumpfbar, wachsend */
         max-width: 366px;
         min-width: 0;
-        height: clamp(500px, 80vh, 1000px);
+        height: clamp(500px, 100%, 100%);
         // overflow: hidden;
         opacity: 1;
         transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out, transform 0.5s ease-in-out;
@@ -90,13 +90,13 @@ body.mainUserPage{
         transition: transform $slide-time $slide-ease;
     }
     app-channel-user-selection-component {
-        height: clamp(500px, 80vh, 1000px);
+        height: clamp(500px, 100%, 100%);
     }
     app-direct-messages-component[mode="main"] {
-        height: clamp(500px, 88vh, 1000px);
+        height: clamp(500px, 100%, 100%);
     }
     .mainChatArea app-direct-messages-component[mode="thread"] {
-        height: clamp(500px, 75vh, 1000px);
+        height: clamp(500px, 100%, 100%);
     }
 }
 
@@ -279,18 +279,17 @@ body.mainUserPage{
 
 .mainChatArea{
     display:flex;
+    box-sizing: border-box;
     justify-content: space-between;
     gap:20px;
-    padding:0px 20px;
+    padding:0px 20px 20px 20px;
     position:relative;
-    height: calc(100vh - 118px);
+    height: calc(100vh - 128px);
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    @media(max-width: 900px){
-        // padding:0px 0px;
-    }
+    
     @media(min-width:300px) and (max-width: 600px){
         padding:0px 0px;
         
@@ -319,14 +318,14 @@ app-direct-messages-component[mode="thread"] {
   flex: 0 0 0;          /* geschlossen: Basis 0, nicht schrumpfbar, nicht wachsend */
   width: 0;
   min-width: 0;
-  height: clamp(500px, 80vh, 1000px);
+  height: clamp(500px, 100%, 100%);
   overflow: hidden;
   opacity: 0;
   transition: flex-basis 0.8s ease-in-out, width 0.8s ease-in-out, opacity 0.8s ease-in-out;
-  @media(min-height:1255px){
-      height: clamp(300px, 90vh, 95vh);
-      max-height: 95vh;
-  }
+//   @media(min-height:1255px){
+//       height: clamp(300px, 90vh, 95vh);
+//       max-height: 95vh;
+//   }
 }
 
 

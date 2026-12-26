@@ -4,16 +4,16 @@
     flex: 1;
     width: 100%;
     min-width: min(485px, 100%);
-    height: clamp(300px, 100%, 940px); //war vorher 80vh
+    height: clamp(300px, 100%, 100%);
     min-height: 0px;
     background-color: rgba(255, 255, 255, 1);
     border-radius: 30px;
 
-    @media(min-height:1255px) {
-        height: clamp(300px, 90vh, 95vh);
-        flex: 1;
-        max-height: 95vh;
-    }
+    // @media(min-height:1255px) {
+    //     height: clamp(300px, 90vh, 95vh);
+    //     flex: 1;
+    //     max-height: 95vh;
+    // }
 
     >h2 {
         margin: 0px;
@@ -1185,18 +1185,18 @@
 
 .threadsMessageWrapper.visible {
     display: flex;
-    height:clamp(400px, 80vh, 656.4px);
+    flex: 1 1 0; min-height: 0;
     flex-direction: column;
     gap: 10px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(68, 77, 242, 1) rgba(236, 238, 254, 0.2);
 
-    @media(min-height:1255px) {
-        height: clamp(400px, 90vh, 95vh);
-        max-height: 95vh;
-        flex: 1;
-    }
+    // @media(min-height:1255px) {
+    //     height: clamp(400px, 90vh, 95vh);
+    //     max-height: 95vh;
+    //     flex: 1;
+    // }
 }
 
 .threadMessageCount {
